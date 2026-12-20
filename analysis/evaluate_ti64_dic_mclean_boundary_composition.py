@@ -27,6 +27,12 @@ import evaluate_ti64_dic_mclean_fresh_4x4 as eval_ti64  # noqa: E402
 DEFAULT_PREFIX = "boundary_composition_prf_8nbr_5deg_full_train"
 
 
+def paper_symmetry_label(symmetry: str | None) -> str:
+    if symmetry is None:
+        return "D6"
+    return "D6" if str(symmetry).strip().lower() in {"d6", "d6h", "hcp", "hex", "6/mmm"} else str(symmetry)
+
+
 def parse_gpus(gpus_arg: str) -> list[int]:
     if gpus_arg == "auto":
         if not torch.cuda.is_available():
@@ -52,7 +58,7 @@ def build_jobs(manifest: dict[str, Any], include_classical: bool) -> list[dict[s
             {
                 "dataset": manifest["experiment"],
                 "dataset_label": "Ti64 DIC McLean fresh 4x4",
-                "symmetry": manifest.get("material_symmetry", "D6h"),
+                "symmetry": paper_symmetry_label(manifest.get("material_symmetry")),
                 "ref_dir": str(ref_dir),
                 "method": method,
                 "method_dir": None if method_dir is None else str(method_dir),

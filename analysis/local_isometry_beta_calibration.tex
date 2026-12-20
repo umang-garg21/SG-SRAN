@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{parskip}
+
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\vspace{-1.5em}Local-isometry $\beta$ calibration of the frozen Reynolds encoder}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\section*{Setup}
+
+For each retained harmonic degree $l\in\mathcal{L}$, the encoder emits a
+direct-Reynolds feature block
+\[
+  F_l(q) = D^l\!\big(R(q)\big)\,U_l^{(G)},
+\]
+where $D^l$ is the Wigner-$D$ representation and $U_l^{(G)}$ projects onto the
+$G$-invariant subspace ($G=O$ for FCC, $G=D_6$ for HCP). Stacking the blocks
+with scalar weights $\beta_l$ gives the normalized encoder
+\[
+  E(q) = \bigoplus_{l\in\mathcal{L}} \beta_l\,\mathrm{vec}\big(F_l(q)\big).
+\]
+The projector $U_l^{(G)}$ fixes the subspace but \emph{not} its Euclidean scale;
+the $\beta_l$ set that scale.
+
+\section*{The calibration condition}
+
+Let $J_l\in\RR^{d_l\times 3}$ be the Jacobian of $\mathrm{vec}(F_l(q))$ with
+respect to an axis--angle perturbation $\xi\in\RR^3$ evaluated at
+$R(q)=\Id$. In code, $J_l$ is obtained by a central difference along the three
+$\mathfrak{so}(3)$ generators $S_1,S_2,S_3$,
+\[
+  J_l\,e_k \;=\; \frac{F_l\!\big(\exp(\epsilon S_k)\big)-F_l\!\big(\exp(-\epsilon S_k)\big)}{2\epsilon},
+  \qquad k=1,2,3 .
+\]
+The tangent (pullback) metric of the full encoder at the identity is
+$G(\beta)=\sum_l \beta_l^2\, J_l^\top J_l$. We choose the weights so that this
+metric is isotropic:
+\[
+  \boxed{\;\sum_{l\in\mathcal{L}} \beta_l^{2}\, J_l^\top J_l \;=\; I_3\;}
+  \tag{$\star$}
+\]
+Then, for a small axis--angle $\xi$,
+\[
+  \big\lVert E(q_\xi)-E(q_{\Id})\big\rVert \;=\; \lVert\xi\rVert + O\!\big(\lVert\xi\rVert^2\big),
+\]
+so Euclidean latent distance reproduces geodesic misorientation to first order.
+Writing $x_l=\beta_l^2$, condition $(\star)$ is \emph{linear} in the $x_l$.
+
+\section*{FCC / $O$ \quad(single block, $l=4$)}
+
+Only the $1{\times}4e$ block survives. Numerically
+\[
+  J_4^\top J_4 = \tfrac{20}{3}\,I_3 ,
+\]
+so $(\star)$ is the single scalar equation $\tfrac{20}{3}\,\beta_4^2 = 1$, giving
+the \textbf{unique} value
+\[
+  \beta_4 = \sqrt{\tfrac{3}{20}} = 0.3872983346 .
+\]
+
+\section*{HCP / $D_6$ \quad(three blocks, $l=2,4,6$)}
+
+The retained blocks are $1{\times}2e + 1{\times}4e + 2{\times}6e$, with tangent
+metrics
+\[
+  J_2^\top J_2 \approx \diag(3,3,0),\quad
+  J_4^\top J_4 \approx \diag(10,10,0),\quad
+  J_6^\top J_6 \approx \diag(24,24,36).
+\]
+Every block metric has the form $\diag(a,a,c)$, so the $3\times3$ condition
+$(\star)$ collapses to just \textbf{two} scalar equations:
+\[
+  \underbrace{3\beta_2^2 + 10\beta_4^2 + 24\beta_6^2 = 1}_{\text{in-plane }(x,y)},
+  \qquad
+  \underbrace{36\,\beta_6^2 = 1}_{z}.
+\]
+
+\paragraph{$\beta_6$ is unique.} Only the $6e$ block has a nonzero third-axis
+tangent, so the $z$ equation fixes
+\[
+  \beta_6 = \tfrac{1}{6} = 0.1666666667 .
+\]
+
+\paragraph{$(\beta_2,\beta_4)$ is \emph{not} unique.} Substituting
+$24\beta_6^2=\tfrac{2}{3}$ into the in-plane equation leaves
+\[
+  \boxed{\;3\beta_2^2 + 10\beta_4^2 = \tfrac{1}{3}\;}
+\]
+\emph{one equation in two unknowns}. The solution set is a one-parameter family
+(a quarter-ellipse in the $(\beta_2,\beta_4)$ plane); every point on it satisfies
+$(\star)$ and is equally locally isometric. The calibrator returns the particular
+minimum-norm member centered on a common global scale $x_0$,
+\[
+  x = x_0\mathbf{1} + M^\top\big(MM^\top\big)^{+}\big(\mathbf{1}-Mx_0\big),
+  \qquad
+  M=\begin{bmatrix} 3 & 10 & 24\\[2pt] 0 & 0 & 36 \end{bmatrix},
+\]
+so that no harmonic is arbitrarily emphasized, yielding the reported
+\[
+  \beta_2 = 0.1633674001,\qquad
+  \beta_4 = 0.1591435236 .
+\]
+One checks $3(0.1633674)^2 + 10(0.1591435)^2 = 0.33333\ldots = \tfrac{1}{3}$;
+the alternative $(\beta_2,\beta_4)=(0.2788867,\,0.10)$ lies on the same line and
+gives the identical isometric metric.
+
+\section*{Summary}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+system & degree $l$ & $\diag(J_l^\top J_l)$ & $\beta_l$ \\
+\midrule
+FCC / $O$   & 4 & $(\tfrac{20}{3},\tfrac{20}{3},\tfrac{20}{3})$ & $\sqrt{3/20}=0.3872983346$ \\
+\addlinespace
+HCP / $D_6$ & 2 & $(3,3,0)$    & $0.1633674001$ \\
+            & 4 & $(10,10,0)$  & $0.1591435236$ \\
+            & 6 & $(24,24,36)$ & $\tfrac{1}{6}=0.1666666667$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Uniqueness.} FCC $\beta_4$ and HCP $\beta_6$ are uniquely fixed
+by $(\star)$. The HCP pair $(\beta_2,\beta_4)$ is fixed only up to the constraint
+$3\beta_2^2+10\beta_4^2=\tfrac13$; the reported values are the minimum-norm
+tie-break, not the sole isometric choice.
+
+\end{document}

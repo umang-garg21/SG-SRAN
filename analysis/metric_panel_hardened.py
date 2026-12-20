@@ -26,7 +26,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.stats import wasserstein_distance
 
 ROOT = Path(__file__).resolve().parents[1]
-EVAL_DIR = ROOT / "Paper" / "EBSD_SR_Nature_v4" / "evals"
+EVAL_DIR = ROOT / "Paper" / "EBSD_SR_Nature_old" / "evals"
 OUT_DIR = ROOT / "analysis" / "out"
 for path in (ROOT, EVAL_DIR):
     if str(path) not in sys.path:
@@ -43,7 +43,7 @@ DATASETS = OrderedDict(
             "IN718_indist",
             {
                 "label": "IN718 in-dist",
-                "symmetry": "Oh",
+                "symmetry": "O",
                 "ref": "experiments/IN718/direct_reynolds_isometric_seed_runs/ocrp_direct_reynolds_isometric_l4_s42/inference/test_best/sr_quaternions",
                 "methods": OrderedDict(
                     [
@@ -61,8 +61,8 @@ DATASETS = OrderedDict(
         (
             "Ti_indist",
             {
-                "label": "Ti-6Al-4V in-dist",
-                "symmetry": "D6h",
+                "label": "Ti-Al in-dist",
+                "symmetry": "D6",
                 "ref": "experiments/Ti_Al_1pct/direct_reynolds_isometric_seed_runs/ocrp_direct_reynolds_isometric_l6_s42/inference/test_best/sr_quaternions",
                 "methods": OrderedDict(
                     [
@@ -81,13 +81,14 @@ DATASETS = OrderedDict(
             "CoNi_zeroshot",
             {
                 "label": "CoNi zero-shot",
-                "symmetry": "Oh",
+                "symmetry": "O",
                 "ref": "experiments/Zero_shot_performance_CoNi_x250/ocrp_direct_reynolds_isometric_l4_s42/inference/train_best/sr_quaternions",
                 "methods": OrderedDict(
                     [
                         ("Atindama", "experiments/Zero_shot_performance_CoNi_x250/learned_baselines_4x4/atindama_inpainting/sr_quaternions"),
                         ("Q-RBSA", "experiments/Zero_shot_performance_CoNi_x250/learned_baselines_4x4/qrbsaadapted/sr_quaternions"),
                         ("QEDSR", "experiments/Zero_shot_performance_CoNi_x250/learned_baselines_4x4/qedsr/sr_quaternions"),
+                        ("EDSR", "experiments/Zero_shot_performance_CoNi_x250/learned_baselines_4x4/edsr/sr_quaternions"),
                         ("RCAN", "experiments/Zero_shot_performance_CoNi_x250/learned_baselines_4x4/rcan/sr_quaternions"),
                         ("SAN", "experiments/Zero_shot_performance_CoNi_x250/learned_baselines_4x4/san/sr_quaternions"),
                         ("HAN", "experiments/Zero_shot_performance_CoNi_x250/learned_baselines_4x4/han/sr_quaternions"),
@@ -99,13 +100,14 @@ DATASETS = OrderedDict(
             "Ti7_zeroshot",
             {
                 "label": "Ti7 zero-shot",
-                "symmetry": "D6h",
+                "symmetry": "D6",
                 "ref": "experiments/Zero_shot_performance_Ti7_deformed/ocrp_direct_reynolds_isometric_l6_s42/inference/train_best/sr_quaternions",
                 "methods": OrderedDict(
                     [
                         ("Atindama", "experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions"),
                         ("Q-RBSA", "experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/qrbsaadapted/sr_quaternions"),
                         ("QEDSR", "experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/qedsr/sr_quaternions"),
+                        ("EDSR", "experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/edsr/sr_quaternions"),
                         ("RCAN", "experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/rcan/sr_quaternions"),
                         ("SAN", "experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/san/sr_quaternions"),
                         ("HAN", "experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/han/sr_quaternions"),
@@ -117,7 +119,7 @@ DATASETS = OrderedDict(
             "Ti64_zeroshot",
             {
                 "label": "Ti64 zero-shot",
-                "symmetry": "D6h",
+                "symmetry": "D6",
                 "ref": "experiments/Zero_shot_performance_Ti64_DIC_Mclean/ocrp_direct_reynolds_isometric_l6_s42/inference/test_best/sr_quaternions",
                 "methods": OrderedDict(
                     [

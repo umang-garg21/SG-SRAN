@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose the OCRP notebook walkthrough into a compact mechanism figure.
+"""Compose the SG-SRAN notebook walkthrough into a compact mechanism figure.
 
 The source panels are provenance-backed notebook outputs from the current
 direct-Reynolds-isometric IN718 seed-42 checkpoint.  This script keeps the
@@ -11,6 +11,7 @@ clustering, routing, patch ownership and decoded branch proposals.
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
@@ -23,11 +24,20 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from matplotlib.gridspec import GridSpec
 import numpy as np
+from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from analysis.scale_bar_style import draw_boxed_scale_bar_pil
+
+
 OUT_DIR = ROOT / "analysis/out/ocrp_4x4_anchorless_direct_reynolds_isometric_visual_walkthrough"
-PAPER_DIR = ROOT / "Paper/202608_Umang_EBSD_SR_fwd/EBSD_SR_Nature_NMI"
+PAPER_DIR = Path(
+    os.environ.get("QSR_PAPER_DIR", ROOT / "Paper/Submit_version_Umang")
+).resolve()
 FIG_DIR = PAPER_DIR / "figs"
 OUT_BASE = FIG_DIR / "ocrp_mechanism_walkthrough"
 EXPORT_DPI = 900
@@ -38,7 +48,7 @@ NMI_FONT = ["Arial", "Helvetica", "Liberation Sans", "Nimbus Sans", "DejaVu Sans
 PANELS = [
     {
         "letter": "a",
-        "title": "Boundary-rich crop, output and residual",
+        "title": "Boundary-rich crop: input, output, target and residual",
         "path": OUT_DIR / "stage7_decoded_crop_boundary_fidelity.png",
         "crop": (0, 88, 3543, 875),
     },
@@ -56,7 +66,7 @@ PANELS = [
     },
     {
         "letter": "d",
-        "title": "Selected 4x4 patch owner map and router margins",
+        "title": "Selected 4x4 patch: owners and router margins",
         "path": OUT_DIR / "08b_upsampler_single_window_decision.png",
         "crop": (0, 94, 3621, 734),
     },
@@ -77,8 +87,8 @@ def setup_style() -> None:
             "mathtext.fontset": "dejavusans",
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
-            "font.size": 8.6,
-            "axes.titlesize": 8.8,
+            "font.size": 7.4,
+            "axes.titlesize": 7.6,
             "figure.facecolor": "white",
             "savefig.facecolor": "white",
         }
@@ -102,6 +112,24 @@ def load_panel(row: dict[str, object]) -> np.ndarray:
     return np.clip(cropped[..., :3], 0.0, 1.0)
 
 
+def add_crop_scale_bar(panel: np.ndarray) -> np.ndarray:
+    """Add one physical reference to the 36x36 HR target tile in panel a."""
+    canvas = Image.fromarray(
+        np.round(np.clip(panel, 0.0, 1.0) * 255.0).astype(np.uint8),
+        mode="RGB",
+    )
+    pane = (1773, 9, 2575, panel.shape[0])
+    draw_boxed_scale_bar_pil(
+        canvas,
+        pane,
+        source_width_px=36,
+        microns_per_pixel=1.0,
+        microns=10.0,
+        label="10 \u00b5m",
+    )
+    return np.asarray(canvas, dtype=np.float32) / 255.0
+
+
 def draw_panel(ax: plt.Axes, letter: str, title: str, panel: np.ndarray) -> None:
     ax.imshow(panel, interpolation="nearest")
     ax.set_axis_off()
@@ -112,17 +140,18 @@ def draw_panel(ax: plt.Axes, letter: str, title: str, panel: np.ndarray) -> None
         transform=ax.transAxes,
         ha="right",
         va="bottom",
-        fontsize=10.5,
+        fontsize=7.8,
         fontweight="bold",
     )
     ax.text(
         0.0,
-        1.025,
+        1.055,
         title,
         transform=ax.transAxes,
         ha="left",
         va="bottom",
-        fontsize=8.1,
+        fontsize=7.2,
+        linespacing=1.05,
         color="#1f2933",
     )
     ax.add_patch(
@@ -142,6 +171,7 @@ def draw_panel(ax: plt.Axes, letter: str, title: str, panel: np.ndarray) -> None
 def main() -> None:
     setup_style()
     panels = {str(item["letter"]): load_panel(item) for item in PANELS}
+    panels["a"] = add_crop_scale_bar(panels["a"])
     panel_meta = {str(item["letter"]): item for item in PANELS}
 
     a_ratio = panels["a"].shape[0] / panels["a"].shape[1]
@@ -154,12 +184,12 @@ def main() -> None:
         panels["e"].shape[0] / panels["e"].shape[1],
     )
 
-    width = 7.25
+    width = 6.50
     top_row_h = width * a_ratio
     half_width = 0.5 * width
     mid_row_h = half_width * bc_ratio
     bot_row_h = half_width * de_ratio
-    height = top_row_h + mid_row_h + bot_row_h + 1.02
+    height = top_row_h + mid_row_h + bot_row_h + 0.50
 
     fig = plt.figure(figsize=(width, height), dpi=EXPORT_DPI)
     gs = GridSpec(
@@ -167,10 +197,10 @@ def main() -> None:
         2,
         figure=fig,
         height_ratios=[top_row_h, mid_row_h, bot_row_h],
-        hspace=0.28,
-        wspace=0.06,
+        hspace=0.36,
+        wspace=0.08,
     )
-    fig.subplots_adjust(left=0.045, right=0.995, top=0.982, bottom=0.03)
+    fig.subplots_adjust(left=0.060, right=0.995, top=0.972, bottom=0.030)
 
     ax_a = fig.add_subplot(gs[0, :])
     ax_b = fig.add_subplot(gs[1, 0])

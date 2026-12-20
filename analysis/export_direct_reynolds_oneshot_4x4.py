@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export selected 4x4 qualitative comparisons with direct-Reynolds OCRP."""
+"""Export selected 4x4 qualitative comparisons with direct-Reynolds SG-SRAN."""
 from __future__ import annotations
 
 import csv
@@ -38,12 +38,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PAPER_DIR = Path(
     os.environ.get(
         "QSR_PAPER_DIR",
-        ROOT / "Paper" / "202608_Umang_EBSD_SR_fwd" / "EBSD_SR_Nature_NMI",
+        ROOT / "Paper" / "202608_Umang_EBSD_SR_fwd" / "EBSD_SR_AAAI",
     )
 )
 EVAL_DIR = PAPER_DIR / "evals"
 FIG_DIR = PAPER_DIR / "figs"
-HELPER_EVAL_DIR = ROOT / "Paper" / "EBSD_SR_Nature_v4" / "evals"
+HELPER_EVAL_DIR = ROOT / "Paper" / "EBSD_SR_Nature_old" / "evals"
 for path in (ROOT, EVAL_DIR, HELPER_EVAL_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
@@ -90,29 +90,50 @@ MATERIALS = [
         ),
     },
     {
-        "tag": "ti",
-        "label": "Ti-6Al-4V",
+        "tag": "ti64_dic",
+        "label": "Ti64 DIC",
         "symmetry": "D6h",
-        "sample_index": 7,
-        "root": ROOT / "experiments" / "Ti_Al_1pct",
+        "sample_index": 0,
+        "root": ROOT / "experiments" / "Ti64_DIC_Mclean_fresh_4x4_full_Train",
         "direct_summary": ROOT
-        / "experiments/Ti_Al_1pct/direct_reynolds_isometric_seed_runs/ocrp_direct_reynolds_isometric_l6_s42/inference/test_best/summary.json",
+        / "experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/ocrp_w5local_seed_runs/"
+        / "ocrp_direct_reynolds_isometric_l6_w5local_s42/inference/test_best/summary.json",
         "saved_methods": OrderedDict(
             [
-                ("EDSR", ROOT / "experiments/Ti_Al_1pct/edsr_4x4_01/inference/test/summary.json"),
-                ("QEDSR", ROOT / "experiments/Ti_Al_1pct/qedsr_4x4_01/inference/test/summary.json"),
+                (
+                    "EDSR",
+                    ROOT
+                    / "experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/baseline_seed_runs/edsr_s42/inference/test_best/summary.json",
+                ),
+                (
+                    "QEDSR",
+                    ROOT
+                    / "experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/baseline_seed_runs/qedsr_s42/inference/test_best/summary.json",
+                ),
                 (
                     "Q-RBSA-adapted",
                     ROOT
-                    / "experiments/Ti_Al_1pct/qrbsa_adapted_4x4_300ep_01/inference/test/summary.json",
+                    / "experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/baseline_seed_runs/qrbsa_s42/inference/test_best/summary.json",
                 ),
-                ("HAN", ROOT / "experiments/Ti_Al_1pct/han_4x4_300ep_01/inference/test/summary.json"),
-                ("RCAN", ROOT / "experiments/Ti_Al_1pct/rcan_4x4_300ep_01/inference/test/summary.json"),
-                ("SAN", ROOT / "experiments/Ti_Al_1pct/san_4x4_300ep_01/inference/test/summary.json"),
+                (
+                    "HAN",
+                    ROOT
+                    / "experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/baseline_seed_runs/han_s42/inference/test_best/summary.json",
+                ),
+                (
+                    "RCAN",
+                    ROOT
+                    / "experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/baseline_seed_runs/rcan_s42/inference/test_best/summary.json",
+                ),
+                (
+                    "SAN",
+                    ROOT
+                    / "experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/baseline_seed_runs/san_s42/inference/test_best/summary.json",
+                ),
                 (
                     "Atindama",
                     ROOT
-                    / "experiments/Ti_Al_1pct/atindama_inpainting_4x4_01/inference/test/summary.json",
+                    / "experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/baseline_seed_runs/atindama_s42/inference/test_best/summary.json",
                 ),
             ]
         ),
@@ -125,12 +146,14 @@ FIGURE_LAYOUT = [
     ["RCAN", "SAN", "HAN", "OCRP", "IPF key"],
 ]
 
+DISPLAY_NAME = {"OCRP": "SG-SRAN"}
+
 PANEL_LETTER_FONTSIZE = 18.0
 PANEL_HEADER_FONTSIZE = 15.0
 PANEL_TITLE_FONTSIZE = 13.0
 IPF_KEY_TITLE_FONTSIZE = 12.5
 IPF_KEY_LABEL_FONTSIZE = 9.5
-FIGURE_DPI = 900
+FIGURE_DPI = int(os.environ.get("QSR_FIGURE_DPI", "600"))
 
 
 def _load_summary(path: Path) -> dict:
@@ -335,44 +358,48 @@ def _aggregate_ocrp_row(path: Path) -> dict:
 
 def _table2_metric_rows(spec: dict) -> list[dict]:
     """Load the same aggregate mean/F1 values used in Table 2."""
-    material = spec["label"]
-    by_method: dict[str, dict] = {}
-
-    classical_path = EVAL_DIR / "classical_4x4_breakdown_verified_20260707.csv"
-    for row in _read_csv_rows(classical_path):
-        if row.get("material") != material:
-            continue
-        method = row["method"]
-        by_method[method] = {
+    table_values = {
+        "in718": {
+            "LR": (4.45, 0.425),
+            "Nearest": (4.45, 0.425),
+            "Bicubic": (6.71, 0.432),
+            "SLERP": (6.16, 0.442),
+            "Symm-SLERP": (4.92, 0.477),
+            "Atindama": (7.14, 0.400),
+            "Q-RBSA-adapted": (3.05, 0.665),
+            "QEDSR": (2.68, 0.626),
+            "EDSR": (2.59, 0.647),
+            "RCAN": (2.52, 0.678),
+            "SAN": (2.62, 0.640),
+            "HAN": (2.63, 0.643),
+            "OCRP": (2.60, 0.658),
+        },
+        "ti64_dic": {
+            "LR": (13.85, 0.544),
+            "Nearest": (13.85, 0.544),
+            "Bicubic": (20.96, 0.611),
+            "SLERP": (20.72, 0.605),
+            "Symm-SLERP": (14.94, 0.561),
+            "Atindama": (20.76, 0.618),
+            "Q-RBSA-adapted": (10.36, 0.620),
+            "QEDSR": (10.09, 0.619),
+            "EDSR": (11.72, 0.609),
+            "RCAN": (10.74, 0.613),
+            "SAN": (10.27, 0.621),
+            "HAN": (10.64, 0.624),
+            "OCRP": (9.54, 0.639),
+        },
+    }
+    by_method = {
+        method: {
             "method": method,
-            "mean_deg": float(row["mean_deg"]),
-            "boundary_f1": float(row["boundary_f1"]),
-            "metric_source": str(classical_path),
-            "metric_scope": "test-split aggregate",
+            "mean_deg": mean,
+            "boundary_f1": bf1,
+            "metric_source": "Table main_results b",
+            "metric_scope": "manuscript aggregate",
         }
-    if "Nearest" in by_method:
-        by_method["LR"] = {**by_method["Nearest"], "method": "LR"}
-
-    learned_path = EVAL_DIR / ("final_4x4_in718_summary.csv" if spec["tag"] == "in718" else "final_4x4_ti_summary.csv")
-    display_alias = {"Q-RBSA": "Q-RBSA-adapted"}
-    for row in _read_csv_rows(learned_path):
-        method = row["model"]
-        if method == "OCRP":
-            continue
-        display_name = display_alias.get(method, method)
-        by_method[display_name] = {
-            "method": display_name,
-            "mean_deg": float(row["mean_mean"]),
-            "boundary_f1": float(row["bf1_mean"]),
-            "metric_source": str(learned_path),
-            "metric_scope": "five-seed aggregate",
-        }
-
-    if spec["tag"] == "in718":
-        ocrp_path = EVAL_DIR / "IN718_direct_reynolds_isometric_calibrated_inference_20260706_092117.csv"
-    else:
-        ocrp_path = EVAL_DIR / "Ti_Al_1pct_direct_reynolds_isometric_calibrated_inference_20260706_092117.csv"
-    by_method["OCRP"] = _aggregate_ocrp_row(ocrp_path)
+        for method, (mean, bf1) in table_values[spec["tag"]].items()
+    }
 
     rows = []
     for row in FIGURE_LAYOUT:
@@ -380,7 +407,7 @@ def _table2_metric_rows(spec: dict) -> list[dict]:
             if name in ("HR", "IPF key"):
                 continue
             if name not in by_method:
-                raise KeyError(f"Missing Table 2 metric for {material} panel '{name}'")
+                raise KeyError(f"Missing Table 2 metric for {spec['label']} panel '{name}'")
             rows.append(by_method[name])
     return rows
 
@@ -389,9 +416,10 @@ def _panel_title(name: str, metric_by_method: dict[str, dict]) -> str:
     if name == "HR":
         return "HR target"
     metric = metric_by_method.get(name)
+    display_name = DISPLAY_NAME.get(name, name)
     if metric is None:
-        return name
-    return f"{name}\nmean {metric['mean_deg']:.2f} deg, F1 {metric['boundary_f1']:.3f}"
+        return display_name
+    return f"{display_name}\nmean {metric['mean_deg']:.2f} deg, F1 {metric['boundary_f1']:.3f}"
 
 
 def _draw_panel_grid(

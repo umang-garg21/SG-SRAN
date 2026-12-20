@@ -78,7 +78,7 @@ def default_table1_datasets() -> list[DatasetSpec]:
         ),
         DatasetSpec(
             label="Ti-6Al-4V (HCP)",
-            dataset_root="/data/home/umang/Materials/Materials_data_mount/datasets/Ti_Al_1pct_QSR_x4",
+            dataset_root="/data/home/umang/Materials/Materials_data_mount/datasets/Ti64_DIC_Mclean_QSR_x4",
             crystal="hcp",
             d6_convention="z_axis",
             max_harmonic_l=6,
@@ -88,18 +88,12 @@ def default_table1_datasets() -> list[DatasetSpec]:
 
 
 def default_table1_variants() -> list[DecoderVariant]:
-    """Return the two decoder settings described in Table 1."""
+    """Return the decoder setting reported in the paper table."""
     return [
         DecoderVariant(
             label="LUT lookup only (no refinement)",
             num_starts=1,
             steps=0,
-            lr=0.03,
-        ),
-        DecoderVariant(
-            label="LUT + local refinement (12 steps, 8 starts)",
-            num_starts=8,
-            steps=12,
             lr=0.03,
         ),
     ]

@@ -39,7 +39,7 @@ from utils.stage_probe_utils import quat_ang_err_deg  # noqa: E402
 from utils.symmetry_utils import resolve_symmetry  # noqa: E402
 
 
-PAPER_DIR = ROOT / "Paper/202608_Umang_EBSD_SR_fwd/EBSD_SR_Nature_NMI"
+PAPER_DIR = ROOT / "Paper/Latest_EBSD_SR_Nature_NMI"
 FIG_DIR = PAPER_DIR / "figs"
 EVAL_DIR = PAPER_DIR / "evals"
 
@@ -200,7 +200,7 @@ def plot_stagewise(summary_rows: list[dict[str, Any]], out_stem: str) -> None:
     ax.set_xticks(xs)
     ax.set_xticklabels(labels)
     ax.set_ylabel(r"Mean decoded $d_{\mathrm{Stab}}$ ($^\circ$)")
-    ax.set_xlabel("OCRP pipeline stage")
+    ax.set_xlabel("SG-SRAN pipeline stage")
     if len(means) >= 3:
         drop = means[1] - means[2]
         ax.annotate(

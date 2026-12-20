@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render current direct-Reynolds OCRP figures used by the NMI manuscript."""
+"""Render current Reynolds SG-SRAN figures used by the manuscript."""
 from __future__ import annotations
 
 import json
@@ -28,21 +28,24 @@ from inference.infer_iso_embedding_sr_attn import (  # noqa: E402
     _resolve_checkpoint,
 )
 from training.config_utils import load_and_prepare_config  # noqa: E402
+from analysis.scale_bar_style import draw_boxed_scale_bar  # noqa: E402
 from utils.quat_ops import format_quaternions  # noqa: E402
 from utils.symmetry_utils import resolve_symmetry  # noqa: E402
 from visualization.ipf_render import add_ipf_key_panel, render_ipf_rgb  # noqa: E402
 
 NMI_FONT = ["Arial", "Helvetica", "Liberation Sans", "Nimbus Sans", "DejaVu Sans"]
 
-PAPER_DIR = ROOT / "Paper/202608_Umang_EBSD_SR_fwd/EBSD_SR_Nature_NMI"
+PAPER_DIR = Path(
+    os.environ.get("QSR_PAPER_DIR", ROOT / "Paper/Submit_version_Umang")
+).resolve()
 FIG_DIR = PAPER_DIR / "figs"
 EVAL_DIR = PAPER_DIR / "evals"
 
 OPEN718_FCC_SPEC = {
     "name": "open718_current_direct_reynolds_seed42",
-    "symmetry": "Oh",
+    "symmetry": "O",
     "scale": 4,
-    "hr_source": ROOT / "Paper/EBSD_SR_Nature_v4/Open_718_Test_hr_x_block_0.npy",
+    "hr_source": ROOT / "Paper/Latest_EBSD_SR_Nature_NMI/Open_718_Test_hr_x_block_0.npy",
     "exp_dir": ROOT
     / "experiments/IN718/direct_reynolds_isometric_seed_runs/"
     / "ocrp_direct_reynolds_isometric_l4_s42",
@@ -54,13 +57,14 @@ OPEN718_FCC_SPEC = {
 
 SAVED_TRIPTYCHS = [
     {
-        "name": "ti_current_direct_reynolds_test7",
-        "symmetry": "D6h",
-        "sample_id": 7,
+        "name": "ti64_dic_current_reynolds_test0",
+        "symmetry": "D6",
+        "sample_id": 0,
         "sr_dir": ROOT
-        / "experiments/Ti_Al_1pct/direct_reynolds_isometric_seed_runs/"
-        / "ocrp_direct_reynolds_isometric_l6_s42/inference/test_best/sr_quaternions",
-        "out_png": FIG_DIR / "main_4x4_TiAl_lr_sr_hr_ipf.png",
+        / "experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/ocrp_w5local_seed_runs/"
+        / "ocrp_direct_reynolds_isometric_l6_w5local_s42/inference/test_best/sr_quaternions",
+        "out_png": FIG_DIR / "main_4x4_Ti64DIC_lr_sr_hr_ipf.png",
+        "scale_bar": {"microns": 50.0, "microns_per_pixel": 0.6, "label": r"50 $\mu$m"},
     },
 ]
 
@@ -140,6 +144,25 @@ def _ipfz_residual_rgb(
     return rgba[..., :3].astype(np.float32, copy=False), vmax
 
 
+def _draw_scale_bar(
+    ax: plt.Axes,
+    img: np.ndarray,
+    *,
+    microns: float,
+    microns_per_pixel: float,
+    label: str,
+) -> None:
+    draw_boxed_scale_bar(
+        ax,
+        img.shape,
+        microns=microns,
+        microns_per_pixel=microns_per_pixel,
+        label=label,
+        position="lower right",
+        fontsize=7.6,
+    )
+
+
 def _render_fig7_triplet(
     *,
     lr_q_arr: np.ndarray,
@@ -148,6 +171,7 @@ def _render_fig7_triplet(
     sym_class,
     out_png: Path,
     scale: int,
+    scale_bar: dict[str, object] | None = None,
     crop_square: bool = True,
     dpi: int = 600,
     panel_px: int = 900,
@@ -223,6 +247,14 @@ def _render_fig7_triplet(
         for r_idx, panels in enumerate((lr_rgbs, sr_rgbs, hr_rgbs)):
             ax = fig.add_subplot(gs[r_idx, c_idx])
             _imshow(ax, panels[c_idx])
+            if scale_bar and r_idx == 2 and c_idx == 2:
+                _draw_scale_bar(
+                    ax,
+                    panels[c_idx],
+                    microns=float(scale_bar["microns"]),
+                    microns_per_pixel=float(scale_bar["microns_per_pixel"]),
+                    label=str(scale_bar["label"]),
+                )
             if r_idx == 0:
                 ax.set_title(title, fontsize=8.0, pad=2.6, fontweight="regular")
 
@@ -249,6 +281,7 @@ def _render_fig7_triplet(
         "rendered_shape_px": [int(fig_px_h), int(fig_px_w)],
         "panel_px": int(panel_px),
         "dpi": int(dpi),
+        "scale_bar": scale_bar,
         "ipfz_residual": "Euclidean RGB residual magnitude |IPF-Z(HR) - IPF-Z(SR)| normalized by sqrt(3).",
         "ipfz_residual_vmax_995": error_vmax,
     }
@@ -394,7 +427,7 @@ def main() -> int:
     EVAL_DIR.mkdir(parents=True, exist_ok=True)
     provenance: dict[str, object] = {
         "script": str(Path(__file__).relative_to(ROOT)),
-        "note": "Current OCRP qualitative manuscript figures rendered from corrected direct-Reynolds-isometric seed-42 outputs. The Fig. 7 FCC panel is regenerated from the Open718 HR array named in the manuscript-side source file.",
+        "note": "Current SG-SRAN qualitative manuscript figures rendered from corrected Reynolds-isometric seed-42 outputs. The Fig. 7 FCC panel is regenerated from the Open718 HR array named in the manuscript-side source file.",
         "figures": [],
     }
 
@@ -408,6 +441,7 @@ def main() -> int:
         sym_class=sym,
         out_png=out_png,
         scale=int(OPEN718_FCC_SPEC["scale"]),
+        scale_bar={"microns": 50.0, "microns_per_pixel": 1.0, "label": r"50 $\mu$m"},
         crop_square=True,
         dpi=600,
         panel_px=900,
@@ -432,6 +466,7 @@ def main() -> int:
             sym_class=sym,
             out_png=out_png,
             scale=4,
+            scale_bar=spec.get("scale_bar"),
             crop_square=True,
             dpi=600,
             panel_px=900,

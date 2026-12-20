@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render Fig. 8 with stagewise errors and a decoded OCRP sample walkthrough."""
+"""Render Fig. 8 with stagewise errors and a decoded SG-SRAN sample walkthrough."""
 
 from __future__ import annotations
 
@@ -25,8 +25,10 @@ import torch
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+LEGACY_EVAL_DIR = ROOT / "Paper/EBSD_SR_Nature_old/evals"
+for path in (ROOT, LEGACY_EVAL_DIR):
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
 
 from analysis.metric_panel_hardened import (  # noqa: E402
     boundary_mask_fast,
@@ -42,21 +44,25 @@ from inference.infer_iso_embedding_sr_attn import (  # noqa: E402
 )
 from training.config_utils import load_and_prepare_config  # noqa: E402
 from training.data_loading import build_dataloader  # noqa: E402
+from analysis.scale_bar_style import draw_boxed_scale_bar  # noqa: E402
 from utils.quat_ops import format_quaternions  # noqa: E402
 from utils.symmetry_utils import resolve_symmetry  # noqa: E402
 from visualization.ipf_render import render_ipf_rgb  # noqa: E402
 
 
-PAPER_DIR = ROOT / "Paper/202608_Umang_EBSD_SR_fwd/EBSD_SR_Nature_NMI"
+PAPER_DIR = Path(
+    os.environ.get("QSR_PAPER_DIR", ROOT / "Paper/Submit_version_Umang")
+).resolve()
 FIG_DIR = PAPER_DIR / "figs"
 EVAL_DIR = PAPER_DIR / "evals"
 OUT_PDF = FIG_DIR / "main_stagewise_progression.pdf"
 OUT_PNG = FIG_DIR / "main_stagewise_progression.png"
-PANEL_CACHE = EVAL_DIR / "fig8_walkthrough_panels_full_sample0.npz"
+SOURCE_EVAL_DIR = Path(os.environ.get("QSR_STAGEWISE_SOURCE_EVAL_DIR", EVAL_DIR))
+PANEL_CACHE = SOURCE_EVAL_DIR / "fig8_walkthrough_panels_full_sample0.npz"
 PANEL_B_EMBED_SCALE = 4
 PNG_DPI = 1000
 NMI_FONT = ["Arial", "Helvetica", "Liberation Sans", "Nimbus Sans", "DejaVu Sans"]
-PANEL_A_Y_MAX_DEG = 6.0
+PANEL_A_Y_MAX_DEG: float | None = None
 PANEL_A_Y_TICK_DEG = 1.0
 
 IN718_EXP = (
@@ -69,12 +75,13 @@ STAGEWISE_INPUTS = [
     {
         "key": "IN718",
         "title": "IN718 (FCC)",
-        "path": EVAL_DIR / "current_direct_reynolds_stagewise_notebook_ckpt_20260708.json",
+        "path": ROOT
+        / "Paper/202607_Umang_EBSD_SR_paper__NMI/EBSD_SR_Nature_v4/evals/current_direct_reynolds_stagewise_20260707.json",
     },
     {
-        "key": "Ti_Al_1pct",
+        "key": "Ti64_DIC",
         "title": "Ti-6Al-4V (HCP)",
-        "path": EVAL_DIR / "current_direct_reynolds_stagewise_ti_20260707.json",
+        "path": SOURCE_EVAL_DIR / "current_direct_reynolds_stagewise_ti64_dic_20260717.json",
     },
 ]
 
@@ -91,7 +98,7 @@ GRID_ROWS = [
     ("encoded_lr", "Encoded LR"),
     ("context_refine", "Context"),
     ("routed_patch", "Routed patch"),
-    ("final_ocrp", "Final OCRP"),
+    ("final_ocrp", "Final SG-SRAN"),
     ("hr_target", "HR target"),
 ]
 GRID_COLS = ["IPF-X", "IPF-Y", "IPF-Z", "Boundary"]
@@ -203,13 +210,14 @@ def plot_stagewise_panel(ax: plt.Axes, payloads: list[dict[str, Any]]) -> list[d
             )
 
     ymin = 0.0
-    ymax = PANEL_A_Y_MAX_DEG
+    ymax_data = float(np.nanmax(np.asarray(all_y, dtype=np.float64) + np.asarray(all_err, dtype=np.float64)))
+    ymax = PANEL_A_Y_MAX_DEG if PANEL_A_Y_MAX_DEG is not None else max(6.0, ymax_data * 1.08)
     ax.set_ylim(ymin, ymax)
     ax.set_xticks(xs)
     ax.set_xticklabels(labels)
-    ax.set_xlabel("OCRP pipeline stage")
+    ax.set_xlabel("SG-SRAN pipeline stage")
     ax.set_ylabel(r"Mean decoded $d_{\mathrm{Stab}}$ ($^\circ$)")
-    ax.yaxis.set_major_locator(MultipleLocator(PANEL_A_Y_TICK_DEG))
+    ax.yaxis.set_major_locator(MultipleLocator(PANEL_A_Y_TICK_DEG if ymax <= 6.5 else 2.0))
     ax.legend(loc="upper right", frameon=True, framealpha=0.96, edgecolor="#ccd3df", fontsize=8.2)
     ax.text(-0.095, 1.05, "a", transform=ax.transAxes, fontsize=13, fontweight="bold")
     return shares
@@ -313,9 +321,29 @@ def stage_to_panels(
     return [*ipfs, boundary_rgb]
 
 
+def draw_scale_bar(
+    ax: plt.Axes,
+    img: np.ndarray,
+    *,
+    microns: float,
+    microns_per_pixel: float,
+    label: str,
+) -> None:
+    draw_boxed_scale_bar(
+        ax,
+        img.shape,
+        microns=microns,
+        microns_per_pixel=microns_per_pixel,
+        label=label,
+        position="lower right",
+        fontsize=5.4,
+        min_box_width_fraction=0.30,  # 0.24 clipped the "50 um" label in panel b
+    )
+
+
 def collect_walkthrough(sample_index: int = 0) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     exp_dir = IN718_EXP.resolve()
-    print("  loading OCRP config/checkpoint", flush=True)
+    print("  loading SG-SRAN config/checkpoint", flush=True)
     cfg = load_and_prepare_config(exp_dir / "config_new.json", EVAL_DIR / "fig8_walkthrough_resolved_config.json")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     checkpoint_path = _resolve_checkpoint(cfg, exp_dir, "epoch_0012.pt")
@@ -372,7 +400,7 @@ def collect_walkthrough(sample_index: int = 0) -> tuple[list[dict[str, Any]], di
     lr_flat, lr_shape = _flatten_quat_chw(lr)
     hr_hwc = hr.detach().cpu().numpy().astype(np.float32)
 
-    print("  forwarding OCRP stages without attention dumps", flush=True)
+    print("  forwarding SG-SRAN stages without attention dumps", flush=True)
     with torch.no_grad():
         feat_lr = model.encode(lr_flat)
         feat_pre = feat_lr
@@ -426,8 +454,8 @@ def collect_walkthrough(sample_index: int = 0) -> tuple[list[dict[str, Any]], di
         },
         {
             "key": "final_ocrp",
-            "label": "Final OCRP",
-            "quat": decode_hr_stage("Final OCRP", feat_hr_after_conv2),
+            "label": "Final SG-SRAN",
+            "quat": decode_hr_stage("Final SG-SRAN", feat_hr_after_conv2),
             "sparse": False,
         },
         {"key": "hr_target", "label": "HR target", "quat": hr_hwc, "sparse": False},
@@ -458,7 +486,7 @@ def collect_walkthrough(sample_index: int = 0) -> tuple[list[dict[str, Any]], di
         "lr_shape": list(lr_hw),
         "hr_shape": list(hr_hw),
         "full_sample": True,
-        "trace_method": "Manual full-field stage trace avoids materializing OCRP attention-alpha auxiliary tensors.",
+        "trace_method": "Manual full-field stage trace avoids materializing SG-SRAN attention-alpha auxiliary tensors.",
         "device": str(device),
     }
     if sample_index == 0:
@@ -505,6 +533,14 @@ def plot_walkthrough_panel(parent_spec: Any, fig: plt.Figure, rows: list[dict[st
                     axis=1,
                 )
             ax.imshow(panel, interpolation="nearest", resample=False)
+            if row["key"] == "hr_target" and col == "IPF-Z":
+                draw_scale_bar(
+                    ax,
+                    panel,
+                    microns=50.0,
+                    microns_per_pixel=1.0 * DISPLAY_STRIDE / PANEL_B_EMBED_SCALE,
+                    label=r"50 $\mu$m",
+                )
             ax.set_xticks([])
             ax.set_yticks([])
             for spine in ax.spines.values():
@@ -572,6 +608,12 @@ def main() -> None:
                 "panel_b_columns": GRID_COLS,
                 "panel_b_display_stride": DISPLAY_STRIDE,
                 "panel_b_embed_scale": PANEL_B_EMBED_SCALE,
+                "panel_b_scale_bar": {
+                    "microns": 50.0,
+                    "hr_microns_per_pixel": 1.0,
+                    "display_microns_per_pixel": 1.0 * DISPLAY_STRIDE / PANEL_B_EMBED_SCALE,
+                    "tile": "HR target, IPF-Z",
+                },
                 "png_dpi": PNG_DPI,
                 "panel_b_ipf_rendering": "Quaternion maps are normalized and hemisphere-aligned before IPF coloring; the IPF color key handles symmetry coloring for the display panel.",
                 "lr_display": "LR and LR-token decoded stages are rendered on the HR canvas only at sampled LR sites; unsampled HR pixels are black.",
