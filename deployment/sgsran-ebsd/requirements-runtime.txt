@@ -1,0 +1,11 @@
+e3nn==0.5.9
+orix==0.13.0
+numpy==2.2.6
+scipy==1.15.1
+matplotlib==3.10.8
+Pillow==11.1.0
+tqdm==4.67.1
+fastapi==0.115.8
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+

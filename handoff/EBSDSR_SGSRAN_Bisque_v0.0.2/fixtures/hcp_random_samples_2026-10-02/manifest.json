@@ -1,0 +1,63 @@
+{
+  "source_resource": "https://bisque2.ece.ucsb.edu/data_service/00-hKagzXUKQB2Nvv8eFr2koQ",
+  "source_blob": "https://bisque2.ece.ucsb.edu/blob_service/00-hKagzXUKQB2Nvv8eFr2koQ?format=raw",
+  "source_name": "Ti64_LR.npy",
+  "source_shape": [
+    34,
+    112,
+    4
+  ],
+  "seed": 20261002,
+  "samples": [
+    {
+      "file": "HCP_sample_01_LR.npy",
+      "shape": [
+        24,
+        64,
+        4
+      ],
+      "row_start": 10,
+      "col_start": 6
+    },
+    {
+      "file": "HCP_sample_02_LR.npy",
+      "shape": [
+        28,
+        80,
+        4
+      ],
+      "row_start": 0,
+      "col_start": 3
+    },
+    {
+      "file": "HCP_sample_03_LR.npy",
+      "shape": [
+        30,
+        96,
+        4
+      ],
+      "row_start": 1,
+      "col_start": 3
+    },
+    {
+      "file": "HCP_sample_04_LR.npy",
+      "shape": [
+        32,
+        104,
+        4
+      ],
+      "row_start": 0,
+      "col_start": 6
+    },
+    {
+      "file": "HCP_sample_05_LR.npy",
+      "shape": [
+        34,
+        112,
+        4
+      ],
+      "row_start": 0,
+      "col_start": 0
+    }
+  ]
+}

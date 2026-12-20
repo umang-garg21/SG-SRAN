@@ -1,0 +1,20 @@
+services:
+  sgsran-ebsd:
+    build:
+      context: .
+    image: sgsran-ebsd:paper
+    ports:
+      - "8000:8000"
+    gpus: all
+    environment:
+      SGSRAN_FCC_CHECKPOINT: /checkpoints/fcc_epoch_0012.pt
+      SGSRAN_HCP_CHECKPOINT: /checkpoints/hcp_best_model.pt
+      SGSRAN_MAX_UPLOAD_BYTES: "134217728"
+    volumes:
+      - ./checkpoints:/checkpoints:ro
+      - ./data:/data:ro
+      - decoder-cache:/cache
+    restart: unless-stopped
+
+volumes:
+  decoder-cache:

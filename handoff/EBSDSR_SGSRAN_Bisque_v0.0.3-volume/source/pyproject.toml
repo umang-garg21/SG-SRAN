@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sgsran-ebsd"
+version = "0.1.0"
+description = "Deployable SG-SRAN inference for FCC/HCP quaternion EBSD maps"
+requires-python = ">=3.10,<3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements-runtime.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sgsran_service*", "models*", "inference*", "training*", "utils*", "visualization*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+

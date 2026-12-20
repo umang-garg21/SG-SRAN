@@ -1,0 +1,45 @@
+{
+  "service": "sgsran-ebsd",
+  "service_version": "0.1.0",
+  "created_utc": "2026-09-30T02:32:08.012116+00:00",
+  "source_name": "IN718_LR.npy",
+  "material": "FCC",
+  "crystal": "fcc",
+  "symmetry": "Oh",
+  "quaternion_order": "wxyz",
+  "scale": [
+    4,
+    4
+  ],
+  "input_shape": [
+    64,
+    64,
+    4
+  ],
+  "output_shape": [
+    256,
+    256,
+    4
+  ],
+  "device": "cuda",
+  "checkpoint_filename": "fcc_epoch_0012.pt",
+  "checkpoint_sha256": "e9f3812afa07deccefea75a9bd31b1f3cf66d1e058d1590da0104cd49556e352",
+  "config_filename": "fcc_paper.json",
+  "ipf_reference_direction": "Z",
+  "versions": {
+    "python_runtime": "3.11.10",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.2.6",
+    "e3nn": "0.5.9",
+    "orix": "0.13.0"
+  },
+  "artifacts": {
+    "input_lr_quaternions": "input_lr_quaternions.npy",
+    "output_sr_quaternions": "output_sr_quaternions.npy",
+    "ebsd_map": "ebsd_super_resolution.npz",
+    "input_lr_ipf": "input_lr_ipf.png",
+    "output_sr_ipf": "output_sr_ipf.png",
+    "comparison_ipf": "comparison_ipf.png",
+    "metadata": "metadata.json"
+  }
+}

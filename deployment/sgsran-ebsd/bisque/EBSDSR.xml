@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<module name="EBSDSR" type="runtime">
+  <tag name="inputs">
+    <tag name="Input Image" type="resource">
+      <template>
+        <tag name="label" value="Input quaternion EBSD map (.npy or .npz)"/>
+        <tag name="accepted_type" value="file"/>
+        <tag name="prohibit_upload" value="True"/>
+      </template>
+    </tag>
+    <tag name="Material Type" type="combo" value="HCP">
+      <template>
+        <tag name="label" value="Crystal type: FCC or HCP"/>
+        <tag name="select" value="HCP"/>
+        <tag name="select" value="FCC"/>
+        <tag name="editable" value="false" type="boolean"/>
+      </template>
+    </tag>
+    <tag name="Input Mode" type="combo" value="IMAGE">
+      <template>
+        <tag name="label" value="Input layout"/>
+        <tag name="description" value="IMAGE=(H,W,4), BATCH=(N,H,W,4), VOLUME=(X,Y,Z,4)"/>
+        <tag name="select" value="IMAGE"/>
+        <tag name="select" value="BATCH"/>
+        <tag name="select" value="VOLUME"/>
+        <tag name="editable" value="false" type="boolean"/>
+      </template>
+    </tag>
+    <tag name="Upsampling Plane" type="combo" value="XY">
+      <template>
+        <tag name="label" value="Plane to upsample"/>
+        <tag name="description" value="For VOLUME choose XY, XZ, or YZ. IMAGE and BATCH require XY."/>
+        <tag name="select" value="XY"/>
+        <tag name="select" value="XZ"/>
+        <tag name="select" value="YZ"/>
+        <tag name="editable" value="false" type="boolean"/>
+      </template>
+    </tag>
+    <tag name="mex_url" type="system-input_resource"/>
+    <tag name="bisque_token" type="system-input_resource"/>
+  </tag>
+
+  <tag name="outputs">
+    <tag name="NonImage">
+      <template>
+        <tag name="label" value="Outputs"/>
+        <tag name="Output Arr" type="file"/>
+        <tag name="Result Bundle" type="file"/>
+        <tag name="Metadata" type="file"/>
+      </template>
+    </tag>
+    <tag name="Input Output IPF" type="image">
+      <template><tag name="label" value="Input / super-resolved IPF comparison"/></template>
+    </tag>
+    <tag name="Input IPF" type="image">
+      <template><tag name="label" value="Input IPF with material-correct key"/></template>
+    </tag>
+    <tag name="Output IPF" type="image">
+      <template><tag name="label" value="Super-resolved IPF with material-correct key"/></template>
+    </tag>
+  </tag>
+
+  <tag name="execute_options">
+    <tag name="iterable" value="Input Image" type="dataset"/>
+  </tag>
+  <tag name="module_options">
+    <tag name="version" value="3"/>
+  </tag>
+  <tag name="display_options">
+    <tag name="group" value="Metadata"/>
+  </tag>
+  <tag name="title" type="string" value="EBSDSR"/>
+  <tag name="authors" type="string" value="Umang Garg et al."/>
+  <tag name="description" type="string" value="Symmetry-aware 4x4 EBSD super-resolution for 2D maps, batches, and XY/XZ/YZ volume planes"/>
+</module>
+

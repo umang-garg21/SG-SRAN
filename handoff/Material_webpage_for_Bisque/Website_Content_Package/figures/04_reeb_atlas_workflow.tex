@@ -1,0 +1,257 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc,fit,positioning,backgrounds}
+
+\definecolor{paper}{HTML}{FBFAF6}
+\definecolor{ink}{HTML}{243139}
+\definecolor{slate}{HTML}{5E6C72}
+\definecolor{orange}{HTML}{B45A3C}
+\definecolor{teal}{HTML}{2D6164}
+\definecolor{cyan}{HTML}{3E6B7A}
+\definecolor{gold}{HTML}{A97E36}
+\definecolor{red}{HTML}{A9474B}
+\definecolor{lightgray}{HTML}{F3F0EA}
+\definecolor{bluegray}{HTML}{EDF2F3}
+\definecolor{lightteal}{HTML}{E8F0ED}
+\definecolor{warm}{HTML}{F4ECE5}
+
+\tikzset{
+  flow/.style={-{Triangle[length=2.8mm,width=3.1mm]}, draw=ink, line width=0.95pt, line cap=round},
+  backmap/.style={-{Triangle[length=2.7mm,width=3mm]}, draw=orange, line width=0.95pt, dashed, line cap=round},
+  card/.style={rounded corners=3.5mm, draw=slate!28, line width=0.55pt, fill=white},
+  loopcard/.style={rounded corners=6mm, draw=orange!42, line width=0.6pt, fill=warm},
+  coolloopcard/.style={rounded corners=6mm, draw=slate!28, line width=0.6pt, fill=white},
+  graphnode/.style={circle, draw=ink, line width=0.75pt, fill=white, minimum size=3.7mm, inner sep=0pt},
+  graphhot/.style={circle, draw=orange, line width=1.1pt, fill=orange!14, minimum size=4.2mm, inner sep=0pt},
+  graphhotteal/.style={circle, draw=teal, line width=1.1pt, fill=teal!14, minimum size=4.2mm, inner sep=0pt},
+  stage/.style={font=\bfseries\fontsize{12.4}{14.4}\selectfont, text=slate, align=center},
+  body/.style={font=\fontsize{12}{14.6}\selectfont, text=ink},
+  tinybody/.style={font=\fontsize{12}{14.3}\selectfont, text=ink},
+  labelsmall/.style={font=\bfseries\fontsize{12}{14.2}\selectfont, text=slate, align=center},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[fill=paper] (0,1.40) rectangle (38,22);
+
+  % Header, following the supplied architecture deck.
+  \node[anchor=west, font=\bfseries\fontsize{12}{14.2}\selectfont, text=orange]
+    at (0.55,21.45) {ARCHITECTURE};
+  \node[anchor=west, font=\rmfamily\bfseries\fontsize{19}{22}\selectfont, text=ink]
+    at (0.55,20.72) {From 3D microstructure to a spatially grounded Reeb atlas};
+  \node[anchor=west, font=\fontsize{12}{14.5}\selectfont, text=slate]
+    at (0.58,20.02) {Architecture for diagnosis, prediction, and intervention};
+
+  % Main-stage cards.
+  \begin{scope}[xscale=1.18,yscale=1.25]
+  \path[card, fill=lightgray]  (0.55,8.45) rectangle (6.05,15.40);
+  \path[card, fill=bluegray]   (6.45,8.45) rectangle (12.05,15.40);
+  \path[card, fill=lightteal]  (12.45,7.75) rectangle (23.10,15.62);
+  \path[card, fill=lightteal]  (23.50,8.45) rectangle (31.90,15.40);
+
+  \node[stage, text=orange] at (3.30,15.02) {PROCESS + DATA};
+  \node[stage, text=cyan] at (9.25,15.02) {PHYSICAL COMPLEX};
+  \node[stage, text=teal] at (17.77,15.25) {REEB ATLAS};
+  \node[stage, text=red] at (27.70,15.02) {PROPERTY / MECHANISM};
+
+  % Stage 1: serial EBSD slices and a real 3D reconstructed volume.
+  \begin{scope}
+    % Affine transform gives each measured section a common oblique image plane;
+    % depth offsets make the serial stack read as a 3D acquisition.
+    \begin{scope}[shift={(0.70,12.35)}, xslant=-0.28, yscale=0.68]
+      \foreach \x/\y/\op in {0/0/0.38,0.18/0.34/0.52,0.36/0.68/0.66,0.54/1.02/0.82,0.72/1.36/1.00}{
+        \node[anchor=south west, inner sep=0pt, opacity=\op, transform shape] at (\x,\y)
+          {\includegraphics[width=1.63cm,height=1.54cm]{diagram_assets/ebsd_ipf_slice.png}};
+        \draw[white, line width=0.55pt, opacity=\op] (\x,\y) rectangle ++(1.63,1.54);
+      }
+    \end{scope}
+    \draw[flow, line width=0.75pt] (0.84,12.45) -- node[left, body] {$z$} (1.22,13.70);
+    \node[labelsmall, text width=2.55cm] at (1.72,11.70) {serial EBSD\\sections};
+
+    \node[inner sep=0pt] at (4.57,13.25)
+      {\includegraphics[width=2.45cm]{diagram_assets/ebsd_3d_volume.png}};
+    \node[labelsmall, text width=2.75cm] at (4.57,11.70) {registered\\IPF volume};
+  \end{scope}
+
+  \path[fill=orange] (2.78,13.12) -- (3.03,13.12) -- (3.03,12.96) --
+    (3.30,13.23) -- (3.03,13.50) -- (3.03,13.34) -- (2.78,13.34) -- cycle;
+  \node[body, align=left, text width=5.70cm] at (3.30,10.20) {
+    \textcolor{orange}{$\blacktriangleright$}\ \textbf{TriBeam 3D EBSD + BSE}\\[0.7mm]
+    \textcolor{orange}{$\blacktriangleright$}\ \textbf{Build / load} directions\\[0.7mm]
+    \textcolor{orange}{$\blacktriangleright$}\ \textbf{Scan} + heat treatment\\[0.7mm]
+    \textcolor{orange}{$\blacktriangleright$}\ \textbf{Mechanical} / HR-DIC};
+  \node[tinybody, text=slate, align=center, font=\bfseries\fontsize{12}{14.3}\selectfont] at (3.30,8.73) {``coordinates $\bullet$ provenance''};
+
+  % Stage 2: the shared physical complex, using a real IPF image as spatial substrate.
+  \node[inner sep=0pt] (physicalmap) at (9.25,12.55)
+    {\includegraphics[width=2.85cm,height=2.85cm]{diagram_assets/ebsd_ipf_slice.png}};
+  \draw[red, line width=2.6pt] (8.34,13.35) circle (0.30);
+  \draw[red, line width=2.3pt, line cap=round] (8.10,13.11) -- (8.58,13.59);
+  \draw[teal, line width=1.05pt] (9.28,11.40) -- (9.68,11.80) -- (10.10,11.52);
+  \fill[red] (10.17,12.95) circle (0.15);
+  \node[tinybody, text=red, anchor=west, font=\bfseries\fontsize{12}{14.3}\selectfont] at (10.76,14.12) {defect};
+  \node[tinybody, text=teal, anchor=east] at (10.55,11.34) {facet / triple line};
+
+  \node[tinybody, anchor=west] at (6.78,10.66)
+    {\textcolor{cyan}{$\blacktriangleright$}\ \textbf{Grains} + hierarchy};
+  \node[tinybody, anchor=west] at (6.78,10.16)
+    {\textcolor{cyan}{$\blacktriangleright$}\ \textbf{Boundary} network};
+  \node[tinybody, anchor=west] at (6.78,9.66)
+    {\textcolor{cyan}{$\blacktriangleright$}\ \textbf{Phase} + orientation};
+  \node[tinybody, anchor=west] at (6.78,9.16)
+    {\textcolor{red}{$\blacktriangleright$}\ \textbf{Defects} + surface};
+  \node[font=\bfseries\fontsize{12}{14.3}\selectfont, text=slate] at (9.25,8.70) {``one shared spatial object''};
+
+  % Stage 3: Reeb atlas, preserving the two-part structure from the PPT.
+  % Fixed-width atlas columns: one descriptor per line prevents spill into an
+  % adjacent family or card while preserving the 12 pt minimum type size.
+  \node[labelsmall, text=orange, text width=5.65cm] at (15.11,14.68)
+    {1\quad VOLUME /\\[-0.5mm]LOAD-CONDITIONED};
+  \node[tinybody, anchor=west] at (12.75,13.90)
+    {\textcolor{orange}{$\blacktriangleright$}\ \textbf{Defect} proximity};
+  \node[tinybody, anchor=west] at (12.75,13.45)
+    {\textcolor{orange}{$\blacktriangleright$}\ \textbf{Slip / Schmid}};
+  \node[tinybody, anchor=west] at (12.75,13.00)
+    {\textcolor{orange}{$\blacktriangleright$}\ \textbf{GND / KAM}};
+  \node[tinybody, anchor=west] at (12.75,12.55)
+    {\textcolor{orange}{$\blacktriangleright$}\ \textbf{Ligament} / surface};
+
+  \node[labelsmall, text=teal, text width=5.65cm] at (20.44,14.68)
+    {2\quad BOUNDARY-\\[-0.5mm]NETWORK};
+  \node[tinybody, anchor=west] at (18.08,13.90)
+    {\textcolor{teal}{$\blacktriangleright$}\ \textbf{Transmissibility}};
+  \node[tinybody, anchor=west] at (18.08,13.45)
+    {\textcolor{teal}{$\blacktriangleright$}\ \textbf{Mismatch}};
+  \node[tinybody, anchor=west] at (18.08,13.00)
+    {\textcolor{teal}{$\blacktriangleright$}\ \textbf{Energy}};
+  \node[tinybody, anchor=west] at (18.08,12.55)
+    {\textcolor{teal}{$\blacktriangleright$}\ \textbf{Percolation}};
+
+  % Reeb graph 1: merge/split tree over scalar level.
+  \draw[slate!55, line width=0.45pt] (13.34,9.90) -- (13.34,12.15);
+  \node[tinybody, rotate=90, text=slate] at (13.02,11.03) {field value $f$};
+  \foreach \yy in {10.05,10.55,11.05,11.55,12.05} {
+    \draw[slate!45, line width=0.35pt] (13.25,\yy) -- (13.43,\yy);
+  }
+  \draw[ink, line width=0.9pt]
+    (15.10,12.00) -- (15.10,11.58)
+    (15.10,11.58) -- (14.52,11.05)
+    (15.10,11.58) -- (15.74,11.05)
+    (14.52,11.05) -- (14.52,10.05)
+    (15.74,11.05) -- (15.74,10.55)
+    (15.74,10.55) -- (15.24,10.05)
+    (15.74,10.55) -- (16.28,10.05);
+  \node[graphnode] at (15.10,12.00) {};
+  \node[graphnode] at (15.10,11.58) {};
+  \node[graphhot]  (hotbranch) at (14.52,11.05) {};
+  \node[graphnode] at (15.74,11.05) {};
+  \node[graphnode] at (14.52,10.05) {};
+  \node[graphnode] at (15.74,10.55) {};
+  \node[graphnode] at (15.24,10.05) {};
+  \node[graphnode] at (16.28,10.05) {};
+  \node[tinybody, align=center, font=\bfseries\fontsize{12}{14.3}\selectfont] at (15.23,9.35) {``components merge / split\\as the threshold changes''};
+
+  % Reeb graph 2: boundary-network connectivity and a persistent cycle.
+  \draw[ink, line width=0.9pt]
+    (19.18,11.76) -- (20.08,12.00) -- (21.00,11.62) -- (20.68,10.90) -- (19.60,10.75) -- cycle
+    (19.60,10.75) -- (19.18,10.05)
+    (20.68,10.90) -- (21.25,10.12)
+    (20.08,12.00) -- (20.10,11.35);
+  \node[graphnode] at (19.18,11.76) {};
+  \node[graphnode] at (20.08,12.00) {};
+  \node[graphhotteal]  at (21.00,11.62) {};
+  \node[graphnode] at (20.68,10.90) {};
+  \node[graphnode] at (19.60,10.75) {};
+  \node[graphnode] at (19.18,10.05) {};
+  \node[graphnode] at (21.25,10.12) {};
+  \node[graphnode] at (20.10,11.35) {};
+  \node[tinybody, align=center, font=\bfseries\fontsize{12}{14.3}\selectfont] at (20.20,9.35) {``bridges $\bullet$ bottlenecks\\cycles $\bullet$ percolating paths''};
+
+  \path[rounded corners=3.5mm, draw=teal!45, fill=white, line width=0.65pt]
+    (12.85,7.90) rectangle (22.70,8.66);
+  \node[font=\bfseries\fontsize{12}{14.2}\selectfont, text=teal] at (17.78,8.28)
+    {CROSS-FIELD MOTIFS + EXACT BACK-MAPPING};
+  \draw[backmap, rounded corners=1.2mm] (hotbranch.west) -- (13.72,11.05) --
+    (13.72,12.24) -- (11.58,12.24) -- (11.58,13.35) -- (8.63,13.35);
+
+  % Stage 4: real final-load Region 11 CP-FFT GAM1 localization render.
+  \node[labelsmall, text=red] at (26.15,14.50) {LOCAL RESPONSE FIELD};
+  \node[inner sep=0pt] at (25.70,12.68)
+    {\includegraphics[width=3.20cm]{diagram_assets/in718_cpfft_slip_localization.png}};
+
+  \node[body, align=left, text width=4.80cm] at (29.68,12.68) {
+    \textcolor{red}{$\blacktriangleright$}\ \textbf{Stress/slip} localization\\[1.0mm]
+    \textcolor{red}{$\blacktriangleright$}\ \textbf{Anisotropy} + load paths\\[1.0mm]
+    \textcolor{red}{$\blacktriangleright$}\ \textbf{Crack} initiation/growth\\[1.0mm]
+    \textcolor{red}{$\blacktriangleright$}\ \textbf{Failure/lifetime}};
+  \path[rounded corners=3.5mm, draw=teal!45, fill=white, line width=0.65pt]
+    (24.42,9.12) rectangle (31.35,10.25);
+  \node[labelsmall, text=teal] at (27.67,9.89) {TARGETED VERIFICATION};
+  \node[tinybody] at (27.67,9.34) {\textbf{CPFE} $\bullet$ \textbf{HR-DIC} $\bullet$ experiments};
+
+  % Main directional flow.
+  \path[fill=cyan] (6.08,11.93) -- (6.25,11.93) -- (6.25,11.78) --
+    (6.42,12.04) -- (6.25,12.30) -- (6.25,12.15) -- (6.08,12.15) -- cycle;
+  \path[fill=teal] (12.08,11.93) -- (12.25,11.93) -- (12.25,11.78) --
+    (12.42,12.04) -- (12.25,12.30) -- (12.25,12.15) -- (12.08,12.15) -- cycle;
+  \path[fill=red] (23.13,11.93) -- (23.30,11.93) -- (23.30,11.78) --
+    (23.47,12.04) -- (23.30,12.30) -- (23.30,12.15) -- (23.13,12.15) -- cycle;
+  \end{scope}
+
+  % Interactive loop: wording and order borrowed from the supplied architecture PPT.
+  \begin{scope}[shift={(3.0,0)}]
+  \node[anchor=west, font=\bfseries\fontsize{12.6}{14.6}\selectfont, text=orange]
+    at (0.55,9.05) {INTERACTIVE GENERATIVE LOOP};
+
+  \path[loopcard] (0.55,2.00) rectangle (7.40,8.50);
+  \path[loopcard] (8.05,2.00) rectangle (15.28,8.50);
+  \path[coolloopcard, fill=bluegray] (15.93,2.00) rectangle (23.16,8.50);
+  \path[coolloopcard, fill=lightteal] (23.81,2.00) rectangle (31.45,8.50);
+
+  \node[stage, text=orange] at (3.98,7.95) {SCIENTIST QUERY / TARGET};
+  \node[body, align=left, text width=6.20cm] at (3.98,6.10) {
+    \textcolor{orange}{$\blacktriangleright$}\ \textbf{Select branch} $\rightarrow$ locate region\\[0.7mm]
+    \textcolor{orange}{$\blacktriangleright$}\ \textbf{Change} load / threshold\\[0.7mm]
+    \textcolor{orange}{$\blacktriangleright$}\ \textbf{Request} a ``what-if'' edit};
+  \node[tinybody, text=slate, font=\bfseries\fontsize{12}{14.3}\selectfont, align=center] at (3.98,3.02) {``direct graph-to-volume control''};
+
+  \node[stage, text=orange] at (11.67,7.78) {PROCESS-CONDITIONED\\GENERATOR};
+  \node[body, align=left, text width=6.70cm] at (11.67,6.00) {
+    \textcolor{orange}{$\blacktriangleright$}\ \textbf{Grain morphology} + orientation\\[0.7mm]
+    \textcolor{orange}{$\blacktriangleright$}\ \textbf{Sub-grain field} +\\[0.2mm]
+    \hspace{5mm}defects / surface\\[0.7mm]
+    \textcolor{orange}{$\blacktriangleright$}\ \textbf{Ensemble} of plausible volumes};
+  \node[tinybody, text=slate, font=\bfseries\fontsize{12}{14.3}\selectfont, align=center] at (11.67,3.02) {``material and process constraints''};
+
+  \node[stage] at (19.55,7.78) {CANDIDATE /\\TOPOLOGICAL AUDIT};
+  \node[body, align=left, text width=6.70cm] at (19.55,6.00) {
+    \textcolor{teal}{$\blacktriangleright$}\ \textbf{Recompute} the Reeb atlas\\[0.7mm]
+    \textcolor{teal}{$\blacktriangleright$}\ \textbf{Check} descriptors + symmetry\\[0.7mm]
+    \textcolor{teal}{$\blacktriangleright$}\ \textbf{Accept} connectivity / motifs};
+  \node[tinybody, text=slate, font=\bfseries\fontsize{12}{14.3}\selectfont, align=center] at (19.55,3.02) {``reject inconsistent candidates''};
+
+  \node[stage, text=teal] at (27.63,7.95) {PREDICT + VERIFY};
+  \node[body, align=left, text width=7.05cm] at (27.63,6.10) {
+    \textcolor{teal}{$\blacktriangleright$}\ \textbf{Localize} + predict properties\\[0.7mm]
+    \textcolor{teal}{$\blacktriangleright$}\ \textbf{Verify} with CPFE / HR-DIC\\[0.7mm]
+    \textcolor{teal}{$\blacktriangleright$}\ \textbf{Report} uncertainty + failure mode};
+  \node[tinybody, text=slate, font=\bfseries\fontsize{12}{14.3}\selectfont, align=center] at (27.63,3.02) {``prediction with independent checks''};
+
+  \path[fill=orange] (7.43,5.33) -- (7.76,5.33) -- (7.76,5.16) --
+    (8.02,5.44) -- (7.76,5.72) -- (7.76,5.55) -- (7.43,5.55) -- cycle;
+  \path[fill=cyan] (15.31,5.33) -- (15.64,5.33) -- (15.64,5.16) --
+    (15.90,5.44) -- (15.64,5.72) -- (15.64,5.55) -- (15.31,5.55) -- cycle;
+  \path[fill=teal] (23.19,5.33) -- (23.52,5.33) -- (23.52,5.16) --
+    (23.78,5.44) -- (23.52,5.72) -- (23.52,5.55) -- (23.19,5.55) -- cycle;
+
+  % Close the generative loop: verified outcomes return to the scientist's query.
+  \draw[-{Triangle[length=3.8mm,width=4.5mm]}, draw=teal, line width=2.2pt,
+        rounded corners=4mm, line cap=round, line join=round]
+    (27.63,2.02) -- (27.63,1.60) -- (3.98,1.60) -- (3.98,2.30);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

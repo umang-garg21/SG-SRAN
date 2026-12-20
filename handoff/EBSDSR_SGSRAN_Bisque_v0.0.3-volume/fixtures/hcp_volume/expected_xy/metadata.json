@@ -1,0 +1,70 @@
+{
+  "service": "sgsran-ebsd",
+  "service_version": "0.2.0",
+  "created_utc": "2026-10-22T01:11:46.346220+00:00",
+  "source_name": "hcp_volume_3x4x2.npy",
+  "material": "HCP",
+  "crystal": "hcp",
+  "symmetry": "D6h",
+  "quaternion_order": "wxyz",
+  "scale": [
+    4,
+    4
+  ],
+  "input_mode": "VOLUME",
+  "upsampling_plane": "XY",
+  "axis_scale": [
+    4,
+    4,
+    1
+  ],
+  "plane_axes": [
+    "X",
+    "Y"
+  ],
+  "slice_axis": "Z",
+  "slice_count": 2,
+  "input_shape": [
+    3,
+    4,
+    2,
+    4
+  ],
+  "output_shape": [
+    12,
+    16,
+    2,
+    4
+  ],
+  "projected_output_bytes": 6144,
+  "device": "cuda:0",
+  "checkpoint_filename": "hcp.pt",
+  "checkpoint_sha256": "20b61e668c54930209f84ff8f726a07d1e0da444c7863c19024247f56db03db0",
+  "config_filename": "hcp_paper.json",
+  "ipf_reference_direction": "Z",
+  "preview": {
+    "kind": "slice montage",
+    "slice_indices": [
+      0,
+      1
+    ],
+    "max_slices": 64,
+    "tile_edge": 192
+  },
+  "versions": {
+    "python_runtime": "3.11.10",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.2.6",
+    "e3nn": "0.5.9",
+    "orix": "0.13.0"
+  },
+  "artifacts": {
+    "input_lr_quaternions": "input_lr_quaternions.npy",
+    "output_sr_quaternions": "output_sr_quaternions.npy",
+    "ebsd_map": "ebsd_super_resolution.npz",
+    "input_lr_ipf": "input_lr_ipf.png",
+    "output_sr_ipf": "output_sr_ipf.png",
+    "comparison_ipf": "comparison_ipf.png",
+    "metadata": "metadata.json"
+  }
+}

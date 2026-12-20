@@ -1,0 +1,18 @@
+services:
+  ebsdsr-bisque:
+    build:
+      context: .
+      dockerfile: Dockerfile.bisque
+    image: ebsdsr:sgsran-paper
+    gpus: all
+    environment:
+      SGSRAN_FCC_CHECKPOINT: /checkpoints/fcc_epoch_0012.pt
+      SGSRAN_HCP_CHECKPOINT: /checkpoints/hcp_best_model.pt
+      SGSRAN_DEFAULT_MATERIAL: HCP
+      SGSRAN_IPF_REF_DIR: Z
+    volumes:
+      - ../checkpoints:/checkpoints:ro
+      - decoder-cache:/cache
+
+volumes:
+  decoder-cache:

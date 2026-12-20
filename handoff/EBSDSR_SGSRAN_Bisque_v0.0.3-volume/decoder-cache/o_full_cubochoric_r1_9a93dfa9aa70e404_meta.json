@@ -1,0 +1,26 @@
+{
+  "cache_version": 2,
+  "group_name": "O",
+  "d6_convention": "z_axis",
+  "embedding_mode": "direct_reynolds",
+  "max_harmonic_l": 4,
+  "metric_calibration": {
+    "metric_calibration": "isometric",
+    "metric_calibration_residual": 2.4285140121094173e-08,
+    "block_betas": [
+      {
+        "name": "projector_l4",
+        "kind": "direct_reynolds_projector",
+        "l": 4,
+        "beta": 0.3872983377221017
+      }
+    ]
+  },
+  "target_irreps": "full",
+  "target_dim": 9,
+  "irreps_a1": "1x4e",
+  "irreps_full": "1x4e",
+  "cubochoric_resolution": 1,
+  "method": "cubochoric",
+  "max_table_rows": null
+}
