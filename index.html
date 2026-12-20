@@ -66,7 +66,7 @@
         <div class="section-inner fact-grid" aria-label="Key numbers">
           <div><strong data-count="27" data-suffix="k">27k</strong><span>trainable parameters, one configuration for FCC and HCP</span></div>
           <div><strong data-count="576" data-suffix="×">576×</strong><span>fewer parameters than RCAN, the strongest IN718 baseline</span></div>
-          <div><strong data-count="12">12</strong><span>training patches still give 2.62° on IN718 (2.58° with all 1,174)</span></div>
+          <div><strong data-count="1" data-suffix="%">1%</strong><span>of the training data still gives 2.62° on IN718 (2.58° with all of it)</span></div>
           <div><strong>1st</strong><span>by mean error on Ti-6Al-4V and on both zero-shot transfers</span></div>
         </div>
       </section>
@@ -272,13 +272,13 @@
         <div class="section-inner data-grid">
           <div class="data-copy">
             <p class="eyebrow">Data efficiency</p>
-            <h2 id="data-title">Twelve training patches are enough</h2>
+            <h2 id="data-title">1% of the training data is enough</h2>
             <p>Paired EBSD data are scarce and slow to acquire. Because symmetry and boundary handling are built into the
               architecture instead of learned, SG-SRAN barely notices when its training set shrinks by 100×.</p>
             <div class="big-stats">
-              <div class="ours"><strong>2.62°</strong><span>SG-SRAN on IN718, trained on 12 patches (1%)</span></div>
-              <div class="ours"><strong>2.58°</strong><span>SG-SRAN trained on all 1,174 patches</span></div>
-              <div class="base"><strong>2.68°</strong><span>QEDSR trained on all 1,174</span></div>
+              <div class="ours"><strong>2.62°</strong><span>SG-SRAN on IN718, trained on 1% of the data</span></div>
+              <div class="ours"><strong>2.58°</strong><span>SG-SRAN trained on all the data</span></div>
+              <div class="base"><strong>2.68°</strong><span>QEDSR trained on all the data</span></div>
             </div>
             <div class="seg" role="group" aria-label="Material" data-ts-material>
               <button data-v="in718" class="is-on">IN718</button>
@@ -286,7 +286,7 @@
             </div>
           </div>
           <figure class="data-fig">
-            <svg class="chart" data-tschart viewBox="0 0 640 380" role="img" aria-label="Error versus number of training patches"></svg>
+            <svg class="chart" data-tschart viewBox="0 0 640 380" role="img" aria-label="Error versus share of the training data used"></svg>
             <figcaption data-ts-note></figcaption>
           </figure>
         </div>

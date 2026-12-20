@@ -729,7 +729,7 @@
       const refs = (mat === "in718" ? ["QEDSR", "Q-RBSA"] : ["QEDSR", "SAN"]).map((m) => T1[mat].find((r) => r.method === m));
       const all = [...ours, ...rcan].map((r) => r.mean).concat(refs.map((r) => r.mean));
       let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
-      const xs = [...ours, ...rcan].map((r) => r.patches);
+      const xs = [...ours, ...rcan].map((r) => r.pct);
       const x0 = Math.log10(Math.min(...xs) * 0.8), x1 = Math.log10(Math.max(...xs) * 1.25);
       const X = (n) => ml + ((Math.log10(n) - x0) / (x1 - x0)) * (W - ml - mr);
       const Y = (v) => mt + ((hi - v) / (hi - lo)) * (H - mt - mb);
@@ -739,8 +739,8 @@
         svgEl("line", { x1: ml, x2: W - mr, y1: Y(v), y2: Y(v) }, g);
         svgEl("text", { x: ml - 8, y: Y(v) + 4, "text-anchor": "end", text: v.toFixed(dp) + "°" }, g);
       });
-      [...new Set(xs)].sort((a, b) => a - b).forEach((n) => svgEl("text", { x: X(n), y: H - mb + 18, "text-anchor": "middle", text: n.toLocaleString() }, g));
-      svgEl("text", { x: (ml + W - mr) / 2, y: H - 12, "text-anchor": "middle", text: "training patches (log scale)" }, g);
+      [...new Set(xs)].sort((a, b) => a - b).forEach((n) => svgEl("text", { x: X(n), y: H - mb + 18, "text-anchor": "middle", text: n + "%" }, g));
+      svgEl("text", { x: (ml + W - mr) / 2, y: H - 12, "text-anchor": "middle", text: "share of the training data used (log scale)" }, g);
       svgEl("text", { x: 12, y: mt - 8, text: "mean error, lower is better", "font-weight": 700 }, g);
       const endLabels = [];
       refs.forEach((r) => {
@@ -749,29 +749,29 @@
         svgEl("text", { x: W - mr + 6, y: Y(r.mean) + 4, text: `${r.method}, all data` }, rg);
       });
       const path = (rows, color, name, dashedFrom) => {
-        const sorted = [...rows].sort((a, b) => a.patches - b.patches);
-        const p = svgEl("polyline", { class: "ts-line " + (name === "SG-SRAN" ? "ts-ours" : "ts-base"), points: sorted.map((r) => `${X(r.patches)},${Y(r.mean)}`).join(" "), stroke: color }, svg);
+        const sorted = [...rows].sort((a, b) => a.pct - b.pct);
+        const p = svgEl("polyline", { class: "ts-line " + (name === "SG-SRAN" ? "ts-ours" : "ts-base"), points: sorted.map((r) => `${X(r.pct)},${Y(r.mean)}`).join(" "), stroke: color }, svg);
         const L = p.getTotalLength ? p.getTotalLength() : 1500;
         p.style.strokeDasharray = L; p.style.strokeDashoffset = RM ? 0 : L;
         sorted.forEach((r) => {
           const extra = r.in_paper === false;
-          svgEl("circle", { cx: X(r.patches), cy: Y(r.mean), r: 5.5, fill: extra ? "#121d1a" : color, stroke: color, "stroke-width": 2 }, svg);
+          svgEl("circle", { cx: X(r.pct), cy: Y(r.mean), r: 5.5, fill: extra ? "#121d1a" : color, stroke: color, "stroke-width": 2 }, svg);
         });
         const last = sorted[sorted.length - 1];
         let ly = Y(last.mean) + 4;
         for (const o of endLabels) if (Math.abs(o - ly) < 16) ly = o + (ly >= o ? 16 : -16);
         endLabels.push(ly);
-        svgEl("text", { x: X(last.patches) + 10, y: ly, class: "lbl", text: name, style: `fill:${color}` }, svg);
+        svgEl("text", { x: X(last.pct) + 10, y: ly, class: "lbl", text: name, style: `fill:${color}` }, svg);
         const first = sorted[0];
-        svgEl("text", { x: X(first.patches), y: Y(first.mean) - 12, "text-anchor": "middle", style: `fill:${color};font-weight:700`, text: first.mean.toFixed(2) + "°" }, svg);
+        svgEl("text", { x: X(first.pct), y: Y(first.mean) - 12, "text-anchor": "middle", style: `fill:${color};font-weight:700`, text: first.mean.toFixed(2) + "°" }, svg);
         return () => tween(1500, (k) => (p.style.strokeDashoffset = L * (1 - k)));
       };
       const a = path(ours, "#f2994a", "SG-SRAN"), b = path(rcan, "#7fa7c9", "RCAN");
       once(svg, () => { a(); setTimeout(b, 300); }, 0.3);
       if (!svg._seen) { svg._seen = true; } else { a(); b(); }
       cap.textContent = mat === "in718"
-        ? "IN718, seed 42, every run with the same number of optimizer steps. Filled points (100%, 50%, 25%) are in the paper's Extended Data Table 7; hollow points (10%, 5%, 2%, 1%) are additional single-seed runs. Dashed lines: other methods trained on all 1,174 patches (five-seed means)."
-        : "Ti-6Al-4V, seed 42, equal optimizer steps (paper Extended Data Table 7). Dashed lines: the two strongest baselines trained on all 581 patches (five-seed means). RCAN's error rises by 3.7° at 25% of the data; SG-SRAN's by 0.04°.";
+        ? "IN718, seed 42, every run with the same number of optimizer steps. Filled points (100%, 50%, 25%) are in the paper's Extended Data Table 7; hollow points (10%, 5%, 2%, 1%) are additional single-seed runs. Dashed lines: other methods trained on all the data (five-seed means)."
+        : "Ti-6Al-4V, seed 42, equal optimizer steps (paper Extended Data Table 7). Dashed lines: the two strongest baselines trained on all the data (five-seed means). RCAN's error rises by 3.7° at 25% of the data; SG-SRAN's by 0.04°.";
     };
     $$("[data-ts-material] button").forEach((b) => b.addEventListener("click", () => {
       mat = b.dataset.v; $$("[data-ts-material] button").forEach((x) => x.classList.toggle("is-on", x === b)); draw();
@@ -798,7 +798,7 @@
           ["k", "lr = hr[::4, ::4]"],
         ],
         copy: "lr = hr[::4, ::4]",
-        note: "Names follow <dataset>_<split>_<hr|lr>_<axis>_block_<id>.npy. A 1,174-patch training set is what the paper used for IN718, but 12 patches already reach 2.62°.",
+        note: "Names follow <dataset>_<split>_<hr|lr>_<axis>_block_<id>.npy. The paper trained IN718 on its full training split, but 1% of it already reaches 2.62°.",
       },
       {
         text: [

@@ -43,8 +43,8 @@ configuration (`5x5` support window, `5 deg` clustering threshold, one `3x3`
 refinement convolution) and differ only in symmetry group, harmonic degree and
 batch size. The trainable backbone contains about `27k` parameters for both,
 compared with `15-16M` for the largest learned baselines. On IN718 the mean
-error stays within `0.04 deg` of the full-data value when trained on as few as
-`12` patches (single seed). Encoder-dictionary round-trip errors are
+error stays within `0.04 deg` of the full-data value when trained on as little as
+`1%` of the training patches (single seed). Encoder-dictionary round-trip errors are
 `0.0076 rad` for FCC and `0.0079 rad` for HCP.
 
 <p>
