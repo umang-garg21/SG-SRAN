@@ -58,9 +58,11 @@ def mis(a, b) -> np.ndarray:
 
 
 def err_rgb(e: np.ndarray, vmax: float = 15.0) -> np.ndarray:
-    import matplotlib
-    cmap = matplotlib.colormaps["magma"]
-    return (cmap(np.clip(e / vmax, 0, 1))[..., :3] * 255).astype(np.uint8)
+    """Misorientation error to the page's neutral ramp: background -> grey -> white at >= vmax."""
+    stops = np.array([[11, 19, 17], [52, 70, 66], [150, 170, 165], [255, 255, 255]], float)
+    pos = np.array([0, 0.35, 0.7, 1.0])
+    t = np.clip(e / vmax, 0, 1)
+    return np.stack([np.interp(t, pos, stops[:, c]) for c in range(3)], -1).astype(np.uint8)
 
 
 def bicubic_up(lr, f=4):  # identical to analysis/metric_panel_with_classical.py
