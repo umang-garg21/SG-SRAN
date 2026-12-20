@@ -35,6 +35,27 @@ from training.seed_utils import get_seed_from_config, set_seed
 from utils.symmetry_utils import resolve_symmetry
 
 
+
+def _init_param_names(cls) -> set:
+    """Named constructor arguments of a model class.
+
+    A subclass whose __init__ only forwards ``*args, **kwargs`` (e.g. the no-routing
+    controls) would otherwise expose no names, and every config value would be filtered
+    out, silently building the model from code defaults. Walk the MRO until a class
+    with named arguments and no **kwargs is reached.
+    """
+    names: set = set()
+    for klass in cls.__mro__:
+        init = klass.__dict__.get("__init__")
+        if init is None:
+            continue
+        params = inspect.signature(init).parameters
+        names |= {n for n, p in params.items() if p.kind not in (p.VAR_POSITIONAL, p.VAR_KEYWORD)}
+        if not any(p.kind == p.VAR_KEYWORD for p in params.values()):
+            break
+    names.discard("self")
+    return names
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Train quaternion SR model")
     parser.add_argument(
@@ -1788,7 +1809,7 @@ def main() -> None:
             print(f"[warning] {split} split unavailable ({_e}); falling back to train split.")
             loaders[split] = loaders["train"]
 
-    _init_params = set(inspect.signature(IsoEmbeddingSRAttn.__init__).parameters)
+    _init_params = _init_param_names(IsoEmbeddingSRAttn)
 
     model_kwargs = {
         "crystal": str(getattr(cfg, "crystal", "fcc")),
@@ -2118,6 +2139,10 @@ def main() -> None:
     cuda_empty_cache_every = int(getattr(cfg, "cuda_empty_cache_every", 0))
     epochs = int(cfg.epochs)
     sym_class = resolve_symmetry(getattr(cfg, "symmetry_group", "O"))
+    # Validate every `val_freq` epochs (default 1 = every epoch, the published behaviour) and
+    # always on the last epoch. Used by reduced-data runs that scale epochs by 1/fraction, so
+    # validation keeps the same spacing in optimizer steps as the full-data run.
+    val_freq = max(1, int(getattr(cfg, "val_freq", 1) or 1))
 
     for epoch in range(start_epoch, epochs):
         model_core = _unwrap_model(model)
@@ -2140,18 +2165,23 @@ def main() -> None:
             cuda_empty_cache_every=cuda_empty_cache_every,
             tv_loss_weight=tv_loss_weight,
         )
-        val_loss, val_metrics = _validate_one_epoch(
-            model_core,
-            loaders["val"],
-            device,
-            use_amp=use_amp,
-            amp_dtype=amp_dtype,
-            tv_loss_weight=tv_loss_weight,
-        )
+        do_val = ((epoch + 1) % val_freq == 0) or (epoch + 1 == epochs)
+        if do_val:
+            val_loss, val_metrics = _validate_one_epoch(
+                model_core,
+                loaders["val"],
+                device,
+                use_amp=use_amp,
+                amp_dtype=amp_dtype,
+                tv_loss_weight=tv_loss_weight,
+            )
+        else:
+            val_loss, val_metrics = float("inf"), {}
 
         if scheduler is not None:
             if isinstance(scheduler, torch.optim.lr_scheduler.ReduceLROnPlateau):
-                scheduler.step(float(val_loss))
+                if do_val:
+                    scheduler.step(float(val_loss))
             else:
                 scheduler.step()
         current_lr = float(optimizer.param_groups[0]["lr"])

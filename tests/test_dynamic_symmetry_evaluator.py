@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-EVAL_DIR = ROOT / "Paper/EBSD_SR_Nature_v3/evals"
+EVAL_DIR = ROOT / "Paper/EBSD_SR_Nature_old/evals"
 if str(EVAL_DIR) not in sys.path:
     sys.path.insert(0, str(EVAL_DIR))
 

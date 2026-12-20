@@ -40,7 +40,7 @@ class _LatentInterpolationUpsampler(nn.Module):
             raise ValueError(f"mode must be 'bicubic' or 'nearest', got {mode}")
         self.mode = mode
 
-    def forward(self, lr_quats, feat_lr, lr_shape, return_aux: bool = False):
+    def forward(self, lr_quats, feat_lr, lr_shape, return_aux: bool = False, **_unused):
         batched = feat_lr.dim() == 3
         if not batched:
             feat_lr = feat_lr.unsqueeze(0)

@@ -955,8 +955,9 @@ class LocalIsoCrystalEmbedding(nn.Module):
         Preserve the projected irrep blocks, but scale them so the combined
         direct-Reynolds feature map is locally isometric at the identity.
 
-        We solve for squared scalar block scales x_i in
-            sum_i x_i J_i J_i^T ~= I_3.
+        With J_i shaped (feature_dim_i, 3), we solve for squared scalar
+        block scales x_i in
+            sum_i x_i J_i^T J_i ~= I_3.
         If the constraints are underdetermined, use the solution closest to a
         common global scale so no harmonic is arbitrarily emphasized.
         """

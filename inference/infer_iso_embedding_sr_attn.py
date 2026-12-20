@@ -25,6 +25,27 @@ from utils.symmetry_utils import resolve_symmetry
 from visualization.visualize_sr_results import render_sr_hr_lr_side_by_side
 
 
+
+def _init_param_names(cls) -> set:
+    """Named constructor arguments of a model class.
+
+    A subclass whose __init__ only forwards ``*args, **kwargs`` (e.g. the no-routing
+    controls) would otherwise expose no names, and every config value would be filtered
+    out, silently building the model from code defaults. Walk the MRO until a class
+    with named arguments and no **kwargs is reached.
+    """
+    names: set = set()
+    for klass in cls.__mro__:
+        init = klass.__dict__.get("__init__")
+        if init is None:
+            continue
+        params = inspect.signature(init).parameters
+        names |= {n for n, p in params.items() if p.kind not in (p.VAR_POSITIONAL, p.VAR_KEYWORD)}
+        if not any(p.kind == p.VAR_KEYWORD for p in params.values()):
+            break
+    names.discard("self")
+    return names
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Inference for IsoEmbeddingSRAttn")
     parser.add_argument("--exp_dir", required=True, type=str, help="Experiment directory.")
@@ -162,7 +183,7 @@ def _load_model_from_checkpoint(
     model_cls, model_module, model_class = _resolve_model_class(cfg)
     print(f"Model: {model_module}.{model_class}")
 
-    init_params = set(inspect.signature(model_cls.__init__).parameters)
+    init_params = _init_param_names(model_cls)
     model_kwargs = {
         "crystal": str(getattr(cfg, "crystal", "fcc")),
         "d6_convention": str(getattr(cfg, "d6_convention", "z_axis")),
