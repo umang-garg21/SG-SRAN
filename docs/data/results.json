@@ -1,0 +1,613 @@
+{
+ "table1": {
+  "in718": [
+   {
+    "method": "Nearest",
+    "params_k": null,
+    "mean": 4.45,
+    "sd": 0.6,
+    "median": 1.0,
+    "bf1": 0.425,
+    "kind": "interp"
+   },
+   {
+    "method": "Bicubic",
+    "params_k": null,
+    "mean": 6.71,
+    "sd": 0.99,
+    "median": 1.22,
+    "bf1": 0.432,
+    "kind": "interp"
+   },
+   {
+    "method": "SLERP",
+    "params_k": null,
+    "mean": 6.16,
+    "sd": 1.0,
+    "median": 0.88,
+    "bf1": 0.442,
+    "kind": "interp"
+   },
+   {
+    "method": "Symm-SLERP",
+    "params_k": null,
+    "mean": 4.92,
+    "sd": 0.65,
+    "median": 0.86,
+    "bf1": 0.477,
+    "kind": "interp"
+   },
+   {
+    "method": "Atindama",
+    "params_k": 25784,
+    "mean": 7.14,
+    "sd": 0.42,
+    "median": 2.82,
+    "bf1": 0.4,
+    "kind": "learned"
+   },
+   {
+    "method": "Q-RBSA",
+    "params_k": 6175,
+    "mean": 3.05,
+    "sd": 0.12,
+    "median": 0.76,
+    "bf1": 0.665,
+    "kind": "learned"
+   },
+   {
+    "method": "QEDSR",
+    "params_k": 1815,
+    "mean": 2.68,
+    "sd": 0.01,
+    "median": 0.6,
+    "bf1": 0.626,
+    "kind": "learned"
+   },
+   {
+    "method": "EDSR",
+    "params_k": 7241,
+    "mean": 2.59,
+    "sd": 0.04,
+    "median": 0.61,
+    "bf1": 0.647,
+    "kind": "learned"
+   },
+   {
+    "method": "RCAN",
+    "params_k": 15594,
+    "mean": 2.52,
+    "sd": 0.04,
+    "median": 0.65,
+    "bf1": 0.678,
+    "kind": "learned"
+   },
+   {
+    "method": "SAN",
+    "params_k": 15862,
+    "mean": 2.62,
+    "sd": 0.03,
+    "median": 0.61,
+    "bf1": 0.64,
+    "kind": "learned"
+   },
+   {
+    "method": "HAN",
+    "params_k": 16073,
+    "mean": 2.63,
+    "sd": 0.05,
+    "median": 0.62,
+    "bf1": 0.643,
+    "kind": "learned"
+   },
+   {
+    "method": "SG-SRAN",
+    "params_k": 27,
+    "mean": 2.57,
+    "sd": 0.04,
+    "median": 0.58,
+    "bf1": 0.668,
+    "kind": "ours"
+   }
+  ],
+  "ti64": [
+   {
+    "method": "Nearest",
+    "params_k": null,
+    "mean": 13.85,
+    "sd": null,
+    "median": 0.68,
+    "bf1": 0.544,
+    "kind": "interp"
+   },
+   {
+    "method": "Bicubic",
+    "params_k": null,
+    "mean": 20.96,
+    "sd": null,
+    "median": 11.68,
+    "bf1": 0.611,
+    "kind": "interp"
+   },
+   {
+    "method": "SLERP",
+    "params_k": null,
+    "mean": 20.72,
+    "sd": null,
+    "median": 11.39,
+    "bf1": 0.605,
+    "kind": "interp"
+   },
+   {
+    "method": "Symm-SLERP",
+    "params_k": null,
+    "mean": 14.94,
+    "sd": null,
+    "median": 7.22,
+    "bf1": 0.561,
+    "kind": "interp"
+   },
+   {
+    "method": "Atindama",
+    "params_k": 25784,
+    "mean": 20.76,
+    "sd": 0.47,
+    "median": 13.03,
+    "bf1": 0.618,
+    "kind": "learned"
+   },
+   {
+    "method": "Q-RBSA",
+    "params_k": 6175,
+    "mean": 10.36,
+    "sd": 0.09,
+    "median": 1.0,
+    "bf1": 0.62,
+    "kind": "learned"
+   },
+   {
+    "method": "QEDSR",
+    "params_k": 1815,
+    "mean": 10.09,
+    "sd": 0.03,
+    "median": 0.66,
+    "bf1": 0.619,
+    "kind": "learned"
+   },
+   {
+    "method": "EDSR",
+    "params_k": 7241,
+    "mean": 11.72,
+    "sd": 3.55,
+    "median": 3.34,
+    "bf1": 0.609,
+    "kind": "learned"
+   },
+   {
+    "method": "RCAN",
+    "params_k": 15594,
+    "mean": 10.74,
+    "sd": 0.69,
+    "median": 1.88,
+    "bf1": 0.613,
+    "kind": "learned"
+   },
+   {
+    "method": "SAN",
+    "params_k": 15862,
+    "mean": 10.27,
+    "sd": 0.15,
+    "median": 1.18,
+    "bf1": 0.621,
+    "kind": "learned"
+   },
+   {
+    "method": "HAN",
+    "params_k": 16073,
+    "mean": 10.64,
+    "sd": 0.64,
+    "median": 1.79,
+    "bf1": 0.624,
+    "kind": "learned"
+   },
+   {
+    "method": "SG-SRAN",
+    "params_k": 27,
+    "mean": 9.54,
+    "sd": 0.12,
+    "median": 0.48,
+    "bf1": 0.639,
+    "kind": "ours"
+   }
+  ]
+ },
+ "zero_shot": {
+  "coni": {
+   "label": "IN718 \u2192 CoNi (FCC)",
+   "rows": [
+    {
+     "method": "Nearest",
+     "mean": 2.85,
+     "bf1": 0.405
+    },
+    {
+     "method": "QEDSR",
+     "mean": 1.66,
+     "bf1": 0.628
+    },
+    {
+     "method": "RCAN",
+     "mean": 1.66,
+     "bf1": 0.64
+    },
+    {
+     "method": "SAN",
+     "mean": 1.62,
+     "bf1": 0.631
+    },
+    {
+     "method": "HAN",
+     "mean": 1.68,
+     "bf1": 0.675
+    },
+    {
+     "method": "SG-SRAN",
+     "mean": 1.58,
+     "bf1": 0.683
+    }
+   ]
+  },
+  "tial": {
+   "label": "Ti-6Al-4V \u2192 Ti-Al (HCP)",
+   "rows": [
+    {
+     "method": "Nearest",
+     "mean": 2.21,
+     "bf1": 0.393
+    },
+    {
+     "method": "QEDSR",
+     "mean": 1.68,
+     "bf1": 0.536
+    },
+    {
+     "method": "RCAN",
+     "mean": 5.15,
+     "bf1": 0.456
+    },
+    {
+     "method": "SAN",
+     "mean": 1.99,
+     "bf1": 0.514
+    },
+    {
+     "method": "HAN",
+     "mean": 3.07,
+     "bf1": 0.47
+    },
+    {
+     "method": "SG-SRAN",
+     "mean": 1.21,
+     "bf1": 0.63
+    }
+   ]
+  }
+ },
+ "train_size": {
+  "in718_sgsran": [
+   {
+    "pct": 100,
+    "patches": 1174,
+    "mean": 2.581,
+    "bf1": 0.669,
+    "in_paper": true
+   },
+   {
+    "pct": 50,
+    "patches": 587,
+    "mean": 2.577,
+    "bf1": 0.666,
+    "in_paper": true
+   },
+   {
+    "pct": 25,
+    "patches": 294,
+    "mean": 2.538,
+    "bf1": 0.667,
+    "in_paper": true
+   },
+   {
+    "pct": 10,
+    "patches": 117,
+    "mean": 2.546,
+    "bf1": 0.668,
+    "in_paper": false
+   },
+   {
+    "pct": 5,
+    "patches": 59,
+    "mean": 2.566,
+    "bf1": 0.668,
+    "in_paper": false
+   },
+   {
+    "pct": 2,
+    "patches": 23,
+    "mean": 2.598,
+    "bf1": 0.664,
+    "in_paper": false
+   },
+   {
+    "pct": 1,
+    "patches": 12,
+    "mean": 2.617,
+    "bf1": 0.66,
+    "in_paper": false
+   }
+  ],
+  "in718_rcan": [
+   {
+    "pct": 100,
+    "patches": 1174,
+    "mean": 2.52,
+    "bf1": 0.703
+   },
+   {
+    "pct": 50,
+    "patches": 587,
+    "mean": 2.64,
+    "bf1": 0.643
+   },
+   {
+    "pct": 25,
+    "patches": 294,
+    "mean": 2.83,
+    "bf1": 0.637
+   }
+  ],
+  "ti64_sgsran": [
+   {
+    "pct": 100,
+    "patches": 581,
+    "mean": 9.43
+   },
+   {
+    "pct": 50,
+    "patches": 290,
+    "mean": 9.43
+   },
+   {
+    "pct": 25,
+    "patches": 145,
+    "mean": 9.47
+   }
+  ],
+  "ti64_rcan": [
+   {
+    "pct": 100,
+    "patches": 581,
+    "mean": 11.96
+   },
+   {
+    "pct": 50,
+    "patches": 290,
+    "mean": 12.32
+   },
+   {
+    "pct": 25,
+    "patches": 145,
+    "mean": 15.65
+   }
+  ]
+ },
+ "stagewise": {
+  "stage_means_deg": {
+   "encode_lr": 4.490924418378039,
+   "context_refine": 4.478082426551248,
+   "routed_patch": 2.5868417722027317,
+   "hr_refine_1": 2.5931489889313575,
+   "hr_refine_2": 2.5931489889313575
+  },
+  "routed_step_share_of_total_drop_pct": 99.65566130761478,
+  "final_minus_routed_deg": 0.006307216728625775,
+  "max_abs_change_after_routing_deg": 0.006307216728625775,
+  "hr_refine_2_equals_hr_refine_1": true,
+  "published_IN718": {
+   "routed_share_pct": 98.0,
+   "hr_refinement_change_at_most_deg": 0.02
+  },
+  "n_samples": 147
+ },
+ "crop": {
+  "sgsran": {
+   "mean_deg": 2.2763314247131348,
+   "median_deg": 0.5733473300933838
+  },
+  "routed": {
+   "mean_deg": 2.275465250015259,
+   "median_deg": 0.5787820219993591
+  },
+  "bicubic": {
+   "mean_deg": 6.048572540283203,
+   "median_deg": 1.2486464977264404
+  },
+  "nearest": {
+   "mean_deg": 3.9994912147521973,
+   "median_deg": 0.9993541240692139
+  },
+  "rcan": {
+   "mean_deg": 2.3203177452087402,
+   "median_deg": 0.6489099264144897
+  },
+  "encode_roundtrip_mean_deg": 0.09428884834051132,
+  "slice": 104,
+  "crop": [
+   201,
+   137
+  ],
+  "crop_size": 256,
+  "slice_shape": [
+   526,
+   393
+  ],
+  "routing_region_lr": [
+   42,
+   12,
+   12,
+   12
+  ],
+  "profile_row": 176
+ },
+ "gallery": {
+  "in718": {
+   "sample": 0,
+   "rows": [
+    {
+     "method": "Nearest",
+     "slug": "nearest",
+     "mean_deg": 4.0,
+     "median_deg": 1.0
+    },
+    {
+     "method": "Bicubic",
+     "slug": "bicubic",
+     "mean_deg": 6.05,
+     "median_deg": 1.25
+    },
+    {
+     "method": "Atindama",
+     "slug": "atindama",
+     "mean_deg": 6.16,
+     "median_deg": 2.52
+    },
+    {
+     "method": "Q-RBSA",
+     "slug": "qrbsa",
+     "mean_deg": 2.78,
+     "median_deg": 0.74
+    },
+    {
+     "method": "QEDSR",
+     "slug": "qedsr",
+     "mean_deg": 2.45,
+     "median_deg": 0.59
+    },
+    {
+     "method": "EDSR",
+     "slug": "edsr",
+     "mean_deg": 2.39,
+     "median_deg": 0.6
+    },
+    {
+     "method": "RCAN",
+     "slug": "rcan",
+     "mean_deg": 2.32,
+     "median_deg": 0.65
+    },
+    {
+     "method": "SAN",
+     "slug": "san",
+     "mean_deg": 2.41,
+     "median_deg": 0.61
+    },
+    {
+     "method": "HAN",
+     "slug": "han",
+     "mean_deg": 2.44,
+     "median_deg": 0.6
+    },
+    {
+     "method": "SG-SRAN",
+     "slug": "sgsran",
+     "mean_deg": 2.28,
+     "median_deg": 0.57
+    }
+   ]
+  },
+  "ti64_selection": {
+   "sgsran_test_mean_seed42": 9.432146072387695,
+   "picked_sample": 67,
+   "picked_err": 9.474505424499512
+  },
+  "ti64": {
+   "sample": 67,
+   "rows": [
+    {
+     "method": "Nearest",
+     "slug": "nearest",
+     "mean_deg": 14.58,
+     "median_deg": 0.71
+    },
+    {
+     "method": "Bicubic",
+     "slug": "bicubic",
+     "mean_deg": 22.32,
+     "median_deg": 12.4
+    },
+    {
+     "method": "Atindama",
+     "slug": "atindama",
+     "mean_deg": 20.61,
+     "median_deg": 11.98
+    },
+    {
+     "method": "Q-RBSA",
+     "slug": "qrbsa",
+     "mean_deg": 10.38,
+     "median_deg": 1.03
+    },
+    {
+     "method": "QEDSR",
+     "slug": "qedsr",
+     "mean_deg": 10.01,
+     "median_deg": 0.79
+    },
+    {
+     "method": "EDSR",
+     "slug": "edsr",
+     "mean_deg": 10.02,
+     "median_deg": 0.75
+    },
+    {
+     "method": "RCAN",
+     "slug": "rcan",
+     "mean_deg": 11.83,
+     "median_deg": 5.01
+    },
+    {
+     "method": "SAN",
+     "slug": "san",
+     "mean_deg": 10.21,
+     "median_deg": 1.21
+    },
+    {
+     "method": "HAN",
+     "slug": "han",
+     "mean_deg": 10.35,
+     "median_deg": 1.49
+    },
+    {
+     "method": "SG-SRAN",
+     "slug": "sgsran",
+     "mean_deg": 9.47,
+     "median_deg": 0.49
+    }
+   ]
+  }
+ },
+ "slice104": {
+  "sgsran_mean": 2.54,
+  "nearest_mean": 4.45,
+  "shape": [
+   526,
+   393
+  ]
+ },
+ "params": {
+  "sgsran_in718": 27076,
+  "sgsran_ti64": 27355,
+  "rcan": 15594000
+ },
+ "decode_seconds_per_patch": 6.95,
+ "encode_plus_backbone_ms": 14
+}

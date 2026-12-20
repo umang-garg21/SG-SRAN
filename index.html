@@ -3,276 +3,314 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="SG-SRAN performs crystal-symmetry-aware super-resolution of EBSD orientation maps in an invariant latent space."
-    >
-    <meta property="og:title" content="SG-SRAN">
-    <meta
-      property="og:description"
-      content="Symmetry-aware super-resolution of crystal orientation maps via invariant latent-space learning."
-    >
+    <meta name="description" content="SG-SRAN super-resolves EBSD crystal-orientation maps in a symmetry-invariant latent space with 27k parameters.">
+    <meta property="og:title" content="SG-SRAN: symmetry-aware EBSD super-resolution">
+    <meta property="og:description" content="Recover high-resolution crystal-orientation maps from 16× fewer measured points with a 27k-parameter model that respects crystal symmetry and grain boundaries.">
     <meta property="og:image" content="docs/assets/in718-reconstruction.webp">
     <meta name="theme-color" content="#173f35">
     <title>SG-SRAN | Symmetry-aware EBSD super-resolution</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="docs/site.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-
     <header class="site-header">
       <a class="wordmark" href="#top" aria-label="SG-SRAN home">SG-SRAN</a>
       <nav aria-label="Primary navigation">
+        <a href="#volume">Volume</a>
+        <a href="#why">Why</a>
         <a href="#method">Method</a>
-        <a href="#evidence">Evidence</a>
+        <a href="#results">Results</a>
+        <a href="#data">Data</a>
         <a href="#use">Use</a>
         <a href="https://github.com/umang-garg21/SG-SRAN">Code</a>
       </nav>
     </header>
 
     <main id="main">
+      <!-- ============ HERO ============ -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-scrim" aria-hidden="true"></div>
-        <div class="hero-content">
-          <p class="eyebrow">Crystal orientation super-resolution</p>
-          <h1 id="hero-title">SG-SRAN</h1>
-          <p class="hero-subtitle">
-            Symmetry-aware super-resolution of EBSD orientation maps via
-            invariant latent-space learning.
-          </p>
-          <p class="hero-summary">
-            The model respects crystal symmetry before it learns spatial
-            reconstruction, then routes high-resolution predictions among
-            locally supported orientation branches.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#method">Read the method</a>
-            <a class="button button-secondary" href="https://github.com/umang-garg21/SG-SRAN">
-              View repository
-            </a>
+        <div class="section-inner hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Crystal-orientation super-resolution</p>
+            <h1 id="hero-title">Measure 1&nbsp;point in&nbsp;16.<br>Recover the grain&nbsp;map.</h1>
+            <p class="hero-summary">
+              SG-SRAN turns a coarse EBSD orientation map into one with 4 × 4 more points. It works on
+              crystal orientations rather than raw numbers, so symmetry-equivalent orientations are never
+              averaged into wrong ones and grain boundaries stay sharp.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#volume">See it on a 3D volume</a>
+              <a class="button button-secondary" href="https://github.com/umang-garg21/SG-SRAN">View code</a>
+            </div>
           </div>
+          <figure class="hero-figure">
+            <div class="compare" data-compare data-left="docs/assets/crop/lr_sparse.webp" data-right="docs/assets/crop/sgsran.webp"
+                 data-left-label="Measured points (1 in 16)" data-right-label="SG-SRAN" data-pixelated data-autosweep></div>
+            <figcaption>Drag the divider. IN718 held-out test patch, IPF-Z colours. Black marks rows and columns
+              that were not measured.</figcaption>
+          </figure>
+        </div>
+        <div class="section-inner fact-grid" aria-label="Key numbers">
+          <div><strong>27k</strong><span>trainable parameters, one configuration for FCC and HCP</span></div>
+          <div><strong>576×</strong><span>fewer parameters than RCAN, the strongest IN718 baseline</span></div>
+          <div><strong>12</strong><span>training patches still give 2.62° on IN718 (2.58° with all 1,174)</span></div>
+          <div><strong>1st</strong><span>by mean error on Ti-6Al-4V and on both zero-shot transfers</span></div>
         </div>
       </section>
 
-      <section class="facts" aria-label="Project summary">
-        <div class="section-inner fact-grid">
-          <div>
-            <strong>FCC</strong>
-            <span>proper cubic group O</span>
-          </div>
-          <div>
-            <strong>HCP</strong>
-            <span>proper hexagonal group D6</span>
-          </div>
-          <div>
-            <strong>4x4</strong>
-            <span>reported reconstruction setting</span>
-          </div>
-          <div>
-            <strong>27-49k</strong>
-            <span>trainable backbone parameters</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="method">
+      <!-- ============ VOLUME ============ -->
+      <section class="section volume-section" id="volume" aria-labelledby="volume-title">
         <div class="section-inner">
           <div class="section-heading">
-            <p class="eyebrow">Method</p>
-            <h2>Work on orientations, not raw coordinates</h2>
-            <p>
-              A crystal orientation is an equivalence class in
-              <span class="math">SO(3)/G</span>. SG-SRAN encodes that quotient
-              structure explicitly and keeps the learned backbone compact.
-            </p>
+            <p class="eyebrow">From a coarse volume to a sharp one</p>
+            <h2 id="volume-title">One slice at a time, the whole volume</h2>
+            <p>A serial-section EBSD volume of the nickel superalloy IN718: 549 slices, each 526 × 393
+              orientation measurements. Step through how a coarse acquisition becomes a full-resolution volume.</p>
+          </div>
+          <div class="volume-stage" data-volume>
+            <div class="volume-3d">
+              <div class="vol-scene" aria-label="3D view of the IN718 orientation volume; drag to rotate" role="img"><div class="vol-box"></div></div>
+              <div class="vol-hud">
+                <div class="seg" role="group" aria-label="Volume shown">
+                  <button data-kind="hr" class="is-on">Measured</button>
+                  <button data-kind="lr">Coarse input</button>
+                  <button data-kind="sr">SG-SRAN</button>
+                </div>
+                <label class="cut-label">Cut at slice
+                  <input type="range" min="0" max="12" step="1" value="0" data-cut aria-label="Cut position">
+                  <output data-cut-out>0</output>
+                </label>
+              </div>
+              <p class="hint">Drag to rotate</p>
+            </div>
+            <div class="volume-side">
+              <ol class="steps" data-vol-steps>
+                <li data-step="0"><h3>A measured volume</h3><p>Every point is an indexed crystal orientation, coloured by the IPF-Z key. Each patch of colour is one grain.</p></li>
+                <li data-step="1"><h3>Acquire it coarsely</h3><p>Keep every 4th row and every 4th column in each slice. Black shows what is skipped: 15 of every 16 points are never indexed.</p></li>
+                <li data-step="2"><h3>Take one slice</h3><p>Slice 104 is a held-out test slice that the model never saw in training.</p></li>
+                <li data-step="3"><h3>Super-resolve it</h3><p>SG-SRAN fills in the missing points. Mean error against the measured slice: <b data-r="slice104.sgsran_mean" data-fix="2"></b>°, against <b data-r="slice104.nearest_mean" data-fix="2"></b>° for copying the nearest measured point.</p></li>
+                <li data-step="4"><h3>Repeat for every slice</h3><p>The same 2D model applied slice by slice rebuilds the full-resolution volume. Use the cut slider and the switch to compare.</p></li>
+              </ol>
+              <div class="slice-panel">
+                <div class="compare compare-tall" data-compare data-left="docs/assets/vol/lr_x104.webp" data-right="docs/assets/vol/sr_x104.webp"
+                     data-left-label="Slice 104, measured points" data-right-label="SG-SRAN" data-pixelated></div>
+              </div>
+              <div class="step-controls">
+                <button class="button button-small" data-vol-prev aria-label="Previous step">←</button>
+                <button class="button button-small" data-vol-play aria-label="Play or pause">Pause</button>
+                <button class="button button-small" data-vol-next aria-label="Next step">→</button>
+              </div>
+            </div>
+          </div>
+          <p class="note">The rendered volume mixes training, validation and test slices. Slice 104 and every number on
+            this page come from held-out test data. The SG-SRAN faces were computed slice by slice from the coarse input
+            with the released IN718 model.</p>
+        </div>
+      </section>
+
+      <!-- ============ WHY ============ -->
+      <section class="section soft" id="why" aria-labelledby="why-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow">Why ordinary upsampling fails</p>
+            <h2 id="why-title">Two traps: crystal symmetry and grain boundaries</h2>
+          </div>
+          <div class="why-grid">
+            <article class="card">
+              <h3>1 · The same crystal has 24 names</h3>
+              <p>A cubic crystal looks identical after any of its 24 symmetry rotations, yet each gives different
+                quaternion numbers. SG-SRAN's encoder gives all 24 the same feature.</p>
+              <div class="sym-demo" data-sym>
+                <canvas width="440" height="440" aria-label="Cubic crystal stepping through symmetry-equivalent orientations"></canvas>
+                <div class="sym-bars">
+                  <p class="bars-title">Quaternion: changes</p>
+                  <div class="bars" data-qbars></div>
+                  <p class="bars-title">SG-SRAN feature: fixed</p>
+                  <div class="bars" data-fbars></div>
+                  <p class="sym-count" data-symcount>copy 1 of 24</p>
+                </div>
+              </div>
+              <div class="avg-callout">
+                <p>Two neighbouring orientations 1° apart, stored as different copies. Average them:</p>
+                <div class="avg-row"><span>Raw quaternion average</span><strong class="bad" data-r="sym.quat"></strong></div>
+                <div class="avg-row"><span>SG-SRAN feature average, decoded</span><strong class="good" data-r="sym.feat"></strong></div>
+              </div>
+            </article>
+            <article class="card">
+              <h3>2 · Boundaries are jumps, not slopes</h3>
+              <p>Bicubic interpolation blends across a grain boundary and invents orientations that belong to neither
+                grain. Follow one row of the test patch across its boundaries:</p>
+              <div class="profile" data-profile>
+                <div class="strip-row"><span>Measured</span><canvas data-strip="hr_rgb"></canvas></div>
+                <div class="strip-row"><span>Bicubic</span><canvas data-strip="bicubic_rgb"></canvas></div>
+                <div class="strip-row"><span>SG-SRAN</span><canvas data-strip="sgsran_rgb"></canvas></div>
+                <svg class="profile-plot" viewBox="0 0 520 180" aria-label="Misorientation error along the row"></svg>
+                <div class="legend"><span class="sw sw-bic"></span>Bicubic <span class="sw sw-ours"></span>SG-SRAN</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ METHOD ============ -->
+      <section class="section" id="method" aria-labelledby="method-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow">How it works</p>
+            <h2 id="method-title">Five steps on the same test patch</h2>
+            <p>Scroll through the steps. In steps 2 and 3, hover over or tap the outlined region to inspect any coarse pixel.</p>
+          </div>
+          <div class="scrolly" data-scrolly>
+            <div class="scrolly-visual">
+              <div class="stage" data-stage>
+                <img data-layer="lr_sparse" src="docs/assets/crop/lr_sparse.webp" alt="">
+                <img data-layer="features" src="docs/assets/crop/features.webp" alt="">
+                <img data-layer="slots" src="docs/assets/crop/slot_count.webp" alt="">
+                <img data-layer="routed" src="docs/assets/crop/routed.webp" alt="">
+                <img data-layer="err_routed" src="docs/assets/crop/err_routed.webp" alt="">
+                <img data-layer="err_sgsran" src="docs/assets/crop/err_sgsran.webp" alt="">
+                <img data-layer="sgsran" src="docs/assets/crop/sgsran.webp" alt="">
+                <img data-layer="hr" src="docs/assets/crop/hr.webp" alt="">
+                <div class="region" data-region></div>
+                <div class="win" data-win></div>
+                <span class="stage-label" data-stage-label>Measured points</span>
+              </div>
+              <div class="inspector" data-inspector>
+                <div><p class="ins-title">5 × 5 window in slots</p><canvas width="150" height="150" data-ins-win></canvas></div>
+                <div><p class="ins-title">4 × 4 fine pixels choose</p><canvas width="150" height="150" data-ins-route></canvas></div>
+                <p class="ins-note" data-ins-note></p>
+              </div>
+            </div>
+            <ol class="scrolly-steps">
+              <li data-scene="encode"><span class="step-index">01</span><h3>Encode orientations, not numbers</h3>
+                <p>Each measured orientation becomes a 9-number feature by Reynolds projection onto degree-4 harmonics.
+                  Symmetry copies land on the same point, and small feature distances track small misorientation angles.
+                  On this patch the encode–decode round trip costs <b data-r="crop.encode_roundtrip_mean_deg" data-fix="2"></b>°.</p>
+                <p class="small">Shown: measured points, then the feature field as colour (first three principal components).</p></li>
+              <li data-scene="group"><span class="step-index">02</span><h3>Group each 5 × 5 neighbourhood</h3>
+                <p>Around every coarse pixel, the 25 neighbours are split into at most six orientation groups (slots) whose
+                  features lie within 5° of each other. Inside a grain there is one slot; at a boundary there are several.</p>
+                <p class="small">Shown: slots per window; darker means more.</p></li>
+              <li data-scene="route"><span class="step-index">03</span><h3>Route every fine pixel to one slot</h3>
+                <p>Each coarse pixel becomes 4 × 4 fine pixels, and a small router picks the slot each fine pixel belongs to.
+                  It picks, never blends, so boundaries stay sharp. Routing delivers
+                  <b data-r="stagewise.routed_step_share_of_total_drop_pct" data-fix="1"></b>% of the total error reduction on the test set.</p></li>
+              <li data-scene="refine"><span class="step-index">04</span><h3>Refine lightly</h3>
+                <p>One small masked convolution smooths the fine field without crossing boundaries. Its effect is tiny:
+                  <b data-r="stagewise.final_minus_routed_deg" data-fix="3" data-sign></b>° on the test-set mean error.</p>
+                <p class="small">Shown: error after routing, then after refinement (black 0°, bright 15° or more).</p></li>
+              <li data-scene="decode"><span class="step-index">05</span><h3>Decode back to orientations</h3>
+                <p>A fixed dictionary of orientations and a short refinement turn every feature back into a valid unit
+                  quaternion. Error on this patch: <b data-r="crop.sgsran.mean_deg" data-fix="2"></b>°.</p>
+                <p class="small">Shown: SG-SRAN output, then the measured map.</p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESULTS ============ -->
+      <section class="section soft" id="results" aria-labelledby="results-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow">Results</p>
+            <h2 id="results-title">Against four interpolants and seven learned networks</h2>
+            <p>All methods were trained and tested on the same splits. Click any tile to compare it with SG-SRAN.</p>
+          </div>
+          <div class="toolbar">
+            <div class="seg" role="group" aria-label="Material" data-gal-material>
+              <button data-v="in718" class="is-on">IN718 (FCC)</button>
+              <button data-v="ti64">Ti-6Al-4V (HCP)</button>
+            </div>
+            <div class="seg" role="group" aria-label="View" data-gal-view>
+              <button data-v="ipf" class="is-on">Orientation</button>
+              <button data-v="err">Error map</button>
+            </div>
+          </div>
+          <div class="gal-layout">
+            <div class="gallery" data-gallery></div>
+            <div class="gal-focus">
+              <div class="compare" data-compare data-gal-compare data-pixelated></div>
+              <p class="note" data-gal-note></p>
+            </div>
           </div>
 
-          <div class="method-steps">
-            <article>
-              <span class="step-index">01</span>
-              <h3>Encode</h3>
-              <p>
-                Direct Reynolds projection sends symmetry-equivalent
-                orientations to the same latent representation.
-              </p>
-            </article>
-            <article>
-              <span class="step-index">02</span>
-              <h3>Route</h3>
-              <p>
-                Feature-space clusters define local candidates. The router
-                selects a candidate for each high-resolution subpixel.
-              </p>
-            </article>
-            <article>
-              <span class="step-index">03</span>
-              <h3>Refine and decode</h3>
-              <p>
-                High-resolution convolutions refine the routed field before a
-                fixed dictionary returns unit quaternions.
-              </p>
-            </article>
+          <div class="chart-block">
+            <div class="chart-head">
+              <h3>Accuracy against model size: full test sets, five training seeds</h3>
+              <div class="seg" role="group" aria-label="Metric" data-chart-metric>
+                <button data-v="mean" class="is-on">Mean error</button>
+                <button data-v="median">Median error</button>
+                <button data-v="bf1">Boundary F1</button>
+              </div>
+            </div>
+            <svg class="chart" data-chart viewBox="0 0 760 380" role="img" aria-label="Accuracy versus parameter count"></svg>
+            <p class="note" data-chart-note></p>
           </div>
 
-          <figure class="wide-figure">
-            <img
-              src="docs/assets/sgsran-pipeline.webp"
-              alt="SG-SRAN pipeline from low-resolution EBSD orientations through invariant encoding, routed upsampling, refinement, and dictionary decoding"
-            >
-            <figcaption>
-              End-to-end SG-SRAN pipeline and the local support, proposal, and
-              routing operations inside the upsampler.
-            </figcaption>
+          <div class="zs-block">
+            <h3>Zero-shot: trained on one alloy, tested on another</h3>
+            <div class="zs-grid" data-zeroshot></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DATA ============ -->
+      <section class="section" id="data" aria-labelledby="data-title">
+        <div class="section-inner data-grid">
+          <div class="data-copy">
+            <p class="eyebrow">Data efficiency</p>
+            <h2 id="data-title">Twelve training patches are enough</h2>
+            <p>Paired EBSD data are scarce and slow to acquire. Because symmetry and boundary handling are built into the
+              architecture instead of learned, SG-SRAN barely notices when its training set shrinks by 100×.</p>
+            <div class="big-stats">
+              <div><strong>2.62°</strong><span>IN718 error trained on 12 patches (1%)</span></div>
+              <div><strong>2.58°</strong><span>trained on all 1,174 patches</span></div>
+              <div><strong>2.68°</strong><span>QEDSR trained on all 1,174</span></div>
+            </div>
+            <div class="seg" role="group" aria-label="Material" data-ts-material>
+              <button data-v="in718" class="is-on">IN718</button>
+              <button data-v="ti64">Ti-6Al-4V</button>
+            </div>
+          </div>
+          <figure class="data-fig">
+            <svg class="chart" data-tschart viewBox="0 0 640 380" role="img" aria-label="Error versus number of training patches"></svg>
+            <figcaption data-ts-note></figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="section representation">
-        <div class="section-inner representation-grid">
-          <div class="representation-copy">
-            <p class="eyebrow">Representation</p>
-            <h2>One construction, symmetry-specific harmonic content</h2>
-            <p>
-              The FCC encoder uses one degree-4 even block and produces a
-              9-dimensional feature. The HCP encoder retains degrees 2, 4,
-              and 6 and produces a 40-dimensional feature.
-            </p>
-            <p>
-              Fixed block scales calibrate the local latent metric so that
-              small feature distances track small misorientation angles.
-              The encoder-dictionary pair is then checked by round-trip
-              recovery on the experimental orientations.
-            </p>
-            <dl class="representation-spec">
-              <div>
-                <dt>FCC / O</dt>
-                <dd>1 x 4e, l = {4}</dd>
-              </div>
-              <div>
-                <dt>HCP / D6</dt>
-                <dd>1 x 2e + 1 x 4e + 2 x 6e</dd>
-              </div>
-            </dl>
-          </div>
-          <figure>
-            <img
-              src="docs/assets/invariant-encoder.webp"
-              alt="FCC and HCP invariant encoder fields, local distance response, and symmetry-copy precision"
-            >
-            <figcaption>
-              Invariant fields, local metric response, and numerical
-              invariance for FCC and HCP.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="section" id="evidence">
+      <!-- ============ LIMITS ============ -->
+      <section class="section soft limits" aria-labelledby="limits-title">
         <div class="section-inner">
-          <div class="section-heading">
-            <p class="eyebrow">Evidence</p>
-            <h2>Evaluation across two crystal systems</h2>
-            <p>
-              The study compares four deterministic interpolants and seven
-              learned baselines over five seeds, with symmetry-aware
-              misorientation, IPF fidelity, and boundary metrics.
-            </p>
-          </div>
-
-          <div class="evidence-strip">
-            <div>
-              <strong>0.0076 rad</strong>
-              <span>FCC encoder-dictionary round trip</span>
-            </div>
-            <div>
-              <strong>0.0079 rad</strong>
-              <span>HCP encoder-dictionary round trip</span>
-            </div>
-            <div>
-              <strong>Zero-shot</strong>
-              <span>evaluation on unseen FCC and HCP alloys</span>
-            </div>
-          </div>
-
-          <div class="result-grid">
-            <figure>
-              <img
-                src="docs/assets/in718-reconstruction.webp"
-                alt="IN718 FCC low-resolution input, SG-SRAN reconstruction, high-resolution target, residual, and IPF key"
-              >
-              <figcaption>
-                <strong>IN718, FCC.</strong> Low-resolution input, SG-SRAN
-                reconstruction, high-resolution target, and IPF-space residual.
-              </figcaption>
-            </figure>
-            <figure>
-              <img
-                src="docs/assets/ti6al4v-reconstruction.webp"
-                alt="Ti-6Al-4V HCP low-resolution input, SG-SRAN reconstruction, high-resolution target, residual, and IPF key"
-              >
-              <figcaption>
-                <strong>Ti-6Al-4V, HCP.</strong> Low-resolution input, SG-SRAN
-                reconstruction, high-resolution target, and IPF-space residual.
-              </figcaption>
-            </figure>
+          <div class="section-heading"><p class="eyebrow">Know the limits</p><h2 id="limits-title">Where SG-SRAN needs care</h2></div>
+          <div class="limit-grid">
+            <div><h3>Decoding is the slow part</h3><p>Encoding and upsampling take 14 ms per 256 × 256 patch; decoding back to quaternions takes about 7 s on an A100.</p></div>
+            <div><h3>One model per symmetry</h3><p>Encoder, dictionary and weights depend on the point group. Multiphase maps need one model per phase.</p></div>
+            <div><h3>Transfer tested within a symmetry</h3><p>Zero-shot results cover FCC to FCC and HCP to HCP, on targets with fewer boundaries per coarse pixel than the training data.</p></div>
+            <div><h3>Hard choices stay hard</h3><p>On boundary-rich Ti-6Al-4V the worst 1–5% of errors are comparable to other learned methods, though outputs are always valid orientations.</p></div>
           </div>
         </div>
       </section>
 
-      <section class="section use-section" id="use">
+      <!-- ============ USE ============ -->
+      <section class="section use-section" id="use" aria-labelledby="use-title">
         <div class="section-inner">
           <div class="section-heading">
-            <p class="eyebrow">Use</p>
-            <h2>Train, infer, and inspect</h2>
-            <p>
-              Reference configurations preserve the reported FCC and HCP
-              encoder, routing, and refinement settings.
-            </p>
+            <p class="eyebrow">Apply it</p>
+            <h2 id="use-title">Three steps to your own data</h2>
           </div>
-
-          <div class="use-grid">
-            <div>
-              <h3>Prepare data</h3>
-              <p>
-                Each dataset root contains <code>dataset_info.json</code> and
-                matched quaternion arrays under
-                <code>Train</code>, <code>Val</code>, and <code>Test</code>.
-              </p>
+          <div class="use-flow" data-use>
+            <div class="use-tabs" role="tablist">
+              <button role="tab" data-use-tab="0" class="is-on">1 · Lay out the data</button>
+              <button role="tab" data-use-tab="1">2 · Pick the symmetry</button>
+              <button role="tab" data-use-tab="2">3 · Train and infer</button>
             </div>
-            <div>
-              <h3>Select symmetry</h3>
-              <p>
-                Start from <code>configs/in718_fcc_4x4.json</code> or
-                <code>configs/ti6al4v_hcp_4x4.json</code>, then set
-                <code>dataset_root</code>.
-              </p>
+            <div class="terminal">
+              <div class="term-bar"><span></span><span></span><span></span><button class="copy" data-copy>Copy</button></div>
+              <pre data-term></pre>
             </div>
-            <div>
-              <h3>Check outputs</h3>
-              <p>
-                Inference writes unit-quaternion arrays, IPF maps, and summary
-                metrics under the experiment directory.
-              </p>
-            </div>
-          </div>
-
-          <div class="commands" aria-label="Training and inference commands">
-            <div>
-              <p class="command-label">Train</p>
-              <pre><code>python -m training.train_iso_embedding_ocrp \
-  --exp_dir experiments/IN718/sgsran_4x4 \
-  --config config_new.json \
-  --gpu_ids 0</code></pre>
-            </div>
-            <div>
-              <p class="command-label">Infer</p>
-              <pre><code>python -m inference.infer_iso_embedding_sr_attn \
-  --exp_dir experiments/IN718/sgsran_4x4 \
-  --config config_new.json \
-  --checkpoint best_model.pt \
-  --split Test \
-  --gpu_ids 0</code></pre>
-            </div>
+            <p class="use-note" data-use-note></p>
           </div>
         </div>
       </section>
@@ -281,20 +319,14 @@
         <div class="section-inner repo-inner">
           <div>
             <p class="eyebrow">Repository</p>
-            <h2>Implementation and diagnostics</h2>
-            <p>
-              The repository includes the invariant encoders, routed backbone,
-              training and inference entry points, representation diagnostics,
-              and regression tests.
-            </p>
+            <h2>Code, configs and diagnostics</h2>
+            <p>Invariant encoders, the routed backbone, training and inference entry points, and the reference FCC and HCP
+              configurations.</p>
           </div>
-          <a class="button button-dark" href="https://github.com/umang-garg21/SG-SRAN">
-            Open SG-SRAN on GitHub
-          </a>
+          <a class="button button-dark" href="https://github.com/umang-garg21/SG-SRAN">Open SG-SRAN on GitHub</a>
         </div>
       </section>
     </main>
-
     <footer>
       <div class="section-inner footer-inner">
         <strong>SG-SRAN</strong>

@@ -38,9 +38,13 @@ super-resolution in a symmetry-invariant latent space.
 ## Evidence
 
 The paper compares SG-SRAN with four deterministic interpolants and seven
-learned baselines over five seeds. The trainable backbone contains about
-`49k` parameters for FCC and `27k` for HCP, compared with `15-16M` for the
-largest learned baselines. Encoder-dictionary round-trip errors are
+learned baselines over five seeds. The FCC and HCP models share one
+configuration (`5x5` support window, `5 deg` clustering threshold, one `3x3`
+refinement convolution) and differ only in symmetry group, harmonic degree and
+batch size. The trainable backbone contains about `27k` parameters for both,
+compared with `15-16M` for the largest learned baselines. On IN718 the mean
+error stays within `0.04 deg` of the full-data value when trained on as few as
+`12` patches (single seed). Encoder-dictionary round-trip errors are
 `0.0076 rad` for FCC and `0.0079 rad` for HCP.
 
 <p>
