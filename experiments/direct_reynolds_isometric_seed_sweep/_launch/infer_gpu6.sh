@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -u
+cd /data/home/umang/Materials/Reynolds-QSR_paper
+
+if [ "$(cat experiments/Ti_Al_1pct/direct_reynolds_isometric_seed_runs/ocrp_direct_reynolds_isometric_l6_s43/ISTATUS 2>/dev/null)" = IDONE ]; then
+  echo "SKIP infer Ti_Al_1pct s43"
+else
+  echo "[$(date +%F_%T)] INFER Ti_Al_1pct s43 gpu6"
+  /data/home/umang/miniconda3/envs/material/bin/python -m inference.infer_iso_embedding_sr_attn --exp_dir experiments/Ti_Al_1pct/direct_reynolds_isometric_seed_runs/ocrp_direct_reynolds_isometric_l6_s43 --config config_new.json --checkpoint best_model.pt --split Test --out_dir experiments/Ti_Al_1pct/direct_reynolds_isometric_seed_runs/ocrp_direct_reynolds_isometric_l6_s43/inference/test_best --gpu_ids 6 --skip_ipf > experiments/Ti_Al_1pct/direct_reynolds_isometric_seed_runs/ocrp_direct_reynolds_isometric_l6_s43/logs/infer_test_best.log 2>&1 && echo IDONE > experiments/Ti_Al_1pct/direct_reynolds_isometric_seed_runs/ocrp_direct_reynolds_isometric_l6_s43/ISTATUS || echo IFAILED > experiments/Ti_Al_1pct/direct_reynolds_isometric_seed_runs/ocrp_direct_reynolds_isometric_l6_s43/ISTATUS
+fi

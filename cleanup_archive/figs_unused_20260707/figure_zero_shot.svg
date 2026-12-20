@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1714" height="1680" viewBox="0 0 1714 1680" font-family="'Nimbus Sans','Helvetica Neue',Helvetica,Arial,sans-serif">
+<rect x="0" y="0" width="1714" height="1680" fill="#ffffff"/>
+<text x="22" y="40" font-size="25" font-weight="700" fill="#16202b" text-anchor="start">Zero-shot super-resolution on out-of-distribution materials</text>
+<text x="22" y="63" font-size="13.5" fill="#54616d" text-anchor="start">OCRP applied without any fine-tuning to unseen alloys. Each panel shows three patches with rows LR &#8594; SR (OCRP) &#8594; HR ground truth, IPF-Z colouring and the crystal-appropriate IPF key.</text>
+<line x1="60" y1="78" x2="1654" y2="78" stroke="#e2e7eb" stroke-width="1"/>
+<rect x="60" y="91" width="5" height="17" rx="1.5" fill="#cf8a3c"/>
+<text x="74" y="104" font-size="16.5" font-weight="700" fill="#1a242e" text-anchor="start">CoNi (FCC), out-of-distribution &#8212; 4&#215;1 zero-shot  (model trained on IN718)</text>
+<image x="60" y="116" width="780" height="464" preserveAspectRatio="xMidYMid meet" xlink:href="zs_panels/coni_4x1_s003.png"/>
+<rect x="60" y="116" width="780" height="464" fill="none" stroke="#c4ccd2" stroke-width="1.2"/>
+<rect x="66" y="122" width="26" height="22" rx="4" fill="#ffffff" stroke="#9aa6b2" stroke-width="0.8"/>
+<text x="79" y="138" font-size="16" font-weight="700" fill="#16202b" text-anchor="middle">a</text>
+<image x="874" y="116" width="780" height="464" preserveAspectRatio="xMidYMid meet" xlink:href="zs_panels/coni_4x1_s019.png"/>
+<rect x="874" y="116" width="780" height="464" fill="none" stroke="#c4ccd2" stroke-width="1.2"/>
+<rect x="880" y="122" width="26" height="22" rx="4" fill="#ffffff" stroke="#9aa6b2" stroke-width="0.8"/>
+<text x="893" y="138" font-size="16" font-weight="700" fill="#16202b" text-anchor="middle">b</text>
+<text x="450.0" y="598" font-size="13" fill="#41505b" text-anchor="middle">CoNi &#183; patch set 3</text>
+<text x="1264.0" y="598" font-size="13" fill="#41505b" text-anchor="middle">CoNi &#183; patch set 19</text>
+<rect x="60" y="615" width="5" height="17" rx="1.5" fill="#cf8a3c"/>
+<text x="74" y="628" font-size="16.5" font-weight="700" fill="#1a242e" text-anchor="start">Ti-7 deformed (HCP), out-of-distribution &#8212; 4&#215;1 zero-shot  (model trained on Ti-6Al-4V)</text>
+<image x="60" y="640" width="780" height="464" preserveAspectRatio="xMidYMid meet" xlink:href="zs_panels/ti7_4x1_s009.png"/>
+<rect x="60" y="640" width="780" height="464" fill="none" stroke="#c4ccd2" stroke-width="1.2"/>
+<rect x="66" y="646" width="26" height="22" rx="4" fill="#ffffff" stroke="#9aa6b2" stroke-width="0.8"/>
+<text x="79" y="662" font-size="16" font-weight="700" fill="#16202b" text-anchor="middle">c</text>
+<image x="874" y="640" width="780" height="464" preserveAspectRatio="xMidYMid meet" xlink:href="zs_panels/ti7_4x1_s018.png"/>
+<rect x="874" y="640" width="780" height="464" fill="none" stroke="#c4ccd2" stroke-width="1.2"/>
+<rect x="880" y="646" width="26" height="22" rx="4" fill="#ffffff" stroke="#9aa6b2" stroke-width="0.8"/>
+<text x="893" y="662" font-size="16" font-weight="700" fill="#16202b" text-anchor="middle">d</text>
+<text x="450.0" y="1122" font-size="13" fill="#41505b" text-anchor="middle">Ti-7 deformed &#183; patch set 9</text>
+<text x="1264.0" y="1122" font-size="13" fill="#41505b" text-anchor="middle">Ti-7 deformed &#183; patch set 18</text>
+<rect x="60" y="1139" width="5" height="17" rx="1.5" fill="#cf8a3c"/>
+<text x="74" y="1152" font-size="16.5" font-weight="700" fill="#1a242e" text-anchor="start">Ti-7 deformed (HCP), out-of-distribution &#8212; 4&#215;4 zero-shot  (model trained on Ti-6Al-4V)</text>
+<image x="60" y="1164" width="780" height="464" preserveAspectRatio="xMidYMid meet" xlink:href="zs_panels/ti7_4x4_s005.png"/>
+<rect x="60" y="1164" width="780" height="464" fill="none" stroke="#c4ccd2" stroke-width="1.2"/>
+<rect x="66" y="1170" width="26" height="22" rx="4" fill="#ffffff" stroke="#9aa6b2" stroke-width="0.8"/>
+<text x="79" y="1186" font-size="16" font-weight="700" fill="#16202b" text-anchor="middle">e</text>
+<text x="450.0" y="1646" font-size="13" fill="#41505b" text-anchor="middle">Ti-7 deformed &#183; patch set 5</text>
+</svg>

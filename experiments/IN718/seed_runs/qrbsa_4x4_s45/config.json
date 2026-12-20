@@ -1,0 +1,33 @@
+{
+  "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/IN718_QSR_x4",
+  "model_type": "qrbsa_2d",
+  "scale": [
+    4,
+    4
+  ],
+  "symmetry_group": "Oh",
+  "epochs": 300,
+  "batch_size": 2,
+  "eval_batch_size": 1,
+  "num_workers": 8,
+  "persistent_workers": true,
+  "prefetch_factor": 4,
+  "preload": true,
+  "preload_torch": true,
+  "pin_memory": true,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "warmup_epochs": 2,
+  "min_lr": 1e-06,
+  "seed": 45,
+  "save_every": 10,
+  "viz_every": 10,
+  "val_freq": 1,
+  "n_resblocks": 10,
+  "n_feats": 128,
+  "res_scale": 1.0,
+  "architecture_variant": "qrbsa_2d_original_dimensions_128x10_fresh_300ep",
+  "expected_trainable_params": 6174734,
+  "source_repository": "https://github.com/UCSB-VRL/Q-RBSA",
+  "source_commit": "2203058b2c6aa7d246448d7749f2fb2047c7cb12"
+}

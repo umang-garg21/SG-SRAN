@@ -1,0 +1,78 @@
+{
+  "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti64_DIC_Mclean_QSR_x4",
+  "model_type": "han_2d",
+  "scale": [
+    4,
+    4
+  ],
+  "symmetry_group": "D6h",
+  "epochs": 300,
+  "batch_size": 5,
+  "eval_batch_size": 5,
+  "num_workers": 8,
+  "persistent_workers": true,
+  "prefetch_factor": 4,
+  "preload": true,
+  "preload_torch": true,
+  "pin_memory": true,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "optimizer_note": "HAN authors' published base learning rate; reduced after the 3e-4 Ti attempt became non-finite",
+  "warmup_epochs": 2,
+  "min_lr": 1e-06,
+  "seed": 43,
+  "save_every": 0,
+  "viz_every": 0,
+  "val_freq": 1,
+  "n_resgroups": 10,
+  "n_resblocks": 20,
+  "n_feats": 64,
+  "reduction": 16,
+  "res_scale": 1,
+  "architecture_variant": "authors_han_10x20x64_4x4_fresh_300ep",
+  "expected_trainable_params": 16072922,
+  "source_repository": "https://github.com/wwlCape/HAN",
+  "source_commit": "2203058b2c6aa7d246448d7749f2fb2047c7cb12",
+  "implementation_source": "third_party/UCSB-Q-RBSA/model/han_1d.py",
+  "adaptation": "four-channel active scalar-last quaternion boundary, local passive scalar-first data adapter, isotropic 4x4 pixel-shuffle tail, RGB mean shift omitted, dataset-selected crystal-symmetric loss, and matched training/evaluation protocol",
+  "training_symmetry": "D6 proper rotations from D6h metadata",
+  "symmetry": "D6h",
+  "crystal": "hcp",
+  "upsample_factor": [
+    4,
+    4
+  ],
+  "drop_last": true,
+  "fresh_ti64_dic_mclean_4x4": {
+    "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti64_DIC_Mclean_QSR_x4",
+    "split_policy": "Use existing Train/Val/Test split present in the dataset.",
+    "split_counts": {
+      "Train": 581,
+      "Val": 73,
+      "Test": 72
+    },
+    "source_config": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti_Al_1pct/han_4x4_300ep_01/config.json",
+    "material_symmetry": "D6h"
+  },
+  "save_last_checkpoint": false,
+  "save_epoch_checkpoints": false,
+  "final_viz": false,
+  "plot_loss_curves": true,
+  "logging": {
+    "save_best_only": true,
+    "tensorboard": false,
+    "val_freq": 1
+  },
+  "ti64_dic_mclean_5seed": {
+    "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti64_DIC_Mclean_QSR_x4",
+    "split_policy": "Use existing Train/Val/Test split present in the dataset.",
+    "split_counts": {
+      "Train": 581,
+      "Val": 73,
+      "Test": 72
+    },
+    "template_config": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/han_4x4_fresh_ti64_dic_mclean/config.json",
+    "seed": 43,
+    "fresh_seed_exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/baseline_seed_runs/han_s43"
+  }
+}

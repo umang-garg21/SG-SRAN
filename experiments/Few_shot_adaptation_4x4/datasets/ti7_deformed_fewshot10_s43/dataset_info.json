@@ -1,0 +1,77 @@
+{
+  "name": "Ti7_deformed_fewshot10_s43",
+  "source_dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti7_deformed_4x4",
+  "symmetry": "D6h",
+  "scale": [
+    4,
+    4
+  ],
+  "fewshot": {
+    "fraction_requested": 0.1,
+    "seed": 43,
+    "selection_policy": "shuffle all LR/HR pairs with seed, use ceil(fraction*n) for adaptation",
+    "validation_policy": "Val duplicates the adaptation subset; Test is disjoint held-out data.",
+    "num_total_pairs": 20,
+    "num_adaptation_pairs": 2,
+    "num_heldout_pairs": 18,
+    "actual_adaptation_fraction": 0.1,
+    "adaptation_keys": [
+      "Ti7_deformed_4x4:train:x:8",
+      "Ti7_deformed_4x4:train:x:13"
+    ],
+    "heldout_keys": [
+      "Ti7_deformed_4x4:train:x:0",
+      "Ti7_deformed_4x4:train:x:1",
+      "Ti7_deformed_4x4:train:x:2",
+      "Ti7_deformed_4x4:train:x:3",
+      "Ti7_deformed_4x4:train:x:4",
+      "Ti7_deformed_4x4:train:x:5",
+      "Ti7_deformed_4x4:train:x:6",
+      "Ti7_deformed_4x4:train:x:7",
+      "Ti7_deformed_4x4:train:x:9",
+      "Ti7_deformed_4x4:train:x:10",
+      "Ti7_deformed_4x4:train:x:11",
+      "Ti7_deformed_4x4:train:x:12",
+      "Ti7_deformed_4x4:train:x:14",
+      "Ti7_deformed_4x4:train:x:15",
+      "Ti7_deformed_4x4:train:x:16",
+      "Ti7_deformed_4x4:train:x:17",
+      "Ti7_deformed_4x4:train:x:18",
+      "Ti7_deformed_4x4:train:x:19"
+    ]
+  },
+  "counts": {
+    "Train": {
+      "hr": 2,
+      "lr": 2,
+      "org": 2
+    },
+    "Val": {
+      "hr": 2,
+      "lr": 2,
+      "org": 2
+    },
+    "Test": {
+      "hr": 18,
+      "lr": 18,
+      "org": 18
+    }
+  },
+  "splits": {
+    "Train": {
+      "ORG_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Few_shot_adaptation_4x4/datasets/ti7_deformed_fewshot10_s43/Train/Original_Data/*.npy",
+      "HR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Few_shot_adaptation_4x4/datasets/ti7_deformed_fewshot10_s43/Train/HR_Data/*.npy",
+      "LR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Few_shot_adaptation_4x4/datasets/ti7_deformed_fewshot10_s43/Train/LR_Data/*.npy"
+    },
+    "Val": {
+      "ORG_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Few_shot_adaptation_4x4/datasets/ti7_deformed_fewshot10_s43/Val/Original_Data/*.npy",
+      "HR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Few_shot_adaptation_4x4/datasets/ti7_deformed_fewshot10_s43/Val/HR_Data/*.npy",
+      "LR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Few_shot_adaptation_4x4/datasets/ti7_deformed_fewshot10_s43/Val/LR_Data/*.npy"
+    },
+    "Test": {
+      "ORG_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Few_shot_adaptation_4x4/datasets/ti7_deformed_fewshot10_s43/Test/Original_Data/*.npy",
+      "HR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Few_shot_adaptation_4x4/datasets/ti7_deformed_fewshot10_s43/Test/HR_Data/*.npy",
+      "LR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Few_shot_adaptation_4x4/datasets/ti7_deformed_fewshot10_s43/Test/LR_Data/*.npy"
+    }
+  }
+}

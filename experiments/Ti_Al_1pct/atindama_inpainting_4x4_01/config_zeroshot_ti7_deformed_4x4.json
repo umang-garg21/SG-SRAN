@@ -1,0 +1,43 @@
+{
+  "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti7_deformed_4x4",
+  "baseline": "Atindama partial-convolution U-Net",
+  "task": "periodic_4x4_inpainting",
+  "scale": [
+    4,
+    4
+  ],
+  "symmetry_group": "D6h",
+  "epochs": 150,
+  "batch_size": 1,
+  "eval_batch_size": 1,
+  "num_workers": 0,
+  "inference_num_workers": 0,
+  "persistent_workers": false,
+  "prefetch_factor": 2,
+  "pin_memory": true,
+  "cache_euler": true,
+  "lr": 0.0002,
+  "weight_decay": 0.0,
+  "seed": 42,
+  "save_every": 10,
+  "source_repository": "https://github.com/Atindama/EBSD-Restoration-Inpainting-and-Denoising",
+  "source_commit": "471aa11",
+  "representation": "normalized intrinsic ZXZ Euler angles",
+  "loss": "unknown-pixel squared SO(3) geodesic distance without crystal symmetry",
+  "evaluation_symmetry": "D6 proper rotations from D6h metadata",
+  "symmetry": "D6h",
+  "crystal": "hcp",
+  "d6_convention": "z_axis",
+  "upsample_factor": [
+    4,
+    4
+  ],
+  "preload": false,
+  "preload_torch": false,
+  "zeroshot_source_config": "experiments/Ti_Al_1pct/atindama_inpainting_4x4_01/config.json",
+  "zeroshot_source_dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti_Al_1pct_QSR_x4",
+  "zeroshot_target_dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti7_deformed_4x4",
+  "zeroshot_target_name": "Ti7_deformed_4x4",
+  "zeroshot_target_split": "Train",
+  "zeroshot_task": "Ti-6Al-4V -> Ti7-deformed 4x4"
+}

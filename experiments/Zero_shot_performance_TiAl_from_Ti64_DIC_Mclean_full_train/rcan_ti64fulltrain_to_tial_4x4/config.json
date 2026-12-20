@@ -1,0 +1,81 @@
+{
+  "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti_Al_1pct_QSR_x4",
+  "model_type": "rcan_2d",
+  "scale": [
+    4,
+    4
+  ],
+  "symmetry_group": "D6h",
+  "epochs": 300,
+  "batch_size": 5,
+  "eval_batch_size": 5,
+  "num_workers": 0,
+  "persistent_workers": false,
+  "prefetch_factor": 4,
+  "preload": false,
+  "preload_torch": false,
+  "pin_memory": true,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "optimizer_note": "RCAN authors' published base learning rate; reduced after the 3e-4 Ti attempt collapsed",
+  "warmup_epochs": 2,
+  "min_lr": 1e-06,
+  "seed": 42,
+  "save_every": 0,
+  "viz_every": 0,
+  "val_freq": 1,
+  "n_resgroups": 10,
+  "n_resblocks": 20,
+  "n_feats": 64,
+  "reduction": 16,
+  "res_scale": 1,
+  "architecture_variant": "authors_rcan_10x20x64_4x4_fresh_300ep",
+  "expected_trainable_params": 15593508,
+  "source_repository": "https://github.com/yulunzhang/RCAN",
+  "source_commit": "8dba5581a7502b92de9641eb431130d6c8ca5d7f",
+  "implementation_source": "third_party/EDSR-PyTorch/src/model/rcan.py",
+  "adaptation": "four-channel active scalar-last quaternion boundary, local passive scalar-first data adapter, isotropic 4x4 pixel-shuffle tail, RGB mean shift omitted, dataset-selected crystal-symmetric loss, and matched training/evaluation protocol",
+  "training_symmetry": "D6 proper rotations from D6h metadata",
+  "symmetry": "D6h",
+  "crystal": "hcp",
+  "upsample_factor": [
+    4,
+    4
+  ],
+  "drop_last": true,
+  "fresh_ti64_dic_mclean_4x4": {
+    "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti64_DIC_Mclean_QSR_x4",
+    "split_policy": "Use existing Train/Val/Test split present in the dataset.",
+    "split_counts": {
+      "Train": 581,
+      "Val": 73,
+      "Test": 72
+    },
+    "source_config": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti_Al_1pct/rcan_4x4_300ep_01/config.json",
+    "material_symmetry": "D6h"
+  },
+  "save_last_checkpoint": false,
+  "save_epoch_checkpoints": false,
+  "final_viz": false,
+  "plot_loss_curves": true,
+  "logging": {
+    "save_best_only": true,
+    "tensorboard": false,
+    "val_freq": 1
+  },
+  "data_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti_Al_1pct_QSR_x4",
+  "dataset_name": "Ti_Al_1pct_QSR_x4",
+  "experiment_name": "rcan_ti64fulltrain_to_tial_4x4",
+  "experiment_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_TiAl_from_Ti64_DIC_Mclean_full_train/rcan_ti64fulltrain_to_tial_4x4",
+  "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_TiAl_from_Ti64_DIC_Mclean_full_train/rcan_ti64fulltrain_to_tial_4x4",
+  "checkpoints_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/rcan_4x4_fresh_ti64_dic_mclean/checkpoints",
+  "inference_num_workers": 0,
+  "zero_shot_eval": {
+    "source_experiment": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/rcan_4x4_fresh_ti64_dic_mclean",
+    "source_checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/rcan_4x4_fresh_ti64_dic_mclean/checkpoints/best_model.pt",
+    "source_dataset": "Ti64_DIC_Mclean_fresh_4x4_full_Train",
+    "target_dataset": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti_Al_1pct_QSR_x4",
+    "target_split": "Test",
+    "protocol": "Ti64 full-train best checkpoint evaluated zero-shot on Ti_Al_1pct QSR x4 test split"
+  }
+}

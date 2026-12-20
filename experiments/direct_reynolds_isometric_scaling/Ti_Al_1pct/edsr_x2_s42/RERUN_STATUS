@@ -1,0 +1,5 @@
+RERUNNING lr1e-4 train Thu Jul  9 22:45:59 PDT 2026 gpu=7
+INFERENCE lr1e-4 Thu Jul  9 23:19:38 PDT 2026 gpu=7
+RENDER lr1e-4 Thu Jul  9 23:20:04 PDT 2026
+COMPILE lr1e-4 Thu Jul  9 23:36:11 PDT 2026
+DONE lr1e-4 Thu Jul  9 23:36:58 PDT 2026 backup=/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/edsr_x2_s42/backups/reproduced_lr3e4_collapse_before_lr1e4_20260709_224558

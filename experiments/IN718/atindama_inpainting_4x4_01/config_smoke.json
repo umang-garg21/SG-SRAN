@@ -1,0 +1,20 @@
+{
+  "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/IN718_QSR_x4",
+  "baseline": "Atindama partial-convolution U-Net",
+  "task": "periodic_4x4_inpainting_smoke",
+  "scale": [4, 4],
+  "epochs": 1,
+  "batch_size": 2,
+  "eval_batch_size": 1,
+  "num_workers": 2,
+  "persistent_workers": false,
+  "prefetch_factor": 2,
+  "pin_memory": true,
+  "cache_euler": true,
+  "lr": 0.0002,
+  "weight_decay": 0.0,
+  "seed": 42,
+  "save_every": 1,
+  "train_take_first": 4,
+  "val_take_first": 2
+}

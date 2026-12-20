@@ -1,0 +1,366 @@
+{
+  "experiment": "Ti64_DIC_Mclean_full_Train_seed42_x2_x8_scaling_all_methods",
+  "source_dataset": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti64_DIC_Mclean_QSR_x4",
+  "exp_root": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train",
+  "dataset_roots": {
+    "x2": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/Ti64_DIC_Mclean_QSR_x2",
+    "x8": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/Ti64_DIC_Mclean_QSR_x8"
+  },
+  "scales": [
+    2,
+    8
+  ],
+  "seed": 42,
+  "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "methods": [
+    {
+      "name": "Atindama inpainting",
+      "slug": "atindama",
+      "kind": "atindama",
+      "source": "atindama_s42",
+      "weight": 150
+    },
+    {
+      "name": "EDSR",
+      "slug": "edsr",
+      "kind": "jangid",
+      "source": "edsr_s42",
+      "weight": 150
+    },
+    {
+      "name": "QEDSR",
+      "slug": "qedsr",
+      "kind": "jangid",
+      "source": "qedsr_s42",
+      "weight": 150
+    },
+    {
+      "name": "Q-RBSA-adapted",
+      "slug": "qrbsa",
+      "kind": "jangid",
+      "source": "qrbsa_s42",
+      "weight": 300
+    },
+    {
+      "name": "RCAN",
+      "slug": "rcan",
+      "kind": "jangid",
+      "source": "rcan_s42",
+      "weight": 300
+    },
+    {
+      "name": "SAN",
+      "slug": "san",
+      "kind": "jangid",
+      "source": "san_s42",
+      "weight": 300
+    },
+    {
+      "name": "HAN",
+      "slug": "han",
+      "kind": "jangid",
+      "source": "han_s42",
+      "weight": 300
+    },
+    {
+      "name": "OCRP w5-local",
+      "slug": "ocrp_w5local",
+      "kind": "ocrp",
+      "source": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/ocrp_w5local_seed_runs/ocrp_direct_reynolds_isometric_l6_w5local_s42",
+      "weight": 220
+    }
+  ],
+  "runs": [
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "Atindama inpainting",
+      "slug": "atindama",
+      "kind": "atindama",
+      "scale": "2x2",
+      "scale_int": 2,
+      "gpu": 0,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/atindama_x2_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/atindama_x2_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/atindama_x2_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/atindama_x2_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/atindama_x2_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "EDSR",
+      "slug": "edsr",
+      "kind": "jangid",
+      "scale": "2x2",
+      "scale_int": 2,
+      "gpu": 1,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/edsr_x2_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/edsr_x2_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/edsr_x2_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/edsr_x2_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/edsr_x2_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "QEDSR",
+      "slug": "qedsr",
+      "kind": "jangid",
+      "scale": "2x2",
+      "scale_int": 2,
+      "gpu": 2,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qedsr_x2_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qedsr_x2_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qedsr_x2_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qedsr_x2_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qedsr_x2_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "Q-RBSA-adapted",
+      "slug": "qrbsa",
+      "kind": "jangid",
+      "scale": "2x2",
+      "scale_int": 2,
+      "gpu": 3,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qrbsa_x2_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qrbsa_x2_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qrbsa_x2_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qrbsa_x2_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qrbsa_x2_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "RCAN",
+      "slug": "rcan",
+      "kind": "jangid",
+      "scale": "2x2",
+      "scale_int": 2,
+      "gpu": 4,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/rcan_x2_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/rcan_x2_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/rcan_x2_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/rcan_x2_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/rcan_x2_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "SAN",
+      "slug": "san",
+      "kind": "jangid",
+      "scale": "2x2",
+      "scale_int": 2,
+      "gpu": 5,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/san_x2_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/san_x2_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/san_x2_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/san_x2_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/san_x2_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "HAN",
+      "slug": "han",
+      "kind": "jangid",
+      "scale": "2x2",
+      "scale_int": 2,
+      "gpu": 0,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/han_x2_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/han_x2_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/han_x2_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/han_x2_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/han_x2_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "OCRP w5-local",
+      "slug": "ocrp_w5local",
+      "kind": "ocrp",
+      "scale": "2x2",
+      "scale_int": 2,
+      "gpu": 1,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/ocrp_w5local_x2_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/ocrp_w5local_x2_s42/config_new.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/ocrp_w5local_x2_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/ocrp_w5local_x2_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/ocrp_w5local_x2_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "Atindama inpainting",
+      "slug": "atindama",
+      "kind": "atindama",
+      "scale": "8x8",
+      "scale_int": 8,
+      "gpu": 2,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/atindama_x8_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/atindama_x8_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/atindama_x8_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/atindama_x8_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/atindama_x8_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "EDSR",
+      "slug": "edsr",
+      "kind": "jangid",
+      "scale": "8x8",
+      "scale_int": 8,
+      "gpu": 2,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/edsr_x8_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/edsr_x8_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/edsr_x8_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/edsr_x8_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/edsr_x8_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "QEDSR",
+      "slug": "qedsr",
+      "kind": "jangid",
+      "scale": "8x8",
+      "scale_int": 8,
+      "gpu": 3,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qedsr_x8_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qedsr_x8_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qedsr_x8_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qedsr_x8_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qedsr_x8_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "Q-RBSA-adapted",
+      "slug": "qrbsa",
+      "kind": "jangid",
+      "scale": "8x8",
+      "scale_int": 8,
+      "gpu": 4,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qrbsa_x8_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qrbsa_x8_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qrbsa_x8_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qrbsa_x8_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/qrbsa_x8_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "RCAN",
+      "slug": "rcan",
+      "kind": "jangid",
+      "scale": "8x8",
+      "scale_int": 8,
+      "gpu": 5,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/rcan_x8_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/rcan_x8_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/rcan_x8_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/rcan_x8_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/rcan_x8_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "SAN",
+      "slug": "san",
+      "kind": "jangid",
+      "scale": "8x8",
+      "scale_int": 8,
+      "gpu": 1,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/san_x8_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/san_x8_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/san_x8_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/san_x8_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/san_x8_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "HAN",
+      "slug": "han",
+      "kind": "jangid",
+      "scale": "8x8",
+      "scale_int": 8,
+      "gpu": 0,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/han_x8_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/han_x8_s42/config.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/han_x8_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/han_x8_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/han_x8_s42/inference/test_best/summary.json"
+    },
+    {
+      "material": "Ti64_DIC_Mclean_full_Train",
+      "method": "OCRP w5-local",
+      "slug": "ocrp_w5local",
+      "kind": "ocrp",
+      "scale": "8x8",
+      "scale_int": 8,
+      "gpu": 2,
+      "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/ocrp_w5local_x8_s42",
+      "config_path": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/ocrp_w5local_x8_s42/config_new.json",
+      "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/ocrp_w5local_x8_s42/checkpoints/best_model.pt",
+      "inference_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/ocrp_w5local_x8_s42/inference/test_best",
+      "summary": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/Ti64_DIC_Mclean_full_Train/ocrp_w5local_x8_s42/inference/test_best/summary.json"
+    }
+  ],
+  "workers": [
+    {
+      "gpu": 0,
+      "script": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/_launch/ti64_dic_scaling_seed42_gpu0.sh",
+      "n_runs": 3,
+      "runs": [
+        "Atindama inpainting 2x2",
+        "HAN 2x2",
+        "HAN 8x8"
+      ]
+    },
+    {
+      "gpu": 1,
+      "script": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/_launch/ti64_dic_scaling_seed42_gpu1.sh",
+      "n_runs": 3,
+      "runs": [
+        "EDSR 2x2",
+        "OCRP w5-local 2x2",
+        "SAN 8x8"
+      ]
+    },
+    {
+      "gpu": 2,
+      "script": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/_launch/ti64_dic_scaling_seed42_gpu2.sh",
+      "n_runs": 4,
+      "runs": [
+        "QEDSR 2x2",
+        "Atindama inpainting 8x8",
+        "EDSR 8x8",
+        "OCRP w5-local 8x8"
+      ]
+    },
+    {
+      "gpu": 3,
+      "script": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/_launch/ti64_dic_scaling_seed42_gpu3.sh",
+      "n_runs": 2,
+      "runs": [
+        "Q-RBSA-adapted 2x2",
+        "QEDSR 8x8"
+      ]
+    },
+    {
+      "gpu": 4,
+      "script": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/_launch/ti64_dic_scaling_seed42_gpu4.sh",
+      "n_runs": 2,
+      "runs": [
+        "RCAN 2x2",
+        "Q-RBSA-adapted 8x8"
+      ]
+    },
+    {
+      "gpu": 5,
+      "script": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/_launch/ti64_dic_scaling_seed42_gpu5.sh",
+      "n_runs": 2,
+      "runs": [
+        "SAN 2x2",
+        "RCAN 8x8"
+      ]
+    }
+  ]
+}

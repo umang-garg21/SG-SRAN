@@ -1,0 +1,33 @@
+{
+  "protocol": {
+    "source_checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/ocrp_direct_reynolds_isometric_l6_w5local_4x4_fresh_ti64_dic_mclean/checkpoints/best_model.pt",
+    "target_dataset": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti_Al_1pct_QSR_x4",
+    "target_split": "Test",
+    "num_samples": 133,
+    "orientation_metric": "Minimum misorientation over the 12 proper hexagonal rotations.",
+    "boundary_metric": "5 degree four-neighbour boundary mask; F1 pooled over valid target pixels."
+  },
+  "row": {
+    "task": "Ti64_DIC_Mclean full-train OCRP w5-local -> Ti_Al_1pct 4x4 zero-shot Test",
+    "method": "OCRP w5-local Ti64->TiAl zero-shot",
+    "num_samples": 133,
+    "valid_pixels": 2179072,
+    "invalid_target_pixels_excluded": 0,
+    "invalid_prediction_pixels_excluded": 0,
+    "mis_mean_deg": 1.2075475454330444,
+    "mis_median_deg": 0.2966578006744385,
+    "mis_p90_deg": 0.6817380785942078,
+    "mis_p95_deg": 0.8839883804321289,
+    "mis_p99_deg": 42.607818603515625,
+    "boundary_precision": 0.6582080420457167,
+    "boundary_recall": 0.603311483548307,
+    "boundary_f1": 0.6295653174976256,
+    "boundary_tp": 65624,
+    "boundary_fp": 34077,
+    "boundary_fn": 43149,
+    "interior_mean_deg": 0.32712239027023315,
+    "boundary_band_mean_deg": 3.7796478271484375,
+    "psnr_ipf_xyz_db": 25.305853438486775,
+    "ssim_ipf_xyz": 0.8859556163244806
+  }
+}

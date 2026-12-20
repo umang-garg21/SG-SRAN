@@ -1,0 +1,30 @@
+{
+  "dataset_root": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/IN718_QSR_x8",
+  "baseline": "Atindama partial-convolution U-Net",
+  "task": "periodic_8x8_inpainting",
+  "scale": [
+    8,
+    8
+  ],
+  "epochs": 150,
+  "batch_size": 16,
+  "eval_batch_size": 4,
+  "num_workers": 8,
+  "inference_num_workers": 2,
+  "persistent_workers": true,
+  "prefetch_factor": 2,
+  "pin_memory": true,
+  "cache_euler": true,
+  "lr": 0.0002,
+  "weight_decay": 0.0,
+  "seed": 42,
+  "save_every": 10,
+  "source_repository": "https://github.com/Atindama/EBSD-Restoration-Inpainting-and-Denoising",
+  "source_commit": "471aa11",
+  "representation": "normalized intrinsic ZXZ Euler angles",
+  "loss": "unknown-pixel squared SO(3) geodesic distance without crystal symmetry",
+  "symmetry_group": "Oh",
+  "isotropic_scaling_protocol": "learned_baseline_seed42_x2_x8",
+  "source_config": "experiments/IN718/seed_runs/atindama_4x4_s42/config.json",
+  "method_name": "Atindama inpainting"
+}

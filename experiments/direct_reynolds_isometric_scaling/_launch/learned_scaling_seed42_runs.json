@@ -1,0 +1,228 @@
+{
+  "runs": [
+    {
+      "material": "IN718",
+      "method": "Atindama inpainting",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/atindama_x2_s42",
+      "kind": "atindama",
+      "gpu": "0"
+    },
+    {
+      "material": "IN718",
+      "method": "EDSR",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/edsr_x2_s42",
+      "kind": "jangid",
+      "gpu": "1"
+    },
+    {
+      "material": "IN718",
+      "method": "QEDSR",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/qedsr_x2_s42",
+      "kind": "jangid",
+      "gpu": "2"
+    },
+    {
+      "material": "IN718",
+      "method": "Q-RBSA-adapted",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/qrbsa_x2_s42",
+      "kind": "jangid",
+      "gpu": "3"
+    },
+    {
+      "material": "IN718",
+      "method": "RCAN",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/rcan_x2_s42",
+      "kind": "jangid",
+      "gpu": "4"
+    },
+    {
+      "material": "IN718",
+      "method": "SAN",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/san_x2_s42",
+      "kind": "jangid",
+      "gpu": "6"
+    },
+    {
+      "material": "IN718",
+      "method": "HAN",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/han_x2_s42",
+      "kind": "jangid",
+      "gpu": "0"
+    },
+    {
+      "material": "IN718",
+      "method": "Atindama inpainting",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/atindama_x8_s42",
+      "kind": "atindama",
+      "gpu": "1"
+    },
+    {
+      "material": "IN718",
+      "method": "EDSR",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/edsr_x8_s42",
+      "kind": "jangid",
+      "gpu": "2"
+    },
+    {
+      "material": "IN718",
+      "method": "QEDSR",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/qedsr_x8_s42",
+      "kind": "jangid",
+      "gpu": "3"
+    },
+    {
+      "material": "IN718",
+      "method": "Q-RBSA-adapted",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/qrbsa_x8_s42",
+      "kind": "jangid",
+      "gpu": "4"
+    },
+    {
+      "material": "IN718",
+      "method": "RCAN",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/rcan_x8_s42",
+      "kind": "jangid",
+      "gpu": "6"
+    },
+    {
+      "material": "IN718",
+      "method": "SAN",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/san_x8_s42",
+      "kind": "jangid",
+      "gpu": "0"
+    },
+    {
+      "material": "IN718",
+      "method": "HAN",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/IN718/han_x8_s42",
+      "kind": "jangid",
+      "gpu": "1"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "Atindama inpainting",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/atindama_x2_s42",
+      "kind": "atindama",
+      "gpu": "2"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "EDSR",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/edsr_x2_s42",
+      "kind": "jangid",
+      "gpu": "3"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "QEDSR",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/qedsr_x2_s42",
+      "kind": "jangid",
+      "gpu": "4"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "Q-RBSA-adapted",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/qrbsa_x2_s42",
+      "kind": "jangid",
+      "gpu": "6"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "RCAN",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/rcan_x2_s42",
+      "kind": "jangid",
+      "gpu": "0"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "SAN",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/san_x2_s42",
+      "kind": "jangid",
+      "gpu": "1"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "HAN",
+      "scale": "2x2",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/han_x2_s42",
+      "kind": "jangid",
+      "gpu": "2"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "Atindama inpainting",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/atindama_x8_s42",
+      "kind": "atindama",
+      "gpu": "3"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "EDSR",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/edsr_x8_s42",
+      "kind": "jangid",
+      "gpu": "4"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "QEDSR",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/qedsr_x8_s42",
+      "kind": "jangid",
+      "gpu": "6"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "Q-RBSA-adapted",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/qrbsa_x8_s42",
+      "kind": "jangid",
+      "gpu": "0"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "RCAN",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/rcan_x8_s42",
+      "kind": "jangid",
+      "gpu": "1"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "SAN",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/san_x8_s42",
+      "kind": "jangid",
+      "gpu": "2"
+    },
+    {
+      "material": "Ti_Al_1pct",
+      "method": "HAN",
+      "scale": "8x8",
+      "exp_dir": "experiments/direct_reynolds_isometric_scaling/Ti_Al_1pct/han_x8_s42",
+      "kind": "jangid",
+      "gpu": "3"
+    }
+  ]
+}

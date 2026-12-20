@@ -1,0 +1,52 @@
+{
+  "experiment_root": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train",
+  "samples": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "symmetry": "D6h",
+  "rendering": "IPF-Z, quaternion normalized, hemisphere aligned, fundamental-zone reduced before coloring",
+  "methods": [
+    {
+      "label": "Atindama",
+      "slug": "atindama_inpainting_4x4_fresh_ti64_dic_mclean"
+    },
+    {
+      "label": "EDSR",
+      "slug": "edsr_4x4_fresh_ti64_dic_mclean"
+    },
+    {
+      "label": "HAN",
+      "slug": "han_4x4_fresh_ti64_dic_mclean"
+    },
+    {
+      "label": "RCAN",
+      "slug": "rcan_4x4_fresh_ti64_dic_mclean"
+    },
+    {
+      "label": "SAN",
+      "slug": "san_4x4_fresh_ti64_dic_mclean"
+    },
+    {
+      "label": "Q-RBSA",
+      "slug": "qrbsa_adapted_4x4_fresh_ti64_dic_mclean"
+    },
+    {
+      "label": "QEDSR",
+      "slug": "qedsr_4x4_fresh_ti64_dic_mclean"
+    },
+    {
+      "label": "OCRP w5-local",
+      "slug": "ocrp_direct_reynolds_isometric_l6_w5local_4x4_fresh_ti64_dic_mclean"
+    }
+  ],
+  "outputs": [
+    "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/test_samples_0000_0003_ipfz_model_comparison.png",
+    "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/test_sample_000000_ipfz_model_comparison.png",
+    "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/test_sample_000001_ipfz_model_comparison.png",
+    "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/test_sample_000002_ipfz_model_comparison.png",
+    "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/test_sample_000003_ipfz_model_comparison.png"
+  ]
+}

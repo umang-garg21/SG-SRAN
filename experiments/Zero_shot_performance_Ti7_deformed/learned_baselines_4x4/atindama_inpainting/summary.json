@@ -1,0 +1,251 @@
+{
+  "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti_Al_1pct/atindama_inpainting_4x4_01",
+  "config": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti_Al_1pct/atindama_inpainting_4x4_01/config_zeroshot_ti7_deformed_4x4.json",
+  "checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti_Al_1pct/atindama_inpainting_4x4_01/checkpoints/best_model.pt",
+  "authors_source": "/data/home/umang/Materials/Reynolds-QSR_paper/third_party/Atindama-EBSD-Restoration/EBSD-hybrid-inpainting-develop",
+  "split": "Train",
+  "num_samples": 20,
+  "symmetry_group": "D6h",
+  "resolved_point_group": "6/mmm",
+  "fz_rotation_group": "622",
+  "proper_rotation_count": 12,
+  "metrics_no_crystal_symmetry": {
+    "mean_unknown_error_deg": 8.58687973022461,
+    "median_unknown_error_deg": 5.610379695892334,
+    "p95_unknown_error_deg": 23.349781036376953
+  },
+  "metrics_with_crystal_symmetry": {
+    "mean_unknown_error_deg": 8.113905906677246,
+    "median_unknown_error_deg": 5.604794979095459,
+    "p95_unknown_error_deg": 23.001964569091797
+  },
+  "invalid_predicted_pixels_replaced_with_nearest_observation": 0,
+  "published_criminisi_refinement": {
+    "patch_size": 3,
+    "fully_known_source_patch_centers": 0,
+    "compatible": false,
+    "reason": "The published Criminisi stage requires fully known source patches; periodic SR masks contain none at patch_size=3."
+  },
+  "records": [
+    {
+      "sample_id": 0,
+      "mean_unknown_error_deg_no_symmetry": 12.31689453125,
+      "median_unknown_error_deg_no_symmetry": 9.969870567321777,
+      "mean_unknown_error_deg_crystal_symmetry": 12.05327320098877,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000000_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000000_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000000_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 1,
+      "mean_unknown_error_deg_no_symmetry": 12.36445426940918,
+      "median_unknown_error_deg_no_symmetry": 4.935192584991455,
+      "mean_unknown_error_deg_crystal_symmetry": 8.7015380859375,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000001_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000001_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000001_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 2,
+      "mean_unknown_error_deg_no_symmetry": 7.988894462585449,
+      "median_unknown_error_deg_no_symmetry": 7.535390853881836,
+      "mean_unknown_error_deg_crystal_symmetry": 7.964966297149658,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000002_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000002_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000002_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 3,
+      "mean_unknown_error_deg_no_symmetry": 6.540938377380371,
+      "median_unknown_error_deg_no_symmetry": 5.320492744445801,
+      "mean_unknown_error_deg_crystal_symmetry": 6.466019630432129,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000003_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000003_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000003_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 4,
+      "mean_unknown_error_deg_no_symmetry": 5.826084613800049,
+      "median_unknown_error_deg_no_symmetry": 4.667110443115234,
+      "mean_unknown_error_deg_crystal_symmetry": 5.792967796325684,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000004_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000004_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000004_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 5,
+      "mean_unknown_error_deg_no_symmetry": 16.131067276000977,
+      "median_unknown_error_deg_no_symmetry": 14.170364379882812,
+      "mean_unknown_error_deg_crystal_symmetry": 15.941040992736816,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000005_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000005_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000005_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 6,
+      "mean_unknown_error_deg_no_symmetry": 10.353291511535645,
+      "median_unknown_error_deg_no_symmetry": 6.7163591384887695,
+      "mean_unknown_error_deg_crystal_symmetry": 9.8599271774292,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000006_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000006_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000006_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 7,
+      "mean_unknown_error_deg_no_symmetry": 5.127777099609375,
+      "median_unknown_error_deg_no_symmetry": 3.8876051902770996,
+      "mean_unknown_error_deg_crystal_symmetry": 5.1077117919921875,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000007_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000007_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000007_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 8,
+      "mean_unknown_error_deg_no_symmetry": 5.801854610443115,
+      "median_unknown_error_deg_no_symmetry": 5.180166244506836,
+      "mean_unknown_error_deg_crystal_symmetry": 5.76411247253418,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000008_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000008_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000008_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 9,
+      "mean_unknown_error_deg_no_symmetry": 7.2590789794921875,
+      "median_unknown_error_deg_no_symmetry": 7.191183090209961,
+      "mean_unknown_error_deg_crystal_symmetry": 7.256781101226807,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000009_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000009_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000009_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 10,
+      "mean_unknown_error_deg_no_symmetry": 6.494322299957275,
+      "median_unknown_error_deg_no_symmetry": 5.135995388031006,
+      "mean_unknown_error_deg_crystal_symmetry": 6.4513654708862305,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000010_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000010_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000010_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 11,
+      "mean_unknown_error_deg_no_symmetry": 6.408385276794434,
+      "median_unknown_error_deg_no_symmetry": 4.954825401306152,
+      "mean_unknown_error_deg_crystal_symmetry": 6.376324653625488,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000011_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000011_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000011_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 12,
+      "mean_unknown_error_deg_no_symmetry": 6.022410869598389,
+      "median_unknown_error_deg_no_symmetry": 5.008574485778809,
+      "mean_unknown_error_deg_crystal_symmetry": 5.938302516937256,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000012_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000012_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000012_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 13,
+      "mean_unknown_error_deg_no_symmetry": 5.811417102813721,
+      "median_unknown_error_deg_no_symmetry": 4.8395586013793945,
+      "mean_unknown_error_deg_crystal_symmetry": 5.780519485473633,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000013_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000013_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000013_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 14,
+      "mean_unknown_error_deg_no_symmetry": 7.201292037963867,
+      "median_unknown_error_deg_no_symmetry": 5.848382949829102,
+      "mean_unknown_error_deg_crystal_symmetry": 7.162889003753662,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000014_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000014_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000014_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 15,
+      "mean_unknown_error_deg_no_symmetry": 12.998838424682617,
+      "median_unknown_error_deg_no_symmetry": 8.840049743652344,
+      "mean_unknown_error_deg_crystal_symmetry": 10.24453353881836,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000015_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000015_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000015_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 16,
+      "mean_unknown_error_deg_no_symmetry": 13.391256332397461,
+      "median_unknown_error_deg_no_symmetry": 5.607727527618408,
+      "mean_unknown_error_deg_crystal_symmetry": 12.09268569946289,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000016_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000016_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000016_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 17,
+      "mean_unknown_error_deg_no_symmetry": 7.106786251068115,
+      "median_unknown_error_deg_no_symmetry": 4.576998710632324,
+      "mean_unknown_error_deg_crystal_symmetry": 6.911599636077881,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000017_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000017_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000017_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 18,
+      "mean_unknown_error_deg_no_symmetry": 7.509665012359619,
+      "median_unknown_error_deg_no_symmetry": 5.1816020011901855,
+      "mean_unknown_error_deg_crystal_symmetry": 7.365293502807617,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000018_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000018_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000018_hr.npy",
+      "ipf_png": null
+    },
+    {
+      "sample_id": 19,
+      "mean_unknown_error_deg_no_symmetry": 9.082868576049805,
+      "median_unknown_error_deg_no_symmetry": 6.593803405761719,
+      "mean_unknown_error_deg_crystal_symmetry": 9.046282768249512,
+      "invalid_predicted_pixels_replaced": 0,
+      "sr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000019_sr.npy",
+      "lr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000019_lr.npy",
+      "hr_npy": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_Ti7_deformed/learned_baselines_4x4/atindama_inpainting/sr_quaternions/sample_000019_hr.npy",
+      "ipf_png": null
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti64_DIC_Mclean_QSR_x4",
+  "baseline": "Atindama partial-convolution U-Net",
+  "task": "periodic_4x4_inpainting",
+  "scale": [
+    4,
+    4
+  ],
+  "symmetry_group": "D6h",
+  "epochs": 150,
+  "batch_size": 5,
+  "eval_batch_size": 5,
+  "num_workers": 8,
+  "inference_num_workers": 2,
+  "persistent_workers": true,
+  "prefetch_factor": 2,
+  "pin_memory": true,
+  "cache_euler": true,
+  "lr": 0.0002,
+  "weight_decay": 0.0,
+  "seed": 45,
+  "save_every": 0,
+  "source_repository": "https://github.com/Atindama/EBSD-Restoration-Inpainting-and-Denoising",
+  "source_commit": "471aa11",
+  "representation": "normalized intrinsic ZXZ Euler angles",
+  "loss": "unknown-pixel squared SO(3) geodesic distance without crystal symmetry",
+  "evaluation_symmetry": "D6 proper rotations from D6h metadata",
+  "symmetry": "D6h",
+  "crystal": "hcp",
+  "upsample_factor": [
+    4,
+    4
+  ],
+  "drop_last": true,
+  "preload": true,
+  "preload_torch": true,
+  "fresh_ti64_dic_mclean_4x4": {
+    "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti64_DIC_Mclean_QSR_x4",
+    "split_policy": "Use existing Train/Val/Test split present in the dataset.",
+    "split_counts": {
+      "Train": 581,
+      "Val": 73,
+      "Test": 72
+    },
+    "source_config": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti_Al_1pct/atindama_inpainting_4x4_01/config.json",
+    "material_symmetry": "D6h"
+  },
+  "viz_every": 0,
+  "save_last_checkpoint": false,
+  "save_epoch_checkpoints": false,
+  "final_viz": false,
+  "plot_loss_curves": true,
+  "logging": {
+    "save_best_only": true,
+    "tensorboard": false,
+    "val_freq": 1
+  },
+  "ti64_dic_mclean_5seed": {
+    "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti64_DIC_Mclean_QSR_x4",
+    "split_policy": "Use existing Train/Val/Test split present in the dataset.",
+    "split_counts": {
+      "Train": 581,
+      "Val": 73,
+      "Test": 72
+    },
+    "template_config": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/atindama_inpainting_4x4_fresh_ti64_dic_mclean/config.json",
+    "seed": 45,
+    "fresh_seed_exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/baseline_seed_runs/atindama_s45"
+  }
+}

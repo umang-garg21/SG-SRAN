@@ -32,6 +32,8 @@
   "window_size": 9,
   "kmax_slots": 6,
   "cluster_threshold_deg": 2.0,
+  "cluster_source": "feature",
+  "cluster_feature_l2_threshold": 0.03490658503988659,
   "cluster_connectivity": 8,
   "phase_dim": 32,
   "ocrp_router_hidden_dim": 64,

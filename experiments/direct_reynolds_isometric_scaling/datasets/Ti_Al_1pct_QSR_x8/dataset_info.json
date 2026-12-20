@@ -1,0 +1,42 @@
+{
+  "dataset": "Ti_Al_1pct_QSR_x8",
+  "patch_shape": [
+    128,
+    128
+  ],
+  "scale": 8,
+  "symmetry": "D6h",
+  "source_dataset": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti_Al_1pct_QSR_x4",
+  "construction": "HR symlinks from source x4 dataset; LR generated as HR[::8, ::8].",
+  "counts": {
+    "Train": {
+      "hr": 1064,
+      "lr": 1064,
+      "org": 0
+    },
+    "Val": {
+      "hr": 133,
+      "lr": 133,
+      "org": 0
+    },
+    "Test": {
+      "hr": 133,
+      "lr": 133,
+      "org": 0
+    }
+  },
+  "splits": {
+    "Train": {
+      "HR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/Ti_Al_1pct_QSR_x8/Train/HR_Data/*.npy",
+      "LR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/Ti_Al_1pct_QSR_x8/Train/LR_Data/*.npy"
+    },
+    "Val": {
+      "HR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/Ti_Al_1pct_QSR_x8/Val/HR_Data/*.npy",
+      "LR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/Ti_Al_1pct_QSR_x8/Val/LR_Data/*.npy"
+    },
+    "Test": {
+      "HR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/Ti_Al_1pct_QSR_x8/Test/HR_Data/*.npy",
+      "LR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/Ti_Al_1pct_QSR_x8/Test/LR_Data/*.npy"
+    }
+  }
+}

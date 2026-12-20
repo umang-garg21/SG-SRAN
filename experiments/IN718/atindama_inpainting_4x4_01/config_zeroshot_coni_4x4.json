@@ -1,0 +1,30 @@
+{
+  "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Scan1_x250_QSR_x4",
+  "baseline": "Atindama partial-convolution U-Net",
+  "task": "periodic_4x4_inpainting",
+  "scale": [
+    4,
+    4
+  ],
+  "epochs": 150,
+  "batch_size": 16,
+  "eval_batch_size": 1,
+  "num_workers": 0,
+  "inference_num_workers": 0,
+  "persistent_workers": false,
+  "prefetch_factor": 2,
+  "pin_memory": true,
+  "cache_euler": true,
+  "lr": 0.0002,
+  "weight_decay": 0.0,
+  "seed": 42,
+  "save_every": 10,
+  "source_repository": "https://github.com/Atindama/EBSD-Restoration-Inpainting-and-Denoising",
+  "source_commit": "471aa11",
+  "representation": "normalized intrinsic ZXZ Euler angles",
+  "loss": "unknown-pixel squared SO(3) geodesic distance without crystal symmetry",
+  "preload": false,
+  "preload_torch": false,
+  "zeroshot_source_config": "experiments/IN718/atindama_inpainting_4x4_01/config.json",
+  "zeroshot_target_dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Scan1_x250_QSR_x4"
+}

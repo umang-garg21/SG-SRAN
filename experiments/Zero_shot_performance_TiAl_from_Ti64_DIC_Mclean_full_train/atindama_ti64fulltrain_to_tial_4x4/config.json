@@ -1,0 +1,72 @@
+{
+  "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti_Al_1pct_QSR_x4",
+  "baseline": "Atindama partial-convolution U-Net",
+  "task": "periodic_4x4_inpainting",
+  "scale": [
+    4,
+    4
+  ],
+  "symmetry_group": "D6h",
+  "epochs": 150,
+  "batch_size": 5,
+  "eval_batch_size": 5,
+  "num_workers": 0,
+  "inference_num_workers": 0,
+  "persistent_workers": false,
+  "prefetch_factor": 2,
+  "pin_memory": true,
+  "cache_euler": true,
+  "lr": 0.0002,
+  "weight_decay": 0.0,
+  "seed": 42,
+  "save_every": 0,
+  "source_repository": "https://github.com/Atindama/EBSD-Restoration-Inpainting-and-Denoising",
+  "source_commit": "471aa11",
+  "representation": "normalized intrinsic ZXZ Euler angles",
+  "loss": "unknown-pixel squared SO(3) geodesic distance without crystal symmetry",
+  "evaluation_symmetry": "D6 proper rotations from D6h metadata",
+  "symmetry": "D6h",
+  "crystal": "hcp",
+  "upsample_factor": [
+    4,
+    4
+  ],
+  "drop_last": true,
+  "preload": false,
+  "preload_torch": false,
+  "fresh_ti64_dic_mclean_4x4": {
+    "dataset_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti64_DIC_Mclean_QSR_x4",
+    "split_policy": "Use existing Train/Val/Test split present in the dataset.",
+    "split_counts": {
+      "Train": 581,
+      "Val": 73,
+      "Test": 72
+    },
+    "source_config": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti_Al_1pct/atindama_inpainting_4x4_01/config.json",
+    "material_symmetry": "D6h"
+  },
+  "viz_every": 0,
+  "save_last_checkpoint": false,
+  "save_epoch_checkpoints": false,
+  "final_viz": false,
+  "plot_loss_curves": true,
+  "logging": {
+    "save_best_only": true,
+    "tensorboard": false,
+    "val_freq": 1
+  },
+  "data_root": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti_Al_1pct_QSR_x4",
+  "dataset_name": "Ti_Al_1pct_QSR_x4",
+  "experiment_name": "atindama_ti64fulltrain_to_tial_4x4",
+  "experiment_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_TiAl_from_Ti64_DIC_Mclean_full_train/atindama_ti64fulltrain_to_tial_4x4",
+  "exp_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Zero_shot_performance_TiAl_from_Ti64_DIC_Mclean_full_train/atindama_ti64fulltrain_to_tial_4x4",
+  "checkpoints_dir": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/atindama_inpainting_4x4_fresh_ti64_dic_mclean/checkpoints",
+  "zero_shot_eval": {
+    "source_experiment": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/atindama_inpainting_4x4_fresh_ti64_dic_mclean",
+    "source_checkpoint": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/Ti64_DIC_Mclean_fresh_4x4_full_Train/atindama_inpainting_4x4_fresh_ti64_dic_mclean/checkpoints/best_model.pt",
+    "source_dataset": "Ti64_DIC_Mclean_fresh_4x4_full_Train",
+    "target_dataset": "/data/home/umang/Materials/Materials_data_mount/datasets/Ti_Al_1pct_QSR_x4",
+    "target_split": "Test",
+    "protocol": "Ti64 full-train best checkpoint evaluated zero-shot on Ti_Al_1pct QSR x4 test split"
+  }
+}

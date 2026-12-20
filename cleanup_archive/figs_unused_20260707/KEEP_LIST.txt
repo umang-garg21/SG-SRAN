@@ -1,0 +1,12 @@
+Combined_fig_encoder_decoder.pdf
+EBSD_pipeline.png
+SR_issue_illustrated.png
+figure1_architecture.pdf
+figure_encoder_corrected_projection.pdf
+main_4x4_TiAl_lr_sr_hr_ipf.png
+main_4x4_val_x230_lr_sr_hr_ipf.png
+main_combined_new_learned_baselines_4x4.pdf
+main_stagewise_progression.pdf
+ocrp_routing_gallery.pdf
+main_isotropic_scaling.pdf
+main_isotropic_scaling.png

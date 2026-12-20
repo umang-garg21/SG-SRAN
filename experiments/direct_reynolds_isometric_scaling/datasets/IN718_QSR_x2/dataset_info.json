@@ -1,0 +1,42 @@
+{
+  "dataset": "IN718_QSR_x2",
+  "patch_shape": [
+    256,
+    256
+  ],
+  "scale": 2,
+  "symmetry": "Oh",
+  "source_dataset": "/data/home/umang/Materials/Materials_data_mount/datasets/IN718_QSR_x4",
+  "construction": "HR symlinks from source x4 dataset; LR generated as HR[::2, ::2].",
+  "counts": {
+    "Train": {
+      "hr": 1174,
+      "lr": 1174,
+      "org": 0
+    },
+    "Val": {
+      "hr": 147,
+      "lr": 147,
+      "org": 0
+    },
+    "Test": {
+      "hr": 147,
+      "lr": 147,
+      "org": 0
+    }
+  },
+  "splits": {
+    "Train": {
+      "HR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/IN718_QSR_x2/Train/HR_Data/*.npy",
+      "LR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/IN718_QSR_x2/Train/LR_Data/*.npy"
+    },
+    "Val": {
+      "HR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/IN718_QSR_x2/Val/HR_Data/*.npy",
+      "LR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/IN718_QSR_x2/Val/LR_Data/*.npy"
+    },
+    "Test": {
+      "HR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/IN718_QSR_x2/Test/HR_Data/*.npy",
+      "LR_glob": "/data/home/umang/Materials/Reynolds-QSR_paper/experiments/direct_reynolds_isometric_scaling/datasets/IN718_QSR_x2/Test/LR_Data/*.npy"
+    }
+  }
+}
