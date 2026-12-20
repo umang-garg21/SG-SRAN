@@ -35,7 +35,7 @@
     if (RM) { fn(1); done && done(); return () => {}; }
     let raf, t0;
     const step = (t) => {
-      t0 ??= t;
+      if (t0 === undefined) t0 = t;
       const k = Math.min(1, (t - t0) / ms);
       fn(1 - Math.pow(1 - k, 3));
       if (k < 1) raf = requestAnimationFrame(step); else done && done();
@@ -123,24 +123,24 @@
     });
   }
 
-  /* ================= 3D volume ================= */
-  function volume(root, meta) {
-    const box = $(".vol-box", root);
-    const scene = $(".vol-scene", root);
-    const stage = $(".volume-3d", root);
-    const [NX, NZ, NY] = meta.shape_xzy; // slices, rows, cols
+  /* ================= 3D box (shared by hero and explorer) ================= */
+  function createBox(box, stage, meta, opts = {}) {
+    const [NX, NZ, NY] = meta.shape_xzy; // slices (depth), rows (height), cols (width)
     const cuts = meta.cuts;
-    const demoIdx = cuts.indexOf(meta.demo_slice);
-    let s = 0.62, W, H, D;
+    const fit = opts.fit || 0.62;
+    let s = 0.6, W, H, D;
     const sizes = () => {
-      const h = stage.clientHeight - 64;
-      s = Math.min(0.62, (h * 0.62) / NZ, (stage.clientWidth * 0.42) / NY);
+      const h = stage.clientHeight - (opts.reserve || 0);
+      s = Math.min(0.72, (h * fit) / NZ, (stage.clientWidth * (opts.wfit || 0.42)) / NY);
       W = NY * s; H = NZ * s; D = NX * s;
     };
-    const faces = {};
-    ["front", "top", "side", "gfront", "gtop", "gside"].forEach((k) => {
-      faces[k] = el("div", { class: "vol-face " + (k.startsWith("g") ? "ghost" : k) }, box);
-    });
+    const mk = (cls) => el("div", { class: "vol-face " + cls }, box);
+    const F = {
+      gfront: mk("ghost"), gtop: mk("ghost"), gside: mk("ghost"),
+      front: mk("front"), top: mk("top"), side: mk("side"),
+      ofront: mk("over"), otop: mk("over"), oside: mk("over"),
+      plane: mk("plane"), etop: mk("scanedge"), eside: mk("scanedge"),
+    };
     const P = (x, z, y) => [y * s - W / 2, z * s - H / 2, D / 2 - x * s];
     const place = (f, o, u, v, w, h) => {
       const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
@@ -148,68 +148,159 @@
       f.style.transform = `matrix3d(${u[0]},${u[1]},${u[2]},0,${v[0]},${v[1]},${v[2]},0,${n[0]},${n[1]},${n[2]},0,${o[0]},${o[1]},${o[2]},1)`;
       f.style.display = w > 0.5 && h > 0.5 ? "block" : "none";
     };
-    let kind = "hr", cutI = 0, cutX = 0, yaw = -34, pitch = -20;
     const url = (k, name) => `docs/assets/vol/${k}_${name}.webp`;
+    const xs3 = (i) => "x" + String(cuts[i]).padStart(3, "0");
+    const st = { base: "hr", over: null, sweep: null, overOpacity: 1, cutI: 0, cutX: 0, yaw: -34, pitch: -20, lift: 0 };
+    const paint = (f, kind, name, bw, bh, bx, by) => {
+      f.style.backgroundImage = `url(${url(kind, name)})`;
+      f.style.backgroundSize = `${bw}px ${bh}px`;
+      f.style.backgroundPosition = `${bx}px ${by}px`;
+    };
     const draw = () => {
       sizes();
-      const xs = cutX, dEff = (NX - xs) * s;
+      const xs = st.cutX, dEff = (NX - xs) * s;
       const ex = [1, 0, 0], ey = [0, 1, 0], back = [0, 0, -1];
-      place(faces.front, P(xs, 0, 0), ex, ey, W, H);
-      faces.front.style.backgroundImage = `url(${url(kind, "x" + String(cuts[cutI]).padStart(3, "0"))})`;
-      faces.front.style.backgroundSize = `${W}px ${H}px`;
-      place(faces.top, P(xs, 0, 0), ex, back, W, dEff);
-      faces.top.style.backgroundImage = `url(${url(kind, "top")})`;
-      faces.top.style.backgroundSize = `${W}px ${D}px`;
-      faces.top.style.backgroundPosition = `0 ${-xs * s}px`;
-      place(faces.side, P(xs, 0, NY), back, ey, dEff, H);
-      faces.side.style.backgroundImage = `url(${url(kind, "side")})`;
-      faces.side.style.backgroundSize = `${D}px ${H}px`;
-      faces.side.style.backgroundPosition = `${-xs * s}px 0`;
-      place(faces.gfront, P(0, 0, 0), ex, ey, xs > 0 ? W : 0, H);
-      place(faces.gtop, P(0, 0, 0), ex, back, W, xs * s);
-      place(faces.gside, P(0, 0, NY), back, ey, xs * s, H);
-      box.style.transform = `translateY(${-H * 0.04}px) rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+      const front = (f, k) => { place(f, P(xs, 0, 0), ex, ey, W, H); paint(f, k, xs3(st.cutI), W, H, 0, 0); };
+      const top = (f, k) => { place(f, P(xs, 0, 0), ex, back, W, dEff); paint(f, k, "top", W, D, 0, -xs * s); };
+      const side = (f, k) => { place(f, P(xs, 0, NY), back, ey, dEff, H); paint(f, k, "side", D, H, -xs * s, 0); };
+      front(F.front, st.base); top(F.top, st.base); side(F.side, st.base);
+      const sw = st.over ? Math.max(xs, Math.min(NX, st.sweep == null ? NX : st.sweep)) : xs;
+      const frac = dEff > 0 ? (sw - xs) / (NX - xs) : 0;
+      if (st.over && sw > xs) {
+        front(F.ofront, st.over); top(F.otop, st.over); side(F.oside, st.over);
+        F.otop.style.clipPath = `inset(0 0 ${(1 - frac) * 100}% 0)`;
+        F.oside.style.clipPath = `inset(0 ${(1 - frac) * 100}% 0 0)`;
+        [F.ofront, F.otop, F.oside].forEach((f) => (f.style.opacity = st.overOpacity));
+      } else [F.ofront, F.otop, F.oside].forEach((f) => (f.style.display = "none"));
+      if (st.over && st.sweep != null && sw > xs && sw < NX) {
+        place(F.plane, P(sw, 0, 0), ex, ey, W, H);
+        const o = P(sw, 0, 0), e = 6;
+        place(F.etop, [o[0], o[1] - 1.5, o[2] + e / 2], ex, back, W, e);          // laser line across the top face
+        const q = P(sw, 0, NY);
+        place(F.eside, [q[0] + 1.5, q[1], q[2] + e / 2], back, ey, e, H);       // and down the side face
+      } else [F.plane, F.etop, F.eside].forEach((f) => (f.style.display = "none"));
+      place(F.gfront, P(0, 0, 0), ex, ey, xs > 0 ? W : 0, H);
+      place(F.gtop, P(0, 0, 0), ex, back, W, xs * s);
+      place(F.gside, P(0, 0, NY), back, ey, xs * s, H);
+      box.style.transform = `translateY(${-H * 0.03 + st.lift}px) rotateX(${st.pitch}deg) rotateY(${st.yaw}deg)`;
     };
-    // preload
-    const pre = [];
-    once(root, () => { for (const k of meta.kinds) { pre.push(url(k, "top"), url(k, "side")); cuts.forEach((c) => pre.push(url(k, "x" + String(c).padStart(3, "0")))); } pre.forEach((u) => (new Image().src = u)); }, 0.01);
+    let stopCut = null;
+    const api = {
+      st, draw, cuts, NX,
+      setCut(i, ms = 900) {
+        i = Math.max(0, Math.min(cuts.length - 1, i));
+        const from = st.cutX, to = cuts[i];
+        st.cutI = i;
+        F.front.classList.toggle("glow", !!opts.glowSlice && to === opts.glowSlice);
+        stopCut && stopCut();
+        return new Promise((res) => {
+          if (!ms) { st.cutX = to; draw(); res(); return; }
+          stopCut = tween(ms, (k) => { st.cutX = from + (to - from) * k; draw(); }, res);
+        });
+      },
+      preload() {
+        for (const k of meta.kinds) { [url(k, "top"), url(k, "side"), ...cuts.map((c, i) => url(k, xs3(i)))].forEach((u) => (new Image().src = u)); }
+      },
+    };
+    window.addEventListener("resize", draw);
+    draw();
+    return api;
+  }
 
+  /* ================= headline animation ================= */
+  function hero(root, meta) {
+    const B = createBox($(".vol-box", root), root, meta, { fit: 0.66, wfit: 0.5 });
+    B.preload();
+    const cap = $("[data-hero-cap]", root), capT = $("[data-hero-cap-text]", root);
+    const cnt = $("[data-hero-count]", root), bar = $("[data-hero-bar]", root);
+    const inset = $("[data-hero-inset]", root), isr = $(".sr", inset), iscan = $(".scan", inset);
+    const pauseBtn = $("[data-hero-pause]", root);
+    const NX = B.NX, demo = meta.demo_slice;
+    const caption = (t, ours) => { capT.textContent = t; cap.classList.toggle("ours", !!ours); };
+    const count = (x) => { const n = Math.round(Math.max(0, Math.min(NX, x))); cnt.textContent = n; bar.style.width = (n / NX) * 100 + "%"; };
+    let run = 0, paused = RM, visible = true, t0 = performance.now();
+    const sleep = (ms, id) => new Promise((r, j) => setTimeout(() => (id === run ? r() : j("stop")), ms));
+    const tw = (ms, fn, id) => new Promise((r, j) => tween(ms, (k) => { if (id !== run) return; fn(k); }, () => (id === run ? r() : j("stop"))));
+    // gentle orbit while playing
+    const orbit = (t) => {
+      if (!paused && visible) { const a = (t - t0) / 1000; B.st.yaw = -36 + 9 * Math.sin(a * 0.35); B.st.pitch = -19 + 3 * Math.sin(a * 0.23); B.draw(); }
+      requestAnimationFrame(orbit);
+    };
+    const reset = () => {
+      Object.assign(B.st, { base: "lr", over: "sr", sweep: 0, overOpacity: 1 });
+      B.setCut(0, 0); count(0); inset.classList.remove("is-on"); isr.style.clipPath = "inset(0 0 100% 0)";
+    };
+    const loop = async () => {
+      const id = ++run;
+      try {
+        for (;;) {
+          reset(); caption("Coarse scan: 1 in 16 points measured", false);
+          await sleep(1800, id);
+          caption("SG-SRAN super-resolves each slice", true);
+          await tw(2300, (k) => { B.st.sweep = demo * k; count(B.st.sweep); B.draw(); }, id);
+          caption(`Slice ${demo}: a held-out test slice`, true);
+          inset.classList.add("is-on");
+          await sleep(500, id);
+          iscan.style.opacity = 1;
+          await tw(1500, (k) => { isr.style.clipPath = `inset(0 0 ${(1 - k) * 100}% 0)`; iscan.style.top = k * 100 + "%"; }, id);
+          iscan.style.opacity = 0;
+          await sleep(900, id);
+          caption("Every slice, the same 2D model", true);
+          await tw(3600, (k) => { B.st.sweep = demo + (NX - demo) * k; count(B.st.sweep); B.draw(); }, id);
+          B.st.sweep = null; B.draw();
+          caption("Full-resolution volume", true);
+          await sleep(1400, id);
+          inset.classList.remove("is-on");
+          caption("Cut inside: reconstructed interior", true);
+          await B.setCut(B.cuts.indexOf(299) >= 0 ? B.cuts.indexOf(299) : 7, 1600);
+          await sleep(1800, id);
+          await B.setCut(0, 1100);
+          caption("Coarse scan: 1 in 16 points measured", false);
+          await tw(900, (k) => { B.st.overOpacity = 1 - k; B.draw(); }, id);
+        }
+      } catch (e) { /* stopped */ }
+    };
+    const showStatic = () => { Object.assign(B.st, { base: "sr", over: null, sweep: null }); B.setCut(0, 0); count(NX); caption("Full-resolution volume from the coarse scan", true); inset.classList.add("is-on"); isr.style.clipPath = "inset(0 0 0 0)"; };
+    pauseBtn.addEventListener("click", () => {
+      paused = !paused; pauseBtn.textContent = paused ? "Play" : "Pause";
+      if (paused) { run++; } else { t0 = performance.now(); loop(); }
+    });
+    onVisible(root, (vis) => {
+      visible = vis;
+      if (!vis) run++;
+      else if (!paused) loop();
+    }, { threshold: 0.15 });
+    if (RM) { pauseBtn.textContent = "Play"; showStatic(); }
+    requestAnimationFrame(orbit);
+  }
+
+  /* ================= explorer ================= */
+  function volume(root, meta) {
+    const stage = $(".volume-3d", root);
+    const B = createBox($(".vol-box", root), stage, meta, { reserve: 64, glowSlice: meta.demo_slice });
+    const cuts = meta.cuts, demoIdx = cuts.indexOf(meta.demo_slice);
+    once(root, () => B.preload(), 0.01);
     const kindBtns = $$("[data-kind]", root);
-    const setKind = (k) => { kind = k; kindBtns.forEach((b) => b.classList.toggle("is-on", b.dataset.kind === k)); draw(); };
-    kindBtns.forEach((b) => b.addEventListener("click", () => { pause(); setKind(b.dataset.kind); }));
+    const setKind = (k) => { B.st.base = k; kindBtns.forEach((b) => b.classList.toggle("is-on", b.dataset.kind === k)); B.draw(); };
     const range = $("[data-cut]", root), out = $("[data-cut-out]", root);
     range.max = cuts.length - 1;
-    let stopCut = null;
-    const setCut = (i, animate = true) => {
-      i = Math.max(0, Math.min(cuts.length - 1, i));
-      const from = cutX, to = cuts[i];
-      cutI = i; range.value = i; out.textContent = cuts[i];
-      faces.front.classList.toggle("glow", cuts[i] === meta.demo_slice);
-      stopCut && stopCut();
-      if (!animate) { cutX = to; draw(); return; }
-      stopCut = tween(900, (k) => { cutX = from + (to - from) * k; draw(); });
-    };
+    const setCut = (i, ms) => { range.value = i; out.textContent = cuts[i]; return B.setCut(i, ms); };
+    kindBtns.forEach((b) => b.addEventListener("click", () => { pause(); setKind(b.dataset.kind); }));
     range.addEventListener("input", () => { pause(); setCut(+range.value); });
-
-    // drag to rotate (limited so the front, top and right faces stay in view)
     let drag = null;
     stage.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".vol-hud")) return;
-      drag = { x: e.clientX, y: e.clientY, yaw, pitch };
-      stage.setPointerCapture(e.pointerId);
-      pause();
+      drag = { x: e.clientX, y: e.clientY, yaw: B.st.yaw, pitch: B.st.pitch };
+      stage.setPointerCapture(e.pointerId); pause();
     });
     stage.addEventListener("pointermove", (e) => {
       if (!drag) return;
-      yaw = Math.max(-80, Math.min(-4, drag.yaw + (e.clientX - drag.x) * 0.35));
-      pitch = Math.max(-60, Math.min(-4, drag.pitch - (e.clientY - drag.y) * 0.3));
-      draw();
+      B.st.yaw = Math.max(-80, Math.min(-4, drag.yaw + (e.clientX - drag.x) * 0.35));
+      B.st.pitch = Math.max(-60, Math.min(-4, drag.pitch - (e.clientY - drag.y) * 0.3));
+      B.draw();
     });
     stage.addEventListener("pointerup", () => (drag = null));
-
-    // steps
-    const steps = $$("[data-vol-steps] li", root);
-    const panel = $(".slice-panel", root);
+    const steps = $$("[data-vol-steps] li", root), panel = $(".slice-panel", root);
     const cmp = $(".slice-panel [data-compare]", root)._compare;
     let step = -1, timer = null, playing = !RM, inView = false;
     const playBtn = $("[data-vol-play]", root);
@@ -220,7 +311,7 @@
       if (step === 0) { setKind("hr"); setCut(0); }
       if (step === 1) { setKind("lr"); setCut(0); }
       if (step === 2) { setKind("lr"); setCut(demoIdx); cmp.set(100); }
-      if (step === 3) { setKind("lr"); setCut(demoIdx, false); cmp.set(100); setTimeout(() => cmp.sweep(100, 0, 2400), 300); }
+      if (step === 3) { setKind("lr"); setCut(demoIdx, 0); cmp.set(100); setTimeout(() => cmp.sweep(100, 0, 2400), 300); }
       if (step === 4) {
         setKind("sr"); cmp.set(0);
         if (!RM) {
@@ -233,10 +324,7 @@
       schedule();
     };
     const DWELL = [4500, 5000, 4200, 5600, 9000];
-    const schedule = () => {
-      clearTimeout(timer);
-      if (playing && inView) timer = setTimeout(() => go(step + 1), DWELL[step] || 5000);
-    };
+    const schedule = () => { clearTimeout(timer); if (playing && inView) timer = setTimeout(() => go(step + 1), DWELL[step] || 5000); };
     const pause = () => { playing = false; playBtn.textContent = "Play"; clearTimeout(timer); };
     playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pause" : "Play"; if (playing) go(step + 1); else clearTimeout(timer); });
     $("[data-vol-next]", root).addEventListener("click", () => { pause(); go(step + 1); });
@@ -244,8 +332,6 @@
     steps.forEach((li, k) => li.addEventListener("click", () => { pause(); go(k); }));
     onVisible(root, (vis) => { inView = vis; if (vis && step < 0) go(0); else schedule(); }, { threshold: 0.35 });
     if (!playing) playBtn.textContent = "Play";
-    window.addEventListener("resize", draw);
-    draw();
   }
 
   /* ================= symmetry demo ================= */
@@ -303,9 +389,10 @@
         ctx.beginPath();
         f.forEach((i, k) => (k ? ctx.lineTo : ctx.moveTo).call(ctx, c + pts[i][0] * sc, c - pts[i][1] * sc));
         ctx.closePath();
-        ctx.fillStyle = `rgba(${Math.round(23 + 160 * light)},${Math.round(100 + 110 * light)},${Math.round(134 + 100 * light)},0.96)`;
+        const g = Math.round(70 + 150 * light);
+        ctx.fillStyle = `rgba(${g},${g + 6},${g + 4},0.97)`;
         ctx.fill();
-        ctx.strokeStyle = "#17211e"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = "#0b1311"; ctx.lineWidth = 2.5; ctx.stroke();
       }
     };
     const Q = S.quats, n = Q.length;
@@ -351,17 +438,18 @@
     const ymax = 60, N = B.bicubic.length;
     const X = (i) => l + (i / (N - 1)) * (Wd - l - 4), Y = (v) => t + (1 - Math.min(v, ymax) / ymax) * (Hd - t - b);
     [0, 20, 40, 60].forEach((v) => {
-      svgEl("line", { x1: l, x2: Wd - 4, y1: Y(v), y2: Y(v), stroke: "#edf1ef" }, svg);
-      svgEl("text", { x: l - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#59645f", text: v + "°" }, svg);
+      svgEl("line", { x1: l, x2: Wd - 4, y1: Y(v), y2: Y(v), stroke: "#1b2925" }, svg);
+      svgEl("text", { x: l - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#66776f", text: v + "°" }, svg);
     });
-    svgEl("text", { x: l, y: Hd - 4, "font-size": 11, fill: "#59645f", text: "error along the row (misorientation to measured)" }, svg);
+    svgEl("text", { x: l, y: Hd - 4, "font-size": 11, fill: "#66776f", text: "error along the row (misorientation to measured)" }, svg);
     const line = (vals, color) => {
       const p = svgEl("polyline", { points: vals.map((v, i) => `${X(i)},${Y(v)}`).join(" "), fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
       const L = p.getTotalLength ? p.getTotalLength() : 2000;
       p.style.strokeDasharray = L; p.style.strokeDashoffset = RM ? 0 : L;
       return { p, L };
     };
-    const a = line(B.bicubic, "#b84f2b"), c = line(B.sgsran, "#173f35");
+    const a = line(B.bicubic, "#7fa7c9"), c = line(B.sgsran, "#f2994a");
+    c.p.style.filter = "drop-shadow(0 0 4px rgba(242,153,74,.6))";
     const mean = (v) => v.reduce((x, y) => x + y, 0) / v.length;
     const lg = $(".legend", root);
     if (lg) lg.innerHTML = `<span class="sw sw-bic"></span>Bicubic, row mean ${mean(B.bicubic).toFixed(1)}° <span class="sw sw-ours"></span>SG-SRAN, row mean ${mean(B.sgsran).toFixed(1)}°`;
@@ -382,7 +470,7 @@
     Object.assign(region.style, { left: pct(j0), top: pct(i0), width: pct(nw), height: pct(nh) });
     Object.assign(win.style, { width: pct(5), height: pct(5) });
     const cell = (i, j) => RT.cells[(i - i0) * nw + (j - j0)];
-    const PAL = ["#ffffff", "#f0a07f", "#5fb3e0", "#c8e66b", "#d58be8", "#ffd65c"];
+    const PAL = ["#ffffff", "#f2994a", "#7fa7c9", "#b9d36b", "#c98be0", "#ffd65c"];
     const lrRGB = (i, j) => { const p = RT.lr_rgb[Math.max(0, Math.min(63, i))][Math.max(0, Math.min(63, j))]; return `rgb(${p[0]},${p[1]},${p[2]})`; };
     const inspect = (i, j) => {
       const c = cell(i, j);
@@ -398,7 +486,7 @@
         cW.fillStyle = col; cW.fillRect(dj * 30 + 3, di * 30 + 3, 24, 24);
         cW.strokeStyle = s >= 0 ? PAL[s % 6] : "#333"; cW.lineWidth = 3; cW.strokeRect(dj * 30 + 2.5, di * 30 + 2.5, 25, 25);
       });
-      cW.strokeStyle = "#17211e"; cW.lineWidth = 1; cW.strokeRect(60.5, 60.5, 29, 29);
+      cW.strokeStyle = "#f2994a"; cW.lineWidth = 1.5; cW.strokeRect(60.5, 60.5, 29, 29);
       // route
       cR.clearRect(0, 0, 150, 150);
       const counts = {};
@@ -435,19 +523,34 @@
       refine: { seq: [["err_routed", "Error after routing"], ["err_sgsran", "Error after refinement"]] },
       decode: { seq: [["sgsran", "SG-SRAN output"], ["hr", "Measured"]] },
     };
-    let cycleT = null;
+    let cycleT = null, current = null, wipeT = null;
+    const scan = el("span", { class: "scanline" }, stage);
+    const reveal = (lay) => {
+      if (lay === current) return;
+      const next = layers[lay], prev = current && layers[current];
+      current = lay;
+      clearTimeout(wipeT);
+      Object.values(layers).forEach((img) => img.classList.remove("wipe"));
+      if (RM || !prev) { Object.entries(layers).forEach(([n, img]) => img.classList.toggle("is-on", n === lay)); return; }
+      next.classList.add("wipe");
+      scan.classList.remove("go"); void scan.offsetWidth; scan.classList.add("go");
+      wipeT = setTimeout(() => {
+        Object.entries(layers).forEach(([n, img]) => img.classList.toggle("is-on", n === lay));
+        next.classList.remove("wipe");
+      }, 1150);
+    };
     const setScene = (name) => {
       const sc = SCENES[name];
       clearInterval(cycleT);
       let k = 0;
       const show = () => {
         const [lay, txt] = sc.seq[k % sc.seq.length];
-        Object.entries(layers).forEach(([n, img]) => img.classList.toggle("is-on", n === lay));
+        reveal(lay);
         label.textContent = txt;
         k++;
       };
       show();
-      if (sc.seq.length > 1 && !RM) cycleT = setInterval(show, 2400);
+      if (sc.seq.length > 1 && !RM) cycleT = setInterval(show, 2800);
       region.classList.toggle("is-on", !!sc.region);
       win.classList.toggle("is-on", !!sc.region);
       ins.classList.toggle("is-on", !!sc.region);
@@ -487,7 +590,8 @@
       const rows = R.gallery[mat].rows;
       const tiles = [{ method: "Measured points", slug: "lr_sparse", ref: true }, ...rows, { method: "Measured", slug: "hr", ref: true }];
       tiles.forEach((r, k) => {
-        const t = el("button", { class: "tile" + (r.method === "SG-SRAN" ? " ours" : "") + (r.ref ? " ref" : ""), "data-m": r.method, "aria-label": r.method }, gal);
+        const kind = r.method === "SG-SRAN" ? " ours" : r.slug === "lr_sparse" ? " coarse" : r.slug === "hr" ? " meas" : "";
+        const t = el("button", { class: "tile" + kind + (r.ref ? " ref" : ""), "data-m": r.method, "aria-label": r.method }, gal);
         el("img", { src: r.slug === "lr_sparse" || r.slug === "hr" ? dir() + r.slug + ".webp" : img(r.slug), alt: r.method, loading: "lazy" }, t);
         const cap = el("span", { class: "t-cap" }, t);
         el("span", { text: r.method }, cap);
@@ -534,7 +638,7 @@
       });
       [10, 100, 1000, 10000].forEach((k) => {
         svgEl("text", { x: lx(k), y: Hc - mb + 20, "text-anchor": "middle", text: k >= 1000 ? k / 1000 + "M" : k + "k" }, g);
-        svgEl("line", { x1: lx(k), x2: lx(k), y1: mt, y2: Hc - mb, stroke: "#f3f6f5" }, g);
+        svgEl("line", { x1: lx(k), x2: lx(k), y1: mt, y2: Hc - mb, stroke: "#16221f" }, g);
       });
       svgEl("text", { x: xInterp, y: Hc - mb + 20, "text-anchor": "middle", text: "none" }, g);
       svgEl("text", { x: (ml + Wc) / 2 + 40, y: Hc - 10, "text-anchor": "middle", text: "trainable parameters (log scale)" }, g);
@@ -560,9 +664,11 @@
         let G = groups[key];
         if (!G) {
           G = groups[key] = svgEl("g", { class: p.r.kind === "ours" ? "ours" : "" }, svg);
-          G.err = svgEl("line", { stroke: p.r.kind === "ours" ? "#b84f2b" : "#9aa7a2", "stroke-width": 1.5 }, G);
-          G.dot = svgEl("circle", { class: "dot", r: p.r.kind === "ours" ? 8 : 5.5, fill: p.r.kind === "ours" ? "#b84f2b" : p.r.kind === "interp" ? "#c9d2ce" : "#176486", stroke: "white", "stroke-width": 1.5 }, G);
-          G.lead = svgEl("polyline", { fill: "none", stroke: "#c9d2ce", "stroke-width": 1 }, G);
+          const col = p.r.kind === "ours" ? "#f2994a" : p.r.kind === "interp" ? "#6c7c76" : "#7fa7c9";
+          G.err = svgEl("line", { stroke: col, "stroke-width": 1.5, opacity: 0.7 }, G);
+          G.dot = svgEl("circle", { class: "dot", r: p.r.kind === "ours" ? 8 : 5.5, fill: col, stroke: "#121d1a", "stroke-width": 1.5 }, G);
+          if (p.r.kind === "ours") G.dot.style.filter = "drop-shadow(0 0 6px rgba(242,153,74,.8))";
+          G.lead = svgEl("polyline", { fill: "none", stroke: "#2d403a", "stroke-width": 1 }, G);
           G.lab = svgEl("text", { class: "lbl", text: key === "SG-SRAN" ? "SG-SRAN (ours)" : key }, G);
           G.dot.style.cx = p.x + "px"; G.dot.style.cy = (Hc - mb) + "px";
         }
@@ -597,7 +703,7 @@
       const mx = Math.max(...Z.rows.map((r) => r.mean));
       const bars = [];
       [...Z.rows].sort((a, b) => a.mean - b.mean).forEach((r) => {
-        const row = el("div", { class: "zs-row" + (r.method === "SG-SRAN" ? " ours" : "") }, card);
+        const row = el("div", { class: "zs-row" + (r.method === "SG-SRAN" ? " ours" : r.method === "Nearest" ? " coarse" : "") }, card);
         el("span", { text: r.method }, row);
         const bw = el("div", {}, row);
         const bar = el("div", { class: "zs-bar" }, bw);
@@ -639,17 +745,17 @@
       const endLabels = [];
       refs.forEach((r) => {
         const rg = svgEl("g", { class: "ref" }, svg);
-        svgEl("line", { x1: ml, x2: W - mr, y1: Y(r.mean), y2: Y(r.mean), stroke: "#9aa7a2" }, rg);
+        svgEl("line", { x1: ml, x2: W - mr, y1: Y(r.mean), y2: Y(r.mean) }, rg);
         svgEl("text", { x: W - mr + 6, y: Y(r.mean) + 4, text: `${r.method}, all data` }, rg);
       });
       const path = (rows, color, name, dashedFrom) => {
         const sorted = [...rows].sort((a, b) => a.patches - b.patches);
-        const p = svgEl("polyline", { class: "ts-line", points: sorted.map((r) => `${X(r.patches)},${Y(r.mean)}`).join(" "), stroke: color }, svg);
+        const p = svgEl("polyline", { class: "ts-line " + (name === "SG-SRAN" ? "ts-ours" : "ts-base"), points: sorted.map((r) => `${X(r.patches)},${Y(r.mean)}`).join(" "), stroke: color }, svg);
         const L = p.getTotalLength ? p.getTotalLength() : 1500;
         p.style.strokeDasharray = L; p.style.strokeDashoffset = RM ? 0 : L;
         sorted.forEach((r) => {
           const extra = r.in_paper === false;
-          svgEl("circle", { cx: X(r.patches), cy: Y(r.mean), r: 5.5, fill: extra ? "white" : color, stroke: color, "stroke-width": 2 }, svg);
+          svgEl("circle", { cx: X(r.patches), cy: Y(r.mean), r: 5.5, fill: extra ? "#121d1a" : color, stroke: color, "stroke-width": 2 }, svg);
         });
         const last = sorted[sorted.length - 1];
         let ly = Y(last.mean) + 4;
@@ -660,7 +766,7 @@
         svgEl("text", { x: X(first.patches), y: Y(first.mean) - 12, "text-anchor": "middle", style: `fill:${color};font-weight:700`, text: first.mean.toFixed(2) + "°" }, svg);
         return () => tween(1500, (k) => (p.style.strokeDashoffset = L * (1 - k)));
       };
-      const a = path(ours, "#b84f2b", "SG-SRAN"), b = path(rcan, "#176486", "RCAN");
+      const a = path(ours, "#f2994a", "SG-SRAN"), b = path(rcan, "#7fa7c9", "RCAN");
       once(svg, () => { a(); setTimeout(b, 300); }, 0.3);
       if (!svg._seen) { svg._seen = true; } else { a(); b(); }
       cap.textContent = mat === "in718"
@@ -764,7 +870,7 @@
     };
     $$("[data-use-tab]").forEach((b) => b.addEventListener("click", () => type(+b.dataset.useTab)));
     copyBtn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(TABS[cur].copy); copyBtn.textContent = "Copied"; } catch { copyBtn.textContent = "Copy failed"; }
+      try { await navigator.clipboard.writeText(TABS[cur].copy); copyBtn.textContent = "Copied"; } catch (err) { copyBtn.textContent = "Copy failed"; }
       setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
     });
     once($("[data-use]"), () => type(0), 0.3);
@@ -779,6 +885,7 @@
       json("docs/data/routing.json"), json("docs/data/volume.json"),
     ]);
     fillNumbers(R, S);
+    hero($("[data-hero]"), VM);
     volume($("[data-volume]"), VM);
     symmetry($("[data-sym]"), S);
     profile($("[data-profile]"), B);
@@ -786,5 +893,21 @@
     results(R);
     trainSize(R);
     useFlow();
+    // reveal on scroll
+    const rv = $$(".section-heading, .card, .chart-block, .zs-card, .limit-grid > div, .gal-layout, .data-fig, .data-copy, .use-flow, .volume-stage, .scrolly-visual, .repo-inner");
+    rv.forEach((n) => n.classList.add("reveal"));
+    const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { threshold: 0.12 });
+    rv.forEach((n) => rio.observe(n));
+    // count-up facts
+    $$("[data-count]").forEach((n) => once(n, () => {
+      const to = +n.dataset.count, suf = n.dataset.suffix || "";
+      tween(1400, (k) => (n.textContent = Math.round(to * k) + suf));
+    }, 0.6));
+    // nav: highlight the section in view
+    const links = $$("nav a[href^='#']");
+    const nio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === "#" + e.target.id));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    links.forEach((a) => { const t = $(a.getAttribute("href")); if (t) nio.observe(t); });
   });
 })();

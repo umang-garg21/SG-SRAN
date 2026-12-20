@@ -15,7 +15,7 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="SG-SRAN home">SG-SRAN</a>
+      <a class="wordmark" href="#top" aria-label="SG-SRAN home">SG-<span>SRAN</span></a>
       <nav aria-label="Primary navigation">
         <a href="#volume">Volume</a>
         <a href="#why">Why</a>
@@ -30,31 +30,43 @@
     <main id="main">
       <!-- ============ HERO ============ -->
       <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true"></div>
         <div class="section-inner hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">Crystal-orientation super-resolution</p>
-            <h1 id="hero-title">Measure 1&nbsp;point in&nbsp;16.<br>Recover the grain&nbsp;map.</h1>
+            <h1 id="hero-title">Measure 1&nbsp;point in&nbsp;16.<br><em>Recover the whole volume.</em></h1>
             <p class="hero-summary">
-              SG-SRAN turns a coarse EBSD orientation map into one with 4 × 4 more points. It works on
-              crystal orientations rather than raw numbers, so symmetry-equivalent orientations are never
-              averaged into wrong ones and grain boundaries stay sharp.
+              SG-SRAN fills in a coarse EBSD orientation map with 4&nbsp;×&nbsp;4 more points, one slice at a time. It works on
+              crystal orientations rather than raw numbers, so symmetry-equivalent orientations are never averaged into
+              wrong ones and grain boundaries stay sharp.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#volume">See it on a 3D volume</a>
+              <a class="button button-primary" href="#volume">Explore the volume</a>
               <a class="button button-secondary" href="https://github.com/umang-garg21/SG-SRAN">View code</a>
             </div>
+            <div class="hero-key" aria-label="Colour key">
+              <span><i class="k-coarse"></i>Coarse input</span>
+              <span><i class="k-ours"></i>SG-SRAN</span>
+              <span><i class="k-meas"></i>Measured reference</span>
+            </div>
           </div>
-          <figure class="hero-figure">
-            <div class="compare" data-compare data-left="docs/assets/crop/lr_sparse.webp" data-right="docs/assets/crop/sgsran.webp"
-                 data-left-label="Measured points (1 in 16)" data-right-label="SG-SRAN" data-pixelated data-autosweep></div>
-            <figcaption>Drag the divider. IN718 held-out test patch, IPF-Z colours. Black marks rows and columns
-              that were not measured.</figcaption>
-          </figure>
+          <div class="hero-stage" data-hero role="img" aria-label="Animation: a scanning plane super-resolves a coarse 3D IN718 orientation volume slice by slice">
+            <div class="vol-scene"><div class="vol-box"></div></div>
+            <div class="hero-cap" data-hero-cap><span class="dot"></span><span data-hero-cap-text>Coarse scan: 1 in 16 points measured</span></div>
+            <div class="hero-count"><b data-hero-count>0</b>/ 549 slices super-resolved<span class="bar"><i data-hero-bar></i></span></div>
+            <div class="hero-inset" data-hero-inset>
+              <img src="docs/assets/vol/lr_x104.webp" alt="">
+              <img class="sr" src="docs/assets/vol/sr_x104.webp" alt="">
+              <span class="scan"></span>
+              <span class="lbl">Slice 104 · test set</span>
+            </div>
+            <button class="button button-small hero-pause" data-hero-pause aria-label="Pause animation">Pause</button>
+          </div>
         </div>
         <div class="section-inner fact-grid" aria-label="Key numbers">
-          <div><strong>27k</strong><span>trainable parameters, one configuration for FCC and HCP</span></div>
-          <div><strong>576×</strong><span>fewer parameters than RCAN, the strongest IN718 baseline</span></div>
-          <div><strong>12</strong><span>training patches still give 2.62° on IN718 (2.58° with all 1,174)</span></div>
+          <div><strong data-count="27" data-suffix="k">27k</strong><span>trainable parameters, one configuration for FCC and HCP</span></div>
+          <div><strong data-count="576" data-suffix="×">576×</strong><span>fewer parameters than RCAN, the strongest IN718 baseline</span></div>
+          <div><strong data-count="12">12</strong><span>training patches still give 2.62° on IN718 (2.58° with all 1,174)</span></div>
           <div><strong>1st</strong><span>by mean error on Ti-6Al-4V and on both zero-shot transfers</span></div>
         </div>
       </section>
@@ -63,10 +75,10 @@
       <section class="section volume-section" id="volume" aria-labelledby="volume-title">
         <div class="section-inner">
           <div class="section-heading">
-            <p class="eyebrow">From a coarse volume to a sharp one</p>
-            <h2 id="volume-title">One slice at a time, the whole volume</h2>
+            <p class="eyebrow">Explore the volume</p>
+            <h2 id="volume-title">Take it apart yourself</h2>
             <p>A serial-section EBSD volume of the nickel superalloy IN718: 549 slices, each 526 × 393
-              orientation measurements. Step through how a coarse acquisition becomes a full-resolution volume.</p>
+              orientation measurements. Step through the operation, drag to rotate, cut into the volume and switch between the measured volume, the coarse input and SG-SRAN.</p>
           </div>
           <div class="volume-stage" data-volume>
             <div class="volume-3d">
@@ -110,7 +122,7 @@
       </section>
 
       <!-- ============ WHY ============ -->
-      <section class="section soft" id="why" aria-labelledby="why-title">
+      <section class="section alt" id="why" aria-labelledby="why-title">
         <div class="section-inner">
           <div class="section-heading">
             <p class="eyebrow">Why ordinary upsampling fails</p>
@@ -146,7 +158,7 @@
                 <div class="strip-row"><span>Bicubic</span><canvas data-strip="bicubic_rgb"></canvas></div>
                 <div class="strip-row"><span>SG-SRAN</span><canvas data-strip="sgsran_rgb"></canvas></div>
                 <svg class="profile-plot" viewBox="0 0 520 180" aria-label="Misorientation error along the row"></svg>
-                <div class="legend"><span class="sw sw-bic"></span>Bicubic <span class="sw sw-ours"></span>SG-SRAN</div>
+                <div class="legend"></div>
               </div>
             </article>
           </div>
@@ -210,7 +222,7 @@
       </section>
 
       <!-- ============ RESULTS ============ -->
-      <section class="section soft" id="results" aria-labelledby="results-title">
+      <section class="section alt" id="results" aria-labelledby="results-title">
         <div class="section-inner">
           <div class="section-heading">
             <p class="eyebrow">Results</p>
@@ -264,9 +276,9 @@
             <p>Paired EBSD data are scarce and slow to acquire. Because symmetry and boundary handling are built into the
               architecture instead of learned, SG-SRAN barely notices when its training set shrinks by 100×.</p>
             <div class="big-stats">
-              <div><strong>2.62°</strong><span>IN718 error trained on 12 patches (1%)</span></div>
-              <div><strong>2.58°</strong><span>trained on all 1,174 patches</span></div>
-              <div><strong>2.68°</strong><span>QEDSR trained on all 1,174</span></div>
+              <div class="ours"><strong>2.62°</strong><span>SG-SRAN on IN718, trained on 12 patches (1%)</span></div>
+              <div class="ours"><strong>2.58°</strong><span>SG-SRAN trained on all 1,174 patches</span></div>
+              <div class="base"><strong>2.68°</strong><span>QEDSR trained on all 1,174</span></div>
             </div>
             <div class="seg" role="group" aria-label="Material" data-ts-material>
               <button data-v="in718" class="is-on">IN718</button>
@@ -281,7 +293,7 @@
       </section>
 
       <!-- ============ LIMITS ============ -->
-      <section class="section soft limits" aria-labelledby="limits-title">
+      <section class="section alt limits" aria-labelledby="limits-title">
         <div class="section-inner">
           <div class="section-heading"><p class="eyebrow">Know the limits</p><h2 id="limits-title">Where SG-SRAN needs care</h2></div>
           <div class="limit-grid">
