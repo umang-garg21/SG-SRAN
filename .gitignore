@@ -259,3 +259,16 @@ third_party/
 
 # Ignore the entire Paper folder
 Paper/
+
+# Reviewer revision (Dec 2026): keep logs, manuscript drafts and scratch out of git
+experiments/**/*.out
+experiments/**/train.log
+Manuscript_check/
+experiments/reviewer_cluster_threshold
+experiments/reviewer_trainsize
+experiments/reviewer_unified_C1
+experiments/Zero_shot_performance_CoNi_x250/unified_C1_s42
+*.aux
+/raw
+/HRconv1*
+/HRconv2*
