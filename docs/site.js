@@ -103,7 +103,7 @@
     set(50);
     const d = box.dataset;
     if (d.left) api.load(d.left, d.right, d.leftLabel || "", d.rightLabel || "");
-    if (d.autosweep !== undefined) once(box, () => api.sweep(97, 50, 2200), 0.5);
+    if (d.autosweep !== undefined) once(box, () => api.sweep(97, 50, 3600), 0.5);
     box._compare = api;
     return api;
   }
@@ -187,7 +187,7 @@
     let stopCut = null;
     const api = {
       st, draw, cuts, NX,
-      setCut(i, ms = 900) {
+      setCut(i, ms = 1400) {
         i = Math.max(0, Math.min(cuts.length - 1, i));
         const from = st.cutX, to = cuts[i];
         st.cutI = i;
@@ -223,7 +223,7 @@
     const tw = (ms, fn, id) => new Promise((r, j) => tween(ms, (k) => { if (id !== run) return; fn(k); }, () => (id === run ? r() : j("stop"))));
     // gentle orbit while playing
     const orbit = (t) => {
-      if (!paused && visible) { const a = (t - t0) / 1000; B.st.yaw = -36 + 9 * Math.sin(a * 0.35); B.st.pitch = -19 + 3 * Math.sin(a * 0.23); B.draw(); }
+      if (!paused && visible) { const a = (t - t0) / 1000; B.st.yaw = -36 + 9 * Math.sin(a * 0.2); B.st.pitch = -19 + 3 * Math.sin(a * 0.13); B.draw(); }
       requestAnimationFrame(orbit);
     };
     const reset = () => {
@@ -234,29 +234,29 @@
       const id = ++run;
       try {
         for (;;) {
-          reset(); caption("Coarse scan: 1 in 16 points measured", false);
-          await sleep(1800, id);
+          reset(); caption("Sparse capture: 1 in 16 points measured", false);
+          await sleep(3400, id);
           caption("SG-SRAN super-resolves each slice", true);
-          await tw(2300, (k) => { B.st.sweep = demo * k; count(B.st.sweep); B.draw(); }, id);
+          await tw(4500, (k) => { B.st.sweep = demo * k; count(B.st.sweep); B.draw(); }, id);
           caption(`Slice ${demo}: a held-out test slice`, true);
           inset.classList.add("is-on");
-          await sleep(500, id);
+          await sleep(1000, id);
           iscan.style.opacity = 1;
-          await tw(1500, (k) => { isr.style.clipPath = `inset(0 0 ${(1 - k) * 100}% 0)`; iscan.style.top = k * 100 + "%"; }, id);
+          await tw(3200, (k) => { isr.style.clipPath = `inset(0 0 ${(1 - k) * 100}% 0)`; iscan.style.top = k * 100 + "%"; }, id);
           iscan.style.opacity = 0;
-          await sleep(900, id);
+          await sleep(2200, id);
           caption("Every slice, the same 2D model", true);
-          await tw(3600, (k) => { B.st.sweep = demo + (NX - demo) * k; count(B.st.sweep); B.draw(); }, id);
+          await tw(7000, (k) => { B.st.sweep = demo + (NX - demo) * k; count(B.st.sweep); B.draw(); }, id);
           B.st.sweep = null; B.draw();
           caption("Full-resolution volume", true);
-          await sleep(1400, id);
+          await sleep(3000, id);
           inset.classList.remove("is-on");
           caption("Cut inside: reconstructed interior", true);
-          await B.setCut(B.cuts.indexOf(299) >= 0 ? B.cuts.indexOf(299) : 7, 1600);
-          await sleep(1800, id);
-          await B.setCut(0, 1100);
-          caption("Coarse scan: 1 in 16 points measured", false);
-          await tw(900, (k) => { B.st.overOpacity = 1 - k; B.draw(); }, id);
+          await B.setCut(B.cuts.indexOf(299) >= 0 ? B.cuts.indexOf(299) : 7, 2800);
+          await sleep(3400, id);
+          await B.setCut(0, 1800);
+          caption("Sparse capture: 1 in 16 points measured", false);
+          await tw(1800, (k) => { B.st.overOpacity = 1 - k; B.draw(); }, id);
         }
       } catch (e) { /* stopped */ }
     };
@@ -311,19 +311,19 @@
       if (step === 0) { setKind("hr"); setCut(0); }
       if (step === 1) { setKind("lr"); setCut(0); }
       if (step === 2) { setKind("lr"); setCut(demoIdx); cmp.set(100); }
-      if (step === 3) { setKind("lr"); setCut(demoIdx, 0); cmp.set(100); setTimeout(() => cmp.sweep(100, 0, 2400), 300); }
+      if (step === 3) { setKind("lr"); setCut(demoIdx, 0); cmp.set(100); setTimeout(() => cmp.sweep(100, 0, 4200), 600); }
       if (step === 4) {
         setKind("sr"); cmp.set(0);
         if (!RM) {
           let k = 0;
           const seq = [...cuts.keys()].filter((i) => i > demoIdx).concat([demoIdx]);
-          const walk = () => { if (step !== 4 || k >= seq.length) return; setCut(seq[k++]); setTimeout(walk, 650); };
+          const walk = () => { if (step !== 4 || k >= seq.length) return; setCut(seq[k++]); setTimeout(walk, 1100); };
           walk();
         }
       }
       schedule();
     };
-    const DWELL = [4500, 5000, 4200, 5600, 9000];
+    const DWELL = [7000, 7500, 6500, 9000, 14000];
     const schedule = () => { clearTimeout(timer); if (playing && inView) timer = setTimeout(() => go(step + 1), DWELL[step] || 5000); };
     const pause = () => { playing = false; playBtn.textContent = "Play"; clearTimeout(timer); };
     playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pause" : "Play"; if (playing) go(step + 1); else clearTimeout(timer); });
@@ -411,10 +411,10 @@
       const j = (k + 1) % n;
       const g = qmul(Q[j], conj(Q[k])); // symmetry operation taking copy k to copy j
       const start = cur, end = qmul(cur, g);
-      tween(900, (t) => drawCube(slerp(start, end, t)), () => { cur = end; });
-      setTimeout(() => show(j), 420);
+      tween(1500, (t) => drawCube(slerp(start, end, t)), () => { cur = end; });
+      setTimeout(() => show(j), 750);
       k = j;
-      if (running) timer = setTimeout(next, 1900);
+      if (running) timer = setTimeout(next, 3400);
     };
     onVisible(root, (vis) => {
       if (vis && !running && !RM) { running = true; timer = setTimeout(next, 600); }
@@ -537,7 +537,7 @@
       wipeT = setTimeout(() => {
         Object.entries(layers).forEach(([n, img]) => img.classList.toggle("is-on", n === lay));
         next.classList.remove("wipe");
-      }, 1150);
+      }, 1900);
     };
     const setScene = (name) => {
       const sc = SCENES[name];
@@ -550,7 +550,7 @@
         k++;
       };
       show();
-      if (sc.seq.length > 1 && !RM) cycleT = setInterval(show, 2800);
+      if (sc.seq.length > 1 && !RM) cycleT = setInterval(show, 5000);
       region.classList.toggle("is-on", !!sc.region);
       win.classList.toggle("is-on", !!sc.region);
       ins.classList.toggle("is-on", !!sc.region);

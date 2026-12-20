@@ -4,10 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="SG-SRAN super-resolves EBSD crystal-orientation maps in a symmetry-invariant latent space with 27k parameters.">
-    <meta property="og:title" content="SG-SRAN: symmetry-aware EBSD super-resolution">
-    <meta property="og:description" content="Recover high-resolution crystal-orientation maps from 16× fewer measured points with a 27k-parameter model that respects crystal symmetry and grain boundaries.">
-    <meta property="og:image" content="docs/assets/in718-reconstruction.webp">
-    <meta name="theme-color" content="#173f35">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://umang-garg21.github.io/SG-SRAN/">
+    <meta property="og:site_name" content="SG-SRAN">
+    <meta property="og:title" content="SG-SRAN: sparsely captured, densely recovered">
+    <meta property="og:description" content="Symmetry-aware super-resolution of EBSD crystal-orientation maps and volumes from 1 in 16 measured points, with a 27k-parameter model that needs only 1% of the training data.">
+    <meta property="og:image" content="https://umang-garg21.github.io/SG-SRAN/docs/assets/og-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A 3D IN718 orientation volume half reconstructed by SG-SRAN, beside the headline Sparsely captured. Densely recovered.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SG-SRAN: sparsely captured, densely recovered">
+    <meta name="twitter:description" content="Symmetry-aware super-resolution of EBSD orientation maps and volumes from 1 in 16 measured points.">
+    <meta name="twitter:image" content="https://umang-garg21.github.io/SG-SRAN/docs/assets/og-card.png">
+    <link rel="canonical" href="https://umang-garg21.github.io/SG-SRAN/">
+    <meta name="theme-color" content="#0b1311">
     <title>SG-SRAN | Symmetry-aware EBSD super-resolution</title>
     <link rel="stylesheet" href="styles.css">
     <script src="docs/site.js" defer></script>
@@ -34,7 +46,7 @@
         <div class="section-inner hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">Crystal-orientation super-resolution</p>
-            <h1 id="hero-title">Measure 1&nbsp;point in&nbsp;16.<br><em>Recover the whole volume.</em></h1>
+            <h1 id="hero-title">Sparsely captured.<br><em>Densely recovered.</em></h1>
             <p class="hero-summary">
               SG-SRAN fills in a coarse EBSD orientation map with 4&nbsp;×&nbsp;4 more points, one slice at a time. It works on
               crystal orientations rather than raw numbers, so symmetry-equivalent orientations are never averaged into
@@ -52,7 +64,7 @@
           </div>
           <div class="hero-stage" data-hero role="img" aria-label="Animation: a scanning plane super-resolves a coarse 3D IN718 orientation volume slice by slice">
             <div class="vol-scene"><div class="vol-box"></div></div>
-            <div class="hero-cap" data-hero-cap><span class="dot"></span><span data-hero-cap-text>Coarse scan: 1 in 16 points measured</span></div>
+            <div class="hero-cap" data-hero-cap><span class="dot"></span><span data-hero-cap-text>Sparse capture: 1 in 16 points measured</span></div>
             <div class="hero-count"><b data-hero-count>0</b>/ 549 slices super-resolved<span class="bar"><i data-hero-bar></i></span></div>
             <div class="hero-inset" data-hero-inset>
               <img src="docs/assets/vol/lr_x104.webp" alt="">
