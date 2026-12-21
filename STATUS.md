@@ -24,7 +24,7 @@
 **Reviewer experiments (done 2026-12-18):**
 - Input-noise robustness: `analysis/reviewer_input_noise_robustness.py` -> `analysis/out/reviewer_input_noise_robustness/`; ED Table 6, Discussion, response R2 minor 3.
 - Training-set size: runs in `experiments/reviewer_trainsize/` (built by `reviewer_make_training_subsets.py`, `reviewer_make_trainsize_configs.py`), scored by `analysis/reviewer_trainsize_score.py` -> `analysis/out/reviewer_trainsize_score/`; ED Table 7, Discussion, response R1-6.
-- Co-author doc updated: `Paper/Reviewer_responses_for_coauthor_discussion.docx`.
+- Co-author doc updated: `Paper/Reviewer_responses_for_coauthors.docx`.
 
 **Still open:** see `Paper/revision_open_items.md` (running list of to-dos, decisions and caveats).
 
