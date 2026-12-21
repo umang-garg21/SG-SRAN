@@ -726,8 +726,9 @@
       const W = 640, H = 380, ml = 60, mr = 130, mt = 30, mb = 52;
       const ours = mat === "in718" ? T.in718_sgsran : T.ti64_sgsran;
       const rcan = mat === "in718" ? T.in718_rcan : T.ti64_rcan;
-      const refs = (mat === "in718" ? ["QEDSR", "Q-RBSA"] : ["QEDSR", "SAN"]).map((m) => T1[mat].find((r) => r.method === m));
-      const all = [...ours, ...rcan].map((r) => r.mean).concat(refs.map((r) => r.mean));
+      const qedsr = mat === "in718" ? T.in718_qedsr : T.ti64_qedsr;
+      const refs = (mat === "in718" ? ["Q-RBSA"] : ["SAN"]).map((m) => T1[mat].find((r) => r.method === m));
+      const all = [...ours, ...rcan, ...qedsr].map((r) => r.mean).concat(refs.map((r) => r.mean));
       let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
       const xs = [...ours, ...rcan].map((r) => r.pct);
       const x0 = Math.log10(Math.min(...xs) * 0.8), x1 = Math.log10(Math.max(...xs) * 1.25);
@@ -766,12 +767,12 @@
         svgEl("text", { x: X(first.pct), y: Y(first.mean) - 12, "text-anchor": "middle", style: `fill:${color};font-weight:700`, text: first.mean.toFixed(2) + "°" }, svg);
         return () => tween(1500, (k) => (p.style.strokeDashoffset = L * (1 - k)));
       };
-      const a = path(ours, "#f2994a", "SG-SRAN"), b = path(rcan, "#7fa7c9", "RCAN");
-      once(svg, () => { a(); setTimeout(b, 300); }, 0.3);
-      if (!svg._seen) { svg._seen = true; } else { a(); b(); }
+      const a = path(ours, "#f2994a", "SG-SRAN"), b = path(rcan, "#7fa7c9", "RCAN"), c = path(qedsr, "#c98be0", "QEDSR");
+      once(svg, () => { a(); setTimeout(b, 300); setTimeout(c, 600); }, 0.3);
+      if (!svg._seen) { svg._seen = true; } else { a(); b(); c(); }
       cap.textContent = mat === "in718"
-        ? "IN718, seed 42, every run with the same number of optimizer steps. Filled points (100%, 50%, 25%) are in the paper's Extended Data Table 7; hollow points (10%, 5%, 2%, 1%) are additional single-seed runs. Dashed lines: other methods trained on all the data (five-seed means)."
-        : "Ti-6Al-4V, seed 42, equal optimizer steps (paper Extended Data Table 7). Dashed lines: the two strongest baselines trained on all the data (five-seed means). RCAN's error rises by 3.7° at 25% of the data; SG-SRAN's by 0.04°.";
+        ? "IN718, seed 42, every run with the same number of optimizer steps (paper Extended Data Table 6). From all the data to 1%, SG-SRAN's error rises by 0.04°, QEDSR's by 1.0° and RCAN's by 2.2°. Dashed line: Q-RBSA trained on all the data (five-seed mean)."
+        : "Ti-6Al-4V, seed 42, equal optimizer steps (paper Extended Data Table 6). From all the data to 1%, SG-SRAN's error rises by 1.1°, QEDSR's by 3.2° and RCAN's by 16°. With 2% of the data SG-SRAN matches QEDSR trained on 50%. Dashed line: SAN trained on all the data (five-seed mean).";
     };
     $$("[data-ts-material] button").forEach((b) => b.addEventListener("click", () => {
       mat = b.dataset.v; $$("[data-ts-material] button").forEach((x) => x.classList.toggle("is-on", x === b)); draw();

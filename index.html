@@ -8,7 +8,7 @@
     <meta property="og:url" content="https://umang-garg21.github.io/SG-SRAN/">
     <meta property="og:site_name" content="SG-SRAN">
     <meta property="og:title" content="SG-SRAN: sparsely captured, densely recovered">
-    <meta property="og:description" content="Symmetry-aware super-resolution of EBSD crystal-orientation maps and volumes from 1 in 16 measured points, with a 27k-parameter model that needs only 1% of the training data.">
+    <meta property="og:description" content="Symmetry-aware super-resolution of EBSD crystal-orientation maps and volumes from 1 in 16 measured points, with a 27k-parameter model that stays accurate when trained on a small fraction of the data.">
     <meta property="og:image" content="https://umang-garg21.github.io/SG-SRAN/docs/assets/og-card.png?v=2">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -284,13 +284,14 @@
         <div class="section-inner data-grid">
           <div class="data-copy">
             <p class="eyebrow">Data efficiency</p>
-            <h2 id="data-title">1% of the training data is enough</h2>
+            <h2 id="data-title">Accurate from a fraction of the training data</h2>
             <p>Paired EBSD data are scarce and slow to acquire. Because symmetry and boundary handling are built into the
-              architecture instead of learned, SG-SRAN barely notices when its training set shrinks by 100×.</p>
+              architecture instead of learned, SG-SRAN loses little accuracy as its training set shrinks. From all the data
+              down to 1%, its error rises by 0.04° on IN718 and 1.1° on Ti-6Al-4V; those of the two strongest baselines rise by 1.0–16°.</p>
             <div class="big-stats">
-              <div class="ours"><strong>2.62°</strong><span>SG-SRAN on IN718, trained on 1% of the data</span></div>
-              <div class="ours"><strong>2.58°</strong><span>SG-SRAN trained on all the data</span></div>
-              <div class="base"><strong>2.68°</strong><span>QEDSR trained on all the data</span></div>
+              <div class="ours"><strong>2.62°</strong><span>SG-SRAN on IN718 trained on 1% of the data (2.58° with all of it)</span></div>
+              <div class="base"><strong>4.74°</strong><span>RCAN on IN718 trained on 1% of the data (2.52° with all of it)</span></div>
+              <div class="ours"><strong>2% ≈ 50%</strong><span>On Ti-6Al-4V, SG-SRAN with 2% of the data matches QEDSR with 50% (10.18° vs 10.16°)</span></div>
             </div>
             <div class="seg" role="group" aria-label="Material" data-ts-material>
               <button data-v="in718" class="is-on">IN718</button>

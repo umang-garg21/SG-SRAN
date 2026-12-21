@@ -321,82 +321,283 @@
     "patches": 117,
     "mean": 2.546,
     "bf1": 0.668,
-    "in_paper": false
+    "in_paper": true
    },
    {
     "pct": 5,
     "patches": 59,
     "mean": 2.566,
     "bf1": 0.668,
-    "in_paper": false
+    "in_paper": true
    },
    {
     "pct": 2,
     "patches": 23,
     "mean": 2.598,
     "bf1": 0.664,
-    "in_paper": false
+    "in_paper": true
    },
    {
     "pct": 1,
     "patches": 12,
     "mean": 2.617,
     "bf1": 0.66,
-    "in_paper": false
+    "in_paper": true
    }
   ],
   "in718_rcan": [
    {
     "pct": 100,
     "patches": 1174,
-    "mean": 2.52,
-    "bf1": 0.703
+    "mean": 2.519,
+    "bf1": 0.703,
+    "in_paper": true
    },
    {
     "pct": 50,
     "patches": 587,
-    "mean": 2.64,
-    "bf1": 0.643
+    "mean": 2.642,
+    "bf1": 0.643,
+    "in_paper": true
    },
    {
     "pct": 25,
     "patches": 294,
-    "mean": 2.83,
-    "bf1": 0.637
+    "mean": 2.829,
+    "bf1": 0.637,
+    "in_paper": true
+   },
+   {
+    "pct": 10,
+    "patches": 117,
+    "mean": 3.044,
+    "bf1": 0.644,
+    "in_paper": true
+   },
+   {
+    "pct": 5,
+    "patches": 59,
+    "mean": 3.442,
+    "bf1": 0.617,
+    "in_paper": true
+   },
+   {
+    "pct": 2,
+    "patches": 23,
+    "mean": 4.012,
+    "bf1": 0.523,
+    "in_paper": true
+   },
+   {
+    "pct": 1,
+    "patches": 12,
+    "mean": 4.737,
+    "bf1": 0.459,
+    "in_paper": true
+   }
+  ],
+  "in718_qedsr": [
+   {
+    "pct": 100,
+    "patches": 1174,
+    "mean": 2.679,
+    "bf1": 0.632,
+    "in_paper": true
+   },
+   {
+    "pct": 50,
+    "patches": 587,
+    "mean": 2.739,
+    "bf1": 0.623,
+    "in_paper": true
+   },
+   {
+    "pct": 25,
+    "patches": 294,
+    "mean": 2.889,
+    "bf1": 0.63,
+    "in_paper": true
+   },
+   {
+    "pct": 10,
+    "patches": 117,
+    "mean": 3.122,
+    "bf1": 0.621,
+    "in_paper": true
+   },
+   {
+    "pct": 5,
+    "patches": 59,
+    "mean": 3.277,
+    "bf1": 0.563,
+    "in_paper": true
+   },
+   {
+    "pct": 2,
+    "patches": 23,
+    "mean": 3.509,
+    "bf1": 0.548,
+    "in_paper": true
+   },
+   {
+    "pct": 1,
+    "patches": 12,
+    "mean": 3.686,
+    "bf1": 0.546,
+    "in_paper": true
    }
   ],
   "ti64_sgsran": [
    {
     "pct": 100,
     "patches": 581,
-    "mean": 9.43
+    "mean": 9.433,
+    "bf1": 0.636,
+    "in_paper": true
    },
    {
     "pct": 50,
     "patches": 290,
-    "mean": 9.43
+    "mean": 9.432,
+    "bf1": 0.635,
+    "in_paper": true
    },
    {
     "pct": 25,
     "patches": 145,
-    "mean": 9.47
+    "mean": 9.467,
+    "bf1": 0.634,
+    "in_paper": true
+   },
+   {
+    "pct": 10,
+    "patches": 58,
+    "mean": 9.523,
+    "bf1": 0.634,
+    "in_paper": true
+   },
+   {
+    "pct": 5,
+    "patches": 29,
+    "mean": 9.696,
+    "bf1": 0.631,
+    "in_paper": true
+   },
+   {
+    "pct": 2,
+    "patches": 12,
+    "mean": 10.179,
+    "bf1": 0.624,
+    "in_paper": true
+   },
+   {
+    "pct": 1,
+    "patches": 6,
+    "mean": 10.555,
+    "bf1": 0.617,
+    "in_paper": true
    }
   ],
   "ti64_rcan": [
    {
     "pct": 100,
     "patches": 581,
-    "mean": 11.96
+    "mean": 11.962,
+    "bf1": 0.609,
+    "in_paper": true
    },
    {
     "pct": 50,
     "patches": 290,
-    "mean": 12.32
+    "mean": 12.321,
+    "bf1": 0.63,
+    "in_paper": true
    },
    {
     "pct": 25,
     "patches": 145,
-    "mean": 15.65
+    "mean": 15.654,
+    "bf1": 0.595,
+    "in_paper": true
+   },
+   {
+    "pct": 10,
+    "patches": 58,
+    "mean": 18.732,
+    "bf1": 0.593,
+    "in_paper": true
+   },
+   {
+    "pct": 5,
+    "patches": 29,
+    "mean": 21.063,
+    "bf1": 0.593,
+    "in_paper": true
+   },
+   {
+    "pct": 2,
+    "patches": 12,
+    "mean": 24.278,
+    "bf1": 0.609,
+    "in_paper": true
+   },
+   {
+    "pct": 1,
+    "patches": 6,
+    "mean": 28.152,
+    "bf1": 0.612,
+    "in_paper": true
+   }
+  ],
+  "ti64_qedsr": [
+   {
+    "pct": 100,
+    "patches": 581,
+    "mean": 10.044,
+    "bf1": 0.629,
+    "in_paper": true
+   },
+   {
+    "pct": 50,
+    "patches": 290,
+    "mean": 10.156,
+    "bf1": 0.621,
+    "in_paper": true
+   },
+   {
+    "pct": 25,
+    "patches": 145,
+    "mean": 10.326,
+    "bf1": 0.62,
+    "in_paper": true
+   },
+   {
+    "pct": 10,
+    "patches": 58,
+    "mean": 10.874,
+    "bf1": 0.619,
+    "in_paper": true
+   },
+   {
+    "pct": 5,
+    "patches": 29,
+    "mean": 11.32,
+    "bf1": 0.614,
+    "in_paper": true
+   },
+   {
+    "pct": 2,
+    "patches": 12,
+    "mean": 12.2,
+    "bf1": 0.599,
+    "in_paper": true
+   },
+   {
+    "pct": 1,
+    "patches": 6,
+    "mean": 13.227,
+    "bf1": 0.587,
+    "in_paper": true
    }
   ]
  },
