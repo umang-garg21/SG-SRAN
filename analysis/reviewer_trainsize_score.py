@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score the training-set-size runs (Reviewer 1, comment 6) on the held-out test sets.
 
-For each material, scores SG-SRAN and RCAN trained on 5%, 10%, 25%, 50% and 100% of the training
+For each material, scores SG-SRAN, RCAN and QEDSR trained on 1-100% of the training
 split (100% = the published seed-42 runs, which the reduced runs were cloned from). The
 test inputs, metrics and post-processing are identical to the clean condition of
 reviewer_input_noise_robustness.py: mean symmetry-aware misorientation per patch, averaged
@@ -38,11 +38,11 @@ OUT = ROOT / "analysis/out/reviewer_trainsize_score"
 
 
 def finished(exp: Path) -> bool:
-    out = exp / "train.out"
-    if not out.exists():
-        return False
-    tail = out.read_bytes()[-4000:].decode(errors="ignore")
-    return "Best val loss" in tail
+    for name in ("train.out", "train_resume.out"):
+        out = exp / name
+        if out.exists() and "Best val loss" in out.read_bytes()[-4000:].decode(errors="ignore"):
+            return True
+    return False
 
 
 def main() -> None:
@@ -76,7 +76,11 @@ def main() -> None:
         ("RCAN", 50, rt / "rcan_train50pct_s42"),
         ("RCAN", 25, rt / "rcan_train25pct_s42"),
         ("RCAN", 10, rt / "rcan_train10pct_s42"),
-    ]
+        ("RCAN", 2, rt / "rcan_train2pct_s42"),
+        ("RCAN", 1, rt / "rcan_train1pct_s42"),
+        # QEDSR: all subset runs use equal optimizer steps (drop_last-aware).
+        ("QEDSR", 100, ROOT / base_root / base_runs["QEDSR"]),
+    ] + [("QEDSR", p, rt / f"qedsr_train{p}pct_s42") for p in (50, 25, 10, 5, 2, 1)]
     OUT.mkdir(parents=True, exist_ok=True)
     out_path = OUT / f"{key}.json"
     rows = json.loads(out_path.read_text()) if out_path.exists() else []

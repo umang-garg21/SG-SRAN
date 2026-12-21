@@ -37,17 +37,34 @@ ZS = {
     "tial": {"label": "Ti-6Al-4V → Ti-Al (HCP)", "rows": [("Nearest", 2.21, 0.393), ("QEDSR", 1.68, 0.536), ("RCAN", 5.15, 0.456),
                                                          ("SAN", 1.99, 0.514), ("HAN", 3.07, 0.470), ("SG-SRAN", 1.21, 0.630)]},
 }
-# Extended Data Table 7 (seed 42, equal optimizer steps) + extra C1 subsets (single seed, not in the paper table)
-ts = json.load(open(ROOT / "analysis/out/reviewer_unified_C1/u3_7_ed_table7_trainsize/fcc_in718_C1.json"))
-patches = {100: 1174, 50: 587, 25: 294, 10: 117, 5: 59, 2: 23, 1: 12}
-train = {
-    "in718_sgsran": [{"pct": r["train_pct"], "patches": patches[r["train_pct"]], "mean": round(r["mean_err_deg"], 3),
-                      "bf1": round(r["boundary_f1"], 3), "in_paper": r["train_pct"] in (100, 50, 25)} for r in ts],
-    "in718_rcan": [{"pct": 100, "patches": 1174, "mean": 2.52, "bf1": 0.703}, {"pct": 50, "patches": 587, "mean": 2.64, "bf1": 0.643},
-                   {"pct": 25, "patches": 294, "mean": 2.83, "bf1": 0.637}],
-    "ti64_sgsran": [{"pct": 100, "patches": 581, "mean": 9.43}, {"pct": 50, "patches": 290, "mean": 9.43}, {"pct": 25, "patches": 145, "mean": 9.47}],
-    "ti64_rcan": [{"pct": 100, "patches": 581, "mean": 11.96}, {"pct": 50, "patches": 290, "mean": 12.32}, {"pct": 25, "patches": 145, "mean": 15.65}],
-}
+# Extended Data Table 6 (training-set size; seed 42, equal optimizer steps), all three methods, 100-1%.
+# Same row selection as analysis/reviewer_trainsize_watch.py: eqsteps rows preferred, seed-43 checks excluded,
+# IN718 SG-SRAN from the shared-configuration (C1) model.
+def _trainsize():
+    patches = {"in718": {100: 1174, 50: 587, 25: 294, 10: 117, 5: 59, 2: 23, 1: 12},
+               "ti64": {100: 581, 50: 290, 25: 145, 10: 58, 5: 29, 2: 12, 1: 6}}
+    out = {}
+    for mat, key in (("in718", "fcc_in718"), ("ti64", "hcp_ti6al4v")):
+        rows = json.load(open(ROOT / f"analysis/out/reviewer_trainsize_score/{key}.json"))
+        if mat == "in718":
+            rows = [r for r in rows if not r["method"].startswith("SG-SRAN")] + json.load(
+                open(ROOT / "analysis/out/reviewer_unified_C1/u3_7_ed_table7_trainsize/fcc_in718_C1.json"))
+        best = {}
+        for r in rows:
+            m = r["method"].replace(" eqsteps", "")
+            if "seed" in m:
+                continue
+            k = (m, r["train_pct"])
+            if k not in best or "eqsteps" in r["method"]:
+                best[k] = r
+        for m, slug in (("SG-SRAN", "sgsran"), ("RCAN", "rcan"), ("QEDSR", "qedsr")):
+            out[f"{mat}_{slug}"] = [{"pct": p, "patches": patches[mat][p], "mean": round(best[(m, p)]["mean_err_deg"], 3),
+                                     "bf1": round(best[(m, p)]["boundary_f1"], 3), "in_paper": True}
+                                    for p in (100, 50, 25, 10, 5, 2, 1)]
+    return out
+
+
+train = _trainsize()
 
 # full slice x=104 (held-out test slice): SG-SRAN vs nearest from the 4x4-subsampled slice
 org = np.load(glob.glob("/data/home/umang/Materials/Materials_data_mount/datasets/IN718_QSR_x4/Test/Original_Data/*_x_block_104.npy")[0]).astype(np.float32)

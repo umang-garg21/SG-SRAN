@@ -2144,8 +2144,21 @@ def main() -> None:
     # validation keeps the same spacing in optimizer steps as the full-data run.
     val_freq = max(1, int(getattr(cfg, "val_freq", 1) or 1))
 
+    freeze_router_after = getattr(cfg, "freeze_router_after_epoch", None)
+    stop_after = getattr(cfg, "stop_after_epoch", None)
     for epoch in range(start_epoch, epochs):
+        if stop_after is not None and epoch >= int(stop_after):
+            print(f"stop_after_epoch={stop_after}: stopping (LR schedule still set for {epochs} epochs)")
+            break
         model_core = _unwrap_model(model)
+        # Optional: stop updating the OCRP router after a given number of epochs (0-based count of
+        # completed epochs). Frozen params get no grad, so AdamW skips them (incl. weight decay).
+        if freeze_router_after is not None and epoch >= int(freeze_router_after):
+            frozen = [p for n, p in model_core.named_parameters() if "ocrp.router" in n and p.requires_grad]
+            for p in frozen:
+                p.requires_grad_(False)
+            if frozen:
+                print(f"Froze {sum(p.numel() for p in frozen):,} OCRP router params at epoch {epoch + 1}")
         current_ocrp_residual_weight = _apply_ocrp_upsample_residual_schedule(
             model_core,
             cfg,
